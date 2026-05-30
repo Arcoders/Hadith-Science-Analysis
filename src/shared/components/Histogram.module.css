@@ -1,0 +1,17 @@
+/* الهيستوغرام — port de css/style.css:176 (.hist/.bar). */
+.hist {
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px;
+  background: #0c1227;
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-sm);
+}
+.bar {
+  flex: 1;
+  background: linear-gradient(180deg, #8b5cf6, #6aa0ff);
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}

@@ -1,0 +1,22 @@
+/* Sección API del sidebar — port de index.html .api-status + grid. */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+}
+.status.ok {
+  border-color: #2b4c40;
+  color: var(--ok);
+}
+.status.bad {
+  border-color: #5a2632;
+  color: var(--bad);
+}
+.status.loading {
+  color: var(--info);
+}

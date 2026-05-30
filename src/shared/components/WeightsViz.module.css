@@ -1,0 +1,20 @@
+/* مساهمة المعايير الخمسة — progress bars. Port de css/style.css:194. */
+.row {
+  margin-bottom: 8px;
+}
+.label {
+  margin-bottom: 2px;
+}
+.progress {
+  height: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6aa0ff, #8b5cf6);
+  transition: width 0.4s ease;
+}

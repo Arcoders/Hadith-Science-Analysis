@@ -1,0 +1,15 @@
+/* أوزان التقييم — port de css/style.css:209 (.weights). */
+.weights {
+  display: grid;
+  grid-template-columns: 1fr 60px;
+  gap: 6px;
+  align-items: center;
+}
+.weights input[type='range'] {
+  padding: 0;
+  height: 4px;
+  accent-color: var(--accent);
+}
+.val {
+  text-align: center;
+}

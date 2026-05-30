@@ -1,0 +1,39 @@
+/* السجل الأخير — port de css/style.css:520 (.history-item). */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 1px solid transparent;
+  width: 100%;
+  background: none;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+}
+.item:hover {
+  background: var(--card);
+  border-color: var(--grid);
+}
+.score {
+  min-width: 36px;
+  text-align: center;
+}
+.body {
+  flex: 1;
+  overflow: hidden;
+}
+.snippet {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.empty {
+  padding: 8px;
+}
+.clearRow {
+  margin-top: 6px;
+}

@@ -1,0 +1,41 @@
+.inputs {
+  display: grid;
+  gap: 8px;
+}
+.verdict {
+  margin-top: 12px;
+  padding: 12px;
+}
+.verdict.elevated {
+  border-color: var(--ok);
+}
+.gradeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.arrow {
+  color: var(--muted);
+  font-weight: 900;
+}
+.bonusBar {
+  height: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin: 6px 0;
+}
+.bonusFill {
+  height: 100%;
+  background: linear-gradient(90deg, #3ddc97, #6aa0ff);
+}
+.corrItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 12px;
+}

@@ -1,0 +1,5 @@
+export { stripTashkeel, normalizeSpaces, unifyArabicLetters, normName } from './normalize'
+export { jaroWinkler } from './jaroWinkler'
+export { computeWeightedGrade } from './grades'
+export { bestNarratorMatch, mkUnknown } from './bestMatch'
+export { ALIASES } from './aliases'

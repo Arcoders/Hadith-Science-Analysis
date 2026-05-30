@@ -1,0 +1,45 @@
+.summary {
+  margin-bottom: 10px;
+}
+.illahCard {
+  margin-bottom: 8px;
+}
+.illahCard.bad {
+  border-color: var(--bad);
+}
+.illahCard.warn {
+  border-color: var(--warn);
+}
+.illahCard.info {
+  border-color: var(--info);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+.headLeft {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.icon {
+  font-size: 18px;
+}
+.desc {
+  margin: 4px 0;
+  color: #c0cce8;
+}
+.remedy {
+  margin-top: 6px;
+}
+.empty {
+  text-align: center;
+  padding: 24px;
+}
+.emptyIcon {
+  font-size: 32px;
+}

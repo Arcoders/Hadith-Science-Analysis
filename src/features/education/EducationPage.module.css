@@ -1,0 +1,68 @@
+.critHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.critBody {
+  margin-top: 10px;
+}
+.formula {
+  background: #080f20;
+  margin: 8px 0;
+  padding: 8px;
+}
+.formula code {
+  font-size: 11px;
+  color: #6aa0ff;
+  direction: ltr;
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.exampleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.examplePill {
+  margin-inline-start: auto;
+  font-size: 11px;
+}
+.caseHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.caseIsnad {
+  font-size: 11px;
+  margin-bottom: 6px;
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.8;
+}
+.caseMatn {
+  color: #9fb0d9;
+  margin-bottom: 6px;
+}
+.loadBtn {
+  margin-top: 8px;
+  width: 100%;
+}
+.glossaryHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.glossaryEn {
+  direction: ltr;
+}

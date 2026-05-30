@@ -1,0 +1,396 @@
+/* ============================================================
+   مختبر تحليل الأسانيد — نظام التصميم
+   Port literal de c:/SONA/css/style.css (preserva tokens y RTL).
+   Las primitivas globales viven aquí; cada feature añade su .module.css.
+   ============================================================ */
+:root {
+  --bg: #0e1320;
+  --panel: #141a2e;
+  --card: #10162a;
+  --grid: #222a45;
+  --text: #e7ecff;
+  --muted: #9fb0d9;
+  --ok: #3ddc97;
+  --bad: #ef476f;
+  --warn: #ffb703;
+  --info: #6aa0ff;
+  --accent: #8b5cf6;
+  --border: #263056;
+  --input-bg: #0b1022;
+  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', system-ui, 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--info);
+  text-decoration: none;
+}
+
+/* ── Focus visible (F16) ─────────────────────────────────────
+   Indicador de foco accesible para teclado en todo elemento
+   interactivo. El ring por defecto del UA es poco visible sobre
+   el tema dark; este lo fuerza con alto contraste (info ≈ 7:1
+   sobre --bg). Los inputs conservan su border-color como foco. */
+:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Skip link (F16) ─────────────────────────────────────────
+   Salta directamente al contenido principal; oculto hasta recibir
+   foco por teclado. Posicionamiento lógico para RTL. */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 8px;
+  z-index: 1000;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  transition: inset-block-start 0.15s;
+}
+.skip-link:focus {
+  inset-block-start: 8px;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 16px;
+  padding: 16px;
+  height: 100vh;
+  min-height: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  overflow-y: auto;
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+h1 {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.mini {
+  font-size: 12px;
+}
+.subtle {
+  opacity: 0.8;
+}
+
+/* ── Grid helpers ───────────────────────────────────────── */
+.grid {
+  display: grid;
+  gap: 10px;
+}
+.g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ── Form elements ──────────────────────────────────────── */
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+label.mini {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+button {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+  white-space: nowrap;
+  color: inherit;
+  background: transparent;
+}
+button:hover {
+  opacity: 0.88;
+}
+button:active {
+  transform: scale(0.97);
+}
+
+.btn {
+  background: linear-gradient(135deg, #6aa0ff, #8b5cf6);
+  color: #fff;
+}
+.ghost {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.danger {
+  background: #2a0f1a;
+  color: #ffd6df;
+  border: 1px solid #572238;
+}
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* ── Pills / badges ─────────────────────────────────────── */
+.pill {
+  display: inline-block;
+  border: 1px solid #2b335b;
+  background: #111633;
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.pill.ok {
+  color: var(--ok);
+  border-color: #2b4c40;
+}
+.pill.warn {
+  color: var(--warn);
+  border-color: #5a4a22;
+}
+.pill.bad {
+  color: var(--bad);
+  border-color: #5a2632;
+}
+.pill.info {
+  color: var(--info);
+  border-color: #2b3d5a;
+}
+
+/* ── Color helpers ──────────────────────────────────────── */
+.ok {
+  color: var(--ok);
+}
+.bad {
+  color: var(--bad);
+}
+.warn {
+  color: var(--warn);
+}
+.info {
+  color: var(--info);
+}
+
+/* ── Dot indicator ──────────────────────────────────────── */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.ok {
+  background: var(--ok);
+}
+.dot.bad {
+  background: var(--bad);
+}
+.dot.warn {
+  background: var(--warn);
+}
+.dot.info {
+  background: var(--info);
+}
+
+/* ── Legend ─────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Note callout (RTL-safe via logical props) ──────────── */
+.note {
+  border-inline-start: 3px solid var(--info);
+  padding-inline-start: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ── KBD ────────────────────────────────────────────────── */
+.kbd {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+}
+
+/* ── Loading / spinner ──────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff33;
+  border-top-color: var(--info);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Tabs (clave de F6) ─────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.tab-btn:hover {
+  background: var(--grid);
+  color: var(--text);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #6aa0ff33, #8b5cf633);
+  color: var(--text);
+  border: 1px solid #6aa0ff55;
+}
+
+/* ── Score colour coding ────────────────────────────────── */
+.score-a {
+  color: var(--ok);
+}
+.score-b {
+  color: #90d4a0;
+}
+.score-c {
+  color: var(--warn);
+}
+.score-d {
+  color: var(--bad);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .g3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Print ──────────────────────────────────────────────── */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  aside,
+  nav.tab-nav,
+  button {
+    display: none !important;
+  }
+}

@@ -1,0 +1,42 @@
+/* Búsqueda de رواة — port de css/style.css:536 (#narratorSearchBox/Results). */
+.box {
+  position: relative;
+}
+.results {
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.item {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 1px solid var(--grid);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.item:last-child {
+  border-bottom: none;
+}
+.item:hover {
+  background: var(--panel);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.name {
+  font-weight: 700;
+}
+.empty {
+  padding: 8px;
+}

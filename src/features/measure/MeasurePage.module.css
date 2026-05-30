@@ -1,0 +1,21 @@
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.headerLeft {
+  flex: 1;
+  min-width: 160px;
+}
+.isnadView {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.8;
+  font-size: 13px;
+}
+.sectionLabel {
+  margin-bottom: 4px;
+}
