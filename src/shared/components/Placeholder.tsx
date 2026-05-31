@@ -1,6 +1,6 @@
 /**
- * Empty-state primitive para páginas en construcción.
- * Cada feature reemplaza este placeholder por su contenido real en su fase.
+ * Empty-state primitive for pages under construction.
+ * Each feature replaces this placeholder with its real content in its phase.
  */
 interface PlaceholderProps {
   title: string

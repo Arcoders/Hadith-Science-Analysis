@@ -1,4 +1,4 @@
-/* بطاقات الرواة — port de visualizer.js:367 inline styles + css/style.css avatar/card. */
+/* بطاقات الرواة — port of visualizer.js:367 inline styles + css/style.css avatar/card. */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

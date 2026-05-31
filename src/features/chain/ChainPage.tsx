@@ -1,7 +1,7 @@
 /**
- * Tab السند المرئي — ensambla las 4 visualizaciones SVG + بطاقات الرواة +
- * مفتاح الألوان. Port estructural de index.html #tab-chain. Lee el análisis
- * actual del store.
+ * السند المرئي tab — assembles the 4 SVG visualizations + بطاقات الرواة +
+ * مفتاح الألوان. Structural port of index.html #tab-chain. Reads the current
+ * analysis from the store.
  */
 import { useAnalysisStore } from '../../store/analysisStore'
 import { useUiStore } from '../../store/uiStore'

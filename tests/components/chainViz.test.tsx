@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 /**
- * F8 — render tests de las visualizaciones SVG. Verifican geometría (viewBox),
- * conteo de nodos y elementos canónicos (النبي ﷺ, ejes del radar, ciudades).
+ * F8 — render tests for the SVG visualizations. They verify geometry (viewBox),
+ * node count and canonical elements (النبي ﷺ, radar axes, cities).
  *
- * NOTA DE ENTORNO: requiere jsdom (bloqueado en Node < 20.12). Vive en
- * tests/components/ y se excluye del gate local; corre en CI con Node moderno.
+ * ENVIRONMENT NOTE: requires jsdom (blocked on Node < 20.12). Lives in
+ * tests/components/ and is excluded from the local gate; runs in CI with modern Node.
  */
 import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'

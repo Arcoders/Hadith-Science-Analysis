@@ -1,8 +1,8 @@
 /**
- * Cliente del API público de hadith (api.hadith.gading.dev). Port de
- * c:/SONA/js/api.js. El cache interno del original (`_cache`) se elimina — lo
- * gestiona TanStack Query (staleTime infinito). `splitIsnadMatn` se importa del
- * engine (es dominio).
+ * Client for the public hadith API (api.hadith.gading.dev). Port of
+ * c:/SONA/js/api.js. The original's internal cache (`_cache`) is removed — it's
+ * managed by TanStack Query (infinite staleTime). `splitIsnadMatn` is imported
+ * from the engine (it's domain logic).
  */
 import { HADITH_API_BASE, splitIsnadMatn } from '../../engine'
 
@@ -32,7 +32,7 @@ export interface HadithResult {
   fullArab: string
 }
 
-/** Respuesta cruda del API — solo los campos que consumimos. */
+/** Raw API response — only the fields we consume. */
 interface RawHadithResponse {
   data?: {
     contents?: { arab?: string; number?: number }
@@ -41,7 +41,7 @@ interface RawHadithResponse {
   contents?: { arab?: string }
 }
 
-/** fetch con reintentos (backoff lineal 600ms × intento). Port de api.js:28. */
+/** fetch with retries (linear backoff 600ms × attempt). Port of api.js:28. */
 async function fetchJson(url: string, retries = 2): Promise<RawHadithResponse> {
   let lastErr: unknown
   for (let i = 0; i <= retries; i++) {
@@ -71,12 +71,12 @@ export function guessGrade(collection: string): string {
   return 'حسن'
 }
 
-/** Lista de colecciones disponibles. */
+/** List of available collections. */
 export function listCollections(): CollectionMeta[] {
   return Object.values(COLLECTION_META)
 }
 
-/** Trae un hadith por colección + número. Port de api.js:50. */
+/** Fetches a hadith by collection + number. Port of api.js:50. */
 export async function fetchHadith(collection: string, number: number): Promise<HadithResult> {
   const url = `${HADITH_API_BASE}/books/${collection}/${number}`
   const data = await fetchJson(url)
@@ -96,7 +96,7 @@ export async function fetchHadith(collection: string, number: number): Promise<H
   }
 }
 
-/** Trae un hadith aleatorio de una colección. Port de api.js:84. */
+/** Fetches a random hadith from a collection. Port of api.js:84. */
 export async function fetchRandomHadith(collection: string): Promise<HadithResult> {
   const meta = COLLECTION_META[collection] || COLLECTION_META['bukhari']!
   const num = Math.floor(Math.random() * meta.total) + 1

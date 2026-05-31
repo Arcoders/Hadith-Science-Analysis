@@ -1,7 +1,7 @@
 /**
- * F8 — tests de los helpers puros de visualización (color + derivación de nodos).
- * Estos encapsulan la lógica de geometría/paleta que los componentes SVG usan.
- * Entorno node.
+ * F8 — tests for the pure visualization helpers (color + node derivation).
+ * These encapsulate the geometry/palette logic that the SVG components use.
+ * Node environment.
  */
 import { describe, it, expect } from 'vitest'
 import { gradeColor, verbColor, chainNodes } from '../../src/features/chain/chainColors'

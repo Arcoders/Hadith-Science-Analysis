@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
- * F11 — render tests de QuizPage/QuizRunner + EducationPage. Requiere jsdom
- * (CI con Node moderno).
+ * F11 — render tests for QuizPage/QuizRunner + EducationPage. Requires jsdom
+ * (CI with modern Node).
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
@@ -17,7 +17,7 @@ describe('QuizPage', () => {
     render(<QuizPage />)
     expect(screen.getByText(/اختبار معلوماتك/)).toBeInTheDocument()
     fireEvent.click(screen.getByText('ابدأ الاختبار'))
-    // running → muestra una pregunta (progreso x/5)
+    // running → shows a question (progress x/5)
     expect(screen.getByText(/^السؤال 1$/)).toBeInTheDocument()
   })
 })
@@ -27,12 +27,12 @@ describe('QuizRunner', () => {
     const single = [STATIC_QUESTIONS[0]!]
     render(<QuizRunner questions={single} onRestart={() => {}} />)
     const q = single[0]!
-    // click la opción correcta
+    // click the correct option
     const correctBtn = screen.getByText(new RegExp(q.choices[q.correct]!.slice(0, 10)))
     fireEvent.click(correctBtn)
     expect(screen.getByText(/إجابة صحيحة/)).toBeInTheDocument()
     fireEvent.click(screen.getByText(/عرض النتائج/))
-    // resultados → 100%
+    // results → 100%
     expect(screen.getByText('100%')).toBeInTheDocument()
   })
 
@@ -62,7 +62,7 @@ describe('EducationPage', () => {
   it('renders criteria, case studies and glossary', () => {
     renderEdu()
     expect(screen.getByText(/منهجية علم الحديث/)).toBeInTheDocument()
-    // "السلسلة الذهبية" aparece como دراسة حالة Y término del معجم → varios
+    // "السلسلة الذهبية" appears as a دراسة حالة AND a معجم term → several
     expect(screen.getAllByText('السلسلة الذهبية').length).toBeGreaterThan(0)
     expect(screen.getByText(/معجم المصطلحات/)).toBeInTheDocument()
   })

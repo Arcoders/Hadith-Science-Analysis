@@ -1,12 +1,12 @@
 /**
- * Banco de preguntas estáticas del quiz (sin AI). Port literal de
+ * Static quiz question bank (no AI). Literal port of
  * c:/SONA/js/quiz.js:11-122 (STATIC_QUESTIONS).
  */
 export interface QuizQuestion {
   id: string
   question: string
   choices: readonly string[]
-  /** Índice (0-based) de la opción correcta. */
+  /** Index (0-based) of the correct option. */
   correct: number
   explanation: string
 }

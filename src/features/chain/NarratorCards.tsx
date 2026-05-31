@@ -1,6 +1,6 @@
 /**
- * بطاقات الرواة. Port de visualizer.js:353-386 (drawNarratorCards).
- * Cada card: avatar (índice), nombre, طبقة/ciudad/وفاة, درجة %, أول نقد, مدلّس.
+ * بطاقات الرواة. Port of visualizer.js:353-386 (drawNarratorCards).
+ * Each card: avatar (index), name, طبقة/city/وفاة, درجة %, first نقد, مدلّس.
  */
 import type { AnalyzedLink, NarratorRecord } from '../../engine'
 import { TABAQAT } from '../../engine'

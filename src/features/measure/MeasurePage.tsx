@@ -1,10 +1,10 @@
 /**
- * Tab القياس — ensambla gauge, KPI/histograma, breakdown de pesos, vista del
- * isnad/matn y tabla de وصلات. Port estructural de index.html #tab-measure +
- * la lógica de analyzeOne/reloadResult de app.js.
+ * القياس tab — assembles gauge, KPI/histogram, weights breakdown, isnad/matn
+ * view and the وصلات table. Structural port of index.html #tab-measure +
+ * the analyzeOne/reloadResult logic of app.js.
  *
- * Lee todo del analysisStore. El KPI/histograma operan sobre los scores del
- * historial completo (el "batch" del original).
+ * Reads everything from the analysisStore. The KPI/histogram operate on the
+ * scores of the full history (the original's "batch").
  */
 import { useAnalysisStore } from '../../store/analysisStore'
 import { useUiStore } from '../../store/uiStore'

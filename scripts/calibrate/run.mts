@@ -1,21 +1,21 @@
 /**
- * Orquestador de F5. Pipeline:
+ * F5 orchestrator. Pipeline:
  *
- *   1. Carga golden dataset (22 cases)
- *   2. Split determinístico (seed fija): 5 hold-out + 17 training
- *   3. Precomputa (links, breakdown) para todos los cases (caro, una vez)
- *   4. Anneal sobre el training set precomputado → mejor profile
- *   5. Evalúa mejor profile sobre hold-out (UNBIASED metric)
- *   6. Persiste profile a `src/engine/constants.calibrated.ts`
- *   7. Emite reporte a `data/intermediate/calibrate-report.json`
- *   8. Imprime resumen + delta vs DEFAULT_PROFILE
+ *   1. Load golden dataset (22 cases)
+ *   2. Deterministic split (fixed seed): 5 hold-out + 17 training
+ *   3. Precompute (links, breakdown) for all cases (expensive, once)
+ *   4. Anneal over the precomputed training set → best profile
+ *   5. Evaluate best profile on hold-out (UNBIASED metric)
+ *   6. Persist profile to `src/engine/constants.calibrated.ts`
+ *   7. Emit report to `data/intermediate/calibrate-report.json`
+ *   8. Print summary + delta vs DEFAULT_PROFILE
  *
- * Uso:
+ * Usage:
  *   npm run calibrate
  *
- * No es destructivo de DEFAULT_PROFILE (default sigue siendo el JS legacy).
- * El calibrated profile vive en archivo separado y se importa explícitamente
- * (e.g. tests / UI / producción cuando se decida adoptarlo).
+ * Non-destructive to DEFAULT_PROFILE (default remains the JS legacy one).
+ * The calibrated profile lives in a separate file and is imported explicitly
+ * (e.g. tests / UI / production when adoption is decided).
  */
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -34,7 +34,7 @@ const ROOT = resolve(__dirname, '../..')
 const OUT_TS = resolve(ROOT, 'src/engine/constants.calibrated.ts')
 const OUT_REPORT = resolve(ROOT, 'data/intermediate/calibrate-report.json')
 
-// ─── Split determinístico: hold-out por seed mulberry32 ──────────────────
+// ─── Deterministic split: hold-out by mulberry32 seed ───────────────────
 function splitTrainHoldout(
   cases: readonly GoldenCase[],
   holdoutSize: number,
@@ -71,7 +71,7 @@ console.log(`Holdout: ${holdout.length} cases (${holdout.map((c) => c.id).join('
 console.log(`DB: ${NARRATORS_DB.length} narrators`)
 console.log('')
 
-// Precompute (links, breakdown) — caro, una vez.
+// Precompute (links, breakdown) — expensive, once.
 console.log('Precomputing links/breakdown for all cases...')
 const tPre = Date.now()
 const trainPC = precomputeCases(train, NARRATORS_DB)
@@ -80,7 +80,7 @@ const combinedPC = precomputeCases(GOLDEN_DATASET, NARRATORS_DB)
 console.log(`  done in ${((Date.now() - tPre) / 1000).toFixed(1)}s`)
 console.log('')
 
-// Evaluación inicial con DEFAULT_PROFILE
+// Initial evaluation with DEFAULT_PROFILE
 const initialTrain = evaluateProfile(trainPC, DEFAULT_PROFILE)
 const initialHoldout = evaluateProfile(holdoutPC, DEFAULT_PROFILE)
 console.log('Default profile:')
@@ -88,7 +88,7 @@ console.log(`  train  → weightedF1=${initialTrain.metrics.weightedF1.toFixed(3
 console.log(`  holdout→ weightedF1=${initialHoldout.metrics.weightedF1.toFixed(3)}  acc=${initialHoldout.metrics.accuracy.toFixed(3)}  violations=${initialHoldout.metrics.violations}  score=${initialHoldout.score.toFixed(1)}`)
 console.log('')
 
-// Anneal sobre el training set precomputado
+// Anneal over the precomputed training set
 console.log(`Annealing (${DEFAULT_CONFIG.iterations} iters, seed=${DEFAULT_CONFIG.seed})...`)
 const t0 = Date.now()
 const result = anneal(
@@ -101,7 +101,7 @@ console.log(`  initial score: ${result.initialScore.toFixed(1)}`)
 console.log(`  best score:    ${result.bestScore.toFixed(1)}  (Δ ${(result.bestScore - result.initialScore).toFixed(1)})`)
 console.log('')
 
-// Evaluar best profile en hold-out
+// Evaluate best profile on hold-out
 const bestTrain = evaluateProfile(trainPC, result.best)
 const bestHoldout = evaluateProfile(holdoutPC, result.best)
 console.log('Best profile (post-anneal):')
@@ -130,8 +130,8 @@ function fmtProfile(p: CalibrationProfile): string {
 // To use:  import { CALIBRATED_PROFILE } from '@/engine/constants.calibrated'
 //          const engine = new Engine(NARRATORS_DB, CALIBRATED_PROFILE)
 //
-// DEFAULT_PROFILE in constants.ts continúa siendo el JS legacy (preservado para
-// parity tests). Re-run \`npm run calibrate\` para regenerar.
+// DEFAULT_PROFILE in constants.ts remains the JS legacy one (preserved for
+// parity tests). Re-run \`npm run calibrate\` to regenerate.
 import type { CalibrationProfile } from './types'
 
 export const CALIBRATED_PROFILE: CalibrationProfile = {

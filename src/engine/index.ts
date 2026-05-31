@@ -1,5 +1,5 @@
 /**
- * API pública del engine. La UI debe importar SOLO desde aquí.
+ * Public engine API. The UI must import ONLY from here.
  */
 export type {
   GeoPoint,
@@ -102,14 +102,15 @@ import { Engine } from './scoring/Engine'
 import { NARRATORS_DB, NARRATORS_DB_ORIGINAL, NARRATORS_DB_EXTRAS } from '../data/narrators'
 
 /**
- * Singleton de producción — usa la DB combinada (original + extras de F4+).
+ * Production singleton — uses the combined DB (original + F4+ extras).
  */
 export const ENGINE = new Engine(NARRATORS_DB)
 
 /**
- * Singleton "frozen" — usa solo los 140 narradores del JS legacy. Es lo que
- * el parity test contra cases.json consume; añadir narradores a EXTRAS no
- * debe romper la parity contra el snapshot del motor JS original.
+ * Frozen singleton — uses only the frozen legacy-JS narrators
+ * (NARRATORS_DB_ORIGINAL). This is what the parity test against cases.json
+ * consumes; adding narrators to EXTRAS must not break parity against the
+ * original JS engine snapshot.
  */
 export const ENGINE_ORIGINAL = new Engine(NARRATORS_DB_ORIGINAL)
 

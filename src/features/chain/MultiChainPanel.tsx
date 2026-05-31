@@ -1,8 +1,8 @@
 /**
- * Panel de المتابعات/الشواهد (F13) + كشف الشذوذ (F14). El usuario introduce
- * 2-3 طرق (إسناد + متن) del mismo حديث:
- *   - si los متون CONCUERDAN → متابعات/شواهد تقوّي (analyzeMultiChain).
- *   - si DIVERGEN → إحداها شاذّة (analyzeVariants).
+ * المتابعات/الشواهد panel (F13) + كشف الشذوذ (F14). The user enters
+ * 2-3 طرق (إسناد + متن) of the same حديث:
+ *   - if the متون AGREE → متابعات/شواهد strengthen (analyzeMultiChain).
+ *   - if they DIVERGE → إحداها شاذّة (analyzeVariants).
  */
 import { useState } from 'react'
 import {

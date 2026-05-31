@@ -1,24 +1,24 @@
 /**
- * Simulated annealing solver para CalibrationProfile.
+ * Simulated annealing solver for CalibrationProfile.
  *
- * - 10 parámetros libres (5 thresholds + 5 weights)
- * - Constraints duros: thresholds strictly decreasing; weights renormalizan a 1
- * - PRNG seedeable para reproducibilidad
+ * - 10 free parameters (5 thresholds + 5 weights)
+ * - Hard constraints: thresholds strictly decreasing; weights renormalize to 1
+ * - Seedable PRNG for reproducibility
  */
 import type { CalibrationProfile, Weights, ClassifyThresholds } from '../../src/engine/index.ts'
 import { DEFAULT_PROFILE } from '../../src/engine/index.ts'
 import type { ObjectiveResult } from './objective.mts'
 
 export interface AnnealConfig {
-  /** Iteraciones totales. */
+  /** Total iterations. */
   iterations: number
-  /** Temperature inicial. */
+  /** Initial temperature. */
   t0: number
-  /** Factor de enfriamiento por iteración (T *= cool). */
+  /** Cooling factor per iteration (T *= cool). */
   cool: number
-  /** Seed del PRNG. */
+  /** PRNG seed. */
   seed: number
-  /** Stdev (relativo al rango) del perturbation gaussiano. */
+  /** Stdev (relative to the range) of the gaussian perturbation. */
   stepSize: number
 }
 
@@ -30,7 +30,7 @@ export const DEFAULT_CONFIG: AnnealConfig = {
   stepSize: 0.15,
 }
 
-// ─── PRNG seedeable (mulberry32, mismo que parity-snapshot) ──────────────
+// ─── Seedable PRNG (mulberry32, same as parity-snapshot) ─────────────────
 function mulberry32(seed: number): () => number {
   let s = seed >>> 0
   return () => {
@@ -49,7 +49,7 @@ function gaussian(rng: () => number): number {
   return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)
 }
 
-// ─── Rangos válidos para cada parámetro ──────────────────────────────────
+// ─── Valid ranges for each parameter ─────────────────────────────────────
 interface ParamRange { lo: number; hi: number }
 const THRESHOLD_RANGES: Record<keyof Pick<ClassifyThresholds, 'sahih' | 'hasan' | 'hasanLighairih' | 'daif' | 'daifJiddan'>, ParamRange> = {
   sahih: { lo: 70, hi: 95 },
@@ -64,7 +64,7 @@ function clamp(v: number, range: ParamRange): number {
   return Math.max(range.lo, Math.min(range.hi, v))
 }
 
-/** Normaliza weights a suma=1 y los clampa al rango individual. */
+/** Normalizes weights to sum=1 and clamps them to the individual range. */
 function normalizeWeights(w: Weights): Weights {
   const clamped: Weights = {
     w1: clamp(w.w1, WEIGHT_RANGE),
@@ -97,10 +97,10 @@ function enforceThresholdsOrder(t: ClassifyThresholds): ClassifyThresholds {
 }
 
 /**
- * Genera un vecino: perturba UN parámetro con gaussian(0, stepSize × range).
+ * Generates a neighbor: perturbs ONE parameter with gaussian(0, stepSize × range).
  */
 function neighbor(profile: CalibrationProfile, rng: () => number, stepSize: number): CalibrationProfile {
-  // 10 dims: 5 thresholds + 5 weights. Cualquiera con prob igual.
+  // 10 dims: 5 thresholds + 5 weights. Each with equal probability.
   const dim = Math.floor(rng() * 10)
 
   if (dim < 5) {

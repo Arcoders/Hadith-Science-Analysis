@@ -1,8 +1,8 @@
 /**
- * Validación de schema del golden dataset. Es el ÚNICO gate de F3 (hard fail
- * en CI). La medición de precisión vs el engine es no-gating en F3 — vive en
- * scripts/golden-baseline/run.mts y emite CALIBRATION.md. F5 promueve la
- * precisión a gate después de calibrar.
+ * Golden dataset schema validation. It's F3's ONLY gate (hard fail in CI).
+ * Accuracy measurement vs the engine is non-gating in F3 — it lives in
+ * scripts/golden-baseline/run.mts and emits CALIBRATION.md. F5 promotes
+ * accuracy to a gate after calibrating.
  */
 import { describe, it, expect } from 'vitest'
 import { GOLDEN_DATASET } from '@/data/golden'

@@ -1,4 +1,4 @@
-/* KPI strip — port de css/style.css:166 (.kpi). */
+/* KPI strip — port of css/style.css:166 (.kpi). */
 .kpi {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

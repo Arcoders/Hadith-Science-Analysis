@@ -1,7 +1,7 @@
 /**
- * Helpers de color para las visualizaciones del isnad. Port literal de
- * c:/SONA/js/visualizer.js:17-30 (gradeColor + verbColor). Los umbrales y hex
- * exactos se preservan — son la paleta calibrada del original.
+ * Color helpers for the isnad visualizations. Literal port of
+ * c:/SONA/js/visualizer.js:17-30 (gradeColor + verbColor). The exact thresholds
+ * and hex values are preserved — they are the original's calibrated palette.
  */
 import type { AnalyzedLink, NarratorRecord } from '../../engine'
 
@@ -30,8 +30,8 @@ export function verbColor(verb: string | undefined, isTadlis: boolean): string {
 }
 
 /**
- * Deriva la lista ordenada de narradores de un isnad analizado:
- * [student[0], teacher[0], teacher[1], …]. Equivale a
+ * Derives the ordered list of narrators from an analyzed isnad:
+ * [student[0], teacher[0], teacher[1], …]. Equivalent to
  * `[analysis[0].student, ...analysis.map(l => l.teacher)]`.
  */
 export function chainNodes(links: readonly AnalyzedLink[]): NarratorRecord[] {

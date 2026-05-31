@@ -1,6 +1,6 @@
 /**
- * Typed loader del golden dataset. Importa el JSON con assertion para mantener
- * el contrato strict mode. La validación de schema vive en tests/golden/dataset.test.ts.
+ * Typed loader for the golden dataset. Imports the JSON with an assertion to
+ * keep the strict-mode contract. Schema validation lives in tests/golden/dataset.test.ts.
  */
 import type { HadithGrade } from '@/engine'
 import goldenJson from './hadiths.json' with { type: 'json' }
@@ -22,7 +22,7 @@ export interface GoldenCase {
   notes: string
 }
 
-// El cast pasa por `unknown` porque TS infiere `expectedScoreRange: number[]` y
-// `expectedGrade: string` desde el JSON. La validación de schema en runtime se
-// hace en tests/golden/dataset.test.ts.
+// The cast goes through `unknown` because TS infers `expectedScoreRange: number[]`
+// and `expectedGrade: string` from the JSON. Runtime schema validation is done
+// in tests/golden/dataset.test.ts.
 export const GOLDEN_DATASET: readonly GoldenCase[] = goldenJson as unknown as readonly GoldenCase[]

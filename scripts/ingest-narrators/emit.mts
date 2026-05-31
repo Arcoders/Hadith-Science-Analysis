@@ -1,8 +1,8 @@
 /**
- * Emite los IntermediateRecord validados como archivos TypeScript bajo
- * src/data/narrators/taqrib/layer-{N}.ts, uno por طبقة. Cada shard exporta
- * `TAQRIB_LAYER_N: NarratorRecord[]`. El barril
- * src/data/narrators/taqrib/index.ts re-exporta el flatten combinado.
+ * Emits the validated IntermediateRecords as TypeScript files under
+ * src/data/narrators/taqrib/layer-{N}.ts, one per طبقة. Each shard exports
+ * `TAQRIB_LAYER_N: NarratorRecord[]`. The barrel
+ * src/data/narrators/taqrib/index.ts re-exports the combined flatten.
  */
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
@@ -26,7 +26,7 @@ function narratorTypeFor(layer: number): string | null {
   return null
 }
 
-/** Escapa una string para emitirla como literal TS con comillas simples. */
+/** Escapes a string to emit it as a TS literal with single quotes. */
 function tsString(s: string): string {
   return "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
 }
@@ -104,7 +104,7 @@ ${spread}
   writeFileSync(join(outDir, 'index.ts'), content, 'utf-8')
 }
 
-/** Borra layer-*.ts y index.ts previos para evitar shards huérfanos. */
+/** Deletes previous layer-*.ts and index.ts to avoid orphan shards. */
 function cleanOutDir(outDir: string): void {
   try {
     for (const f of readdirSync(outDir)) {

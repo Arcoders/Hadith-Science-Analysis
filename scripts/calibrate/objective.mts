@@ -1,21 +1,21 @@
 /**
- * Objective function — evalúa un `CalibrationProfile` contra el golden dataset.
+ * Objective function — evaluates a `CalibrationProfile` against the golden dataset.
  *
- * Métrica primaria: weighted F1 across HadithGrade classes, ponderado por
- * support (número de cases por categoría esperada).
+ * Primary metric: weighted F1 across HadithGrade classes, weighted by
+ * support (number of cases per expected category).
  *
- * Hard constraint (del plan F5): NINGÚN case con `expectedGrade = موضوع`
- * puede clasificarse como ≥ حسن لغيره. Cada violación incurre penalty -100.
+ * Hard constraint (from plan F5): NO case with `expectedGrade = موضوع`
+ * may be classified as ≥ حسن لغيره. Each violation incurs a -100 penalty.
  *
- * El solver maximiza `score = weightedF1*100 - penalty*100`. Rango efectivo:
- *   - sin violaciones: [0, 100]
- *   - con violaciones: puede ser negativo
+ * The solver maximizes `score = weightedF1*100 - penalty*100`. Effective range:
+ *   - without violations: [0, 100]
+ *   - with violations: can be negative
  *
  * ── PERFORMANCE ────────────────────────────────────────────────────────────
- * Observación clave: `analyzeLink` y `breakdown` son INDEPENDIENTES del
- * profile. Solo `overall` (weights) y `classifyHadith` (thresholds) dependen.
- * Por eso `precomputeCases` corre el matcher caro una vez; luego cada
- * evaluación de profile en el solver es O(cases) con cálculos triviales.
+ * Key observation: `analyzeLink` and `breakdown` are INDEPENDENT of the
+ * profile. Only `overall` (weights) and `classifyHadith` (thresholds) depend on it.
+ * That's why `precomputeCases` runs the expensive matcher once; then each
+ * profile evaluation in the solver is O(cases) with trivial computations.
  */
 import type {
   AnalyzedLink,
@@ -53,12 +53,12 @@ export interface ObjectiveMetrics {
 }
 
 export interface ObjectiveResult {
-  /** Score que el solver MAXIMIZA. */
+  /** Score the solver MAXIMIZES. */
   score: number
   metrics: ObjectiveMetrics
 }
 
-/** Resultado precomputado por case: todo lo que no depende del profile. */
+/** Precomputed result per case: everything that does not depend on the profile. */
 export interface PrecomputedCase {
   id: string
   expected: HadithGrade
@@ -68,8 +68,8 @@ export interface PrecomputedCase {
 }
 
 /**
- * Precomputa `links` y `breakdown` para cada case (independientes del profile).
- * Esto evita rehacer el bestNarratorMatch en cada iteración del solver.
+ * Precomputes `links` and `breakdown` for each case (independent of the profile).
+ * This avoids redoing bestNarratorMatch on every solver iteration.
  */
 export function precomputeCases(
   cases: readonly GoldenCase[],
@@ -86,7 +86,7 @@ export function precomputeCases(
   return out
 }
 
-/** Aplica un profile a cases precomputados — O(cases), barato. */
+/** Applies a profile to precomputed cases — O(cases), cheap. */
 function evaluatePrecomputed(
   cases: readonly PrecomputedCase[],
   profile: CalibrationProfile,
@@ -163,7 +163,7 @@ function computeF1Metrics(evaluations: readonly CaseEvaluation[]): {
   }
 }
 
-/** Evalúa un profile sobre cases precomputados. */
+/** Evaluates a profile over precomputed cases. */
 export function evaluateProfile(
   cases: readonly PrecomputedCase[],
   profile: CalibrationProfile,

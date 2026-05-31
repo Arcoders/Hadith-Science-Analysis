@@ -1,6 +1,6 @@
 /**
- * Hook de TanStack Query para traer un hadith. Keyed por [collection, number]
- * → re-pedir el mismo número golpea cache (staleTime infinito).
+ * TanStack Query hook to fetch a hadith. Keyed by [collection, number]
+ * → re-requesting the same number hits cache (infinite staleTime).
  */
 import { useQuery } from '@tanstack/react-query'
 import { fetchHadith, type HadithResult } from './hadithApi'

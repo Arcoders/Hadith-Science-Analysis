@@ -1,7 +1,7 @@
 /**
- * Tab التعليم — المعايير الخمسة (accordion) + دراسات حالة + معجم المصطلحات.
- * Port estructural de index.html #tab-education + education.js (build*).
- * Las دراسات حالة cargan el isnad/matn y lo analizan (analyzeText) → /measure.
+ * التعليم tab — المعايير الخمسة (accordion) + دراسات حالة + معجم المصطلحات.
+ * Structural port of index.html #tab-education + education.js (build*).
+ * The دراسات حالة load the isnad/matn and analyze it (analyzeText) → /measure.
  */
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'

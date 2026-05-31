@@ -1,8 +1,8 @@
 /**
- * Validadores de IntermediateRecord. Clasifica entries en tres pools:
- *   - valid:   todos los campos críticos presentes y coherentes
- *   - review:  algún campo faltante o sospechoso; no se emite pero se reporta
- *   - rejected: violación dura (sin nombre, layer inválido, birth>death)
+ * IntermediateRecord validators. Classifies entries into three pools:
+ *   - valid:   all critical fields present and coherent
+ *   - review:  some missing or suspicious field; not emitted but reported
+ *   - rejected: hard violation (no name, invalid layer, birth>death)
  */
 import type { IntermediateRecord } from './parse.mts'
 import { GRADE_MAP } from '../../src/engine/constants.ts'
@@ -15,7 +15,7 @@ export interface ValidationResult {
   issues: string[]
 }
 
-/** Ventana razonable de fallecimiento por طبقة (años hijri). ±15 holgura. */
+/** Reasonable death window per طبقة (hijri years). ±15 slack. */
 const LAYER_DEATH_WINDOW: Record<number, [number, number]> = {
   1: [10, 110],
   2: [60, 130],

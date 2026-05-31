@@ -1,6 +1,6 @@
 /**
- * F10 — tests del cliente hadithApi contra MSW. Entorno node (usa fetch +
- * msw/node). Verifica el fetch, el parseo de la respuesta y splitIsnadMatn.
+ * F10 — hadithApi client tests against MSW. Node environment (uses fetch +
+ * msw/node). Verifies the fetch, the response parsing, and splitIsnadMatn.
  */
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest'
 import { server } from '../../src/test/msw/server'

@@ -1,7 +1,7 @@
 /**
- * analyzeMatn — heurísticas básicas de calidad del متن.
- * Port literal de engine.js:180-208. F2 preserva el algoritmo; F12+ añade
- * detección de إدراج / غرابة estructural.
+ * analyzeMatn — basic متن quality heuristics.
+ * Literal port of engine.js:180-208. F2 preserves the algorithm; F12+ adds
+ * إدراج / structural غرابة detection.
  */
 import type { MatnAnalysis } from '../types'
 import { stripTashkeel } from '../matching/normalize'

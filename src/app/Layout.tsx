@@ -1,10 +1,10 @@
 /**
- * Shell de la app: sidebar (placeholder hasta F7) + main panel con TabNav + Outlet.
+ * App shell: sidebar (placeholder until F7) + main panel with TabNav + Outlet.
  *
- * Las 6 rutas se montan como children del Outlet. NavLink resuelve el activo
- * automáticamente — el `tabBtnActive` se aplica en `className={({isActive})}`.
+ * The 6 routes are mounted as children of the Outlet. NavLink resolves the
+ * active one automatically — `tabBtnActive` is applied in `className={({isActive})}`.
  *
- * Notación bracket en styles[...] viene de strict TS `noPropertyAccessFromIndexSignature`.
+ * Bracket notation in styles[...] comes from strict TS `noPropertyAccessFromIndexSignature`.
  */
 import { NavLink, Outlet } from 'react-router-dom'
 import styles from './Layout.module.css'

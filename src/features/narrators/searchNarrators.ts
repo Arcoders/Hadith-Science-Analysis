@@ -1,7 +1,7 @@
 /**
- * Búsqueda de narradores sobre la DB. Port de ui.js:455 (filter por
- * name/city/gradeText includes). Pura y testeable; el debounce vive en el
- * componente.
+ * Narrator search over the DB. Port of ui.js:455 (filter by
+ * name/city/gradeText includes). Pure and testable; the debounce lives in the
+ * component.
  */
 import type { NarratorRecord } from '../../engine'
 

@@ -1,12 +1,12 @@
 /**
- * Modal accesible — port de css/style.css .modal-overlay + showNarratorModal,
- * con mejoras de a11y exigidas por el plan (F16 adelantado aquí):
+ * Accessible modal — port of css/style.css .modal-overlay + showNarratorModal,
+ * with the a11y improvements required by the plan (F16 brought forward here):
  *   - role="dialog" + aria-modal
- *   - focus trap (Tab/Shift+Tab ciclan dentro del modal)
- *   - Escape cierra
- *   - click en overlay cierra
- *   - restaura el foco al elemento previo al cerrar
- *   - autofocus en el botón de cierre
+ *   - focus trap (Tab/Shift+Tab cycle within the modal)
+ *   - Escape closes
+ *   - click on overlay closes
+ *   - restores focus to the previously-focused element on close
+ *   - autofocus on the close button
  */
 import { useEffect, useRef, type ReactNode } from 'react'
 import styles from './Modal.module.css'
@@ -29,7 +29,7 @@ export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
   useEffect(() => {
     if (!open) return
     prevFocus.current = document.activeElement as HTMLElement | null
-    // autofocus al botón de cierre tras montar
+    // autofocus the close button after mounting
     closeBtnRef.current?.focus()
 
     const onKey = (e: KeyboardEvent) => {

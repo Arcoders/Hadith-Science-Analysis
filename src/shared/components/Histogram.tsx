@@ -1,6 +1,6 @@
 /**
- * Histograma de scores en 10 bins (0-9,10-19,…,90-100). Port de ui.js:35
- * (renderHist) — incluye el color-coding por bin (ok/neutral/warn/bad).
+ * Score histogram in 10 bins (0-9,10-19,…,90-100). Port of ui.js:35
+ * (renderHist) — includes per-bin color-coding (ok/neutral/warn/bad).
  */
 import styles from './Histogram.module.css'
 
@@ -13,7 +13,7 @@ const BIN_COUNT = 10
 function binColor(i: number): string | undefined {
   // ui.js:45 — i>=8 ok, i>=6 neutral, i>=4 warn, else bad.
   if (i >= 8) return 'var(--ok)'
-  if (i >= 6) return undefined // gradiente por defecto
+  if (i >= 6) return undefined // default gradient
   if (i >= 4) return 'var(--warn)'
   return 'var(--bad)'
 }

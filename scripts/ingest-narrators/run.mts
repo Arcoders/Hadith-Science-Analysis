@@ -1,12 +1,12 @@
 /**
- * Orquestador end-to-end:
+ * End-to-end orchestrator:
  *   data/raw/taqrib-tahdhib.txt
- *     → parse (segmentación + extractores)
- *     → validate (clasificar valid/review/rejected)
- *     → emit (TypeScript sharded por طبقة a src/data/narrators/taqrib/)
- *     → reporte a data/intermediate/taqrib-report.json
+ *     → parse (segmentation + extractors)
+ *     → validate (classify valid/review/rejected)
+ *     → emit (TypeScript sharded per طبقة to src/data/narrators/taqrib/)
+ *     → report to data/intermediate/taqrib-report.json
  *
- * Uso:
+ * Usage:
  *   npm run db:ingest:taqrib
  *
  * Output:
@@ -14,8 +14,8 @@
  *   - src/data/narrators/taqrib/index.ts (barrel)
  *   - data/intermediate/taqrib-report.json (review + rejected, gitignored)
  *
- * Exit code 1 si: archivo no existe, 0 entries parseados, o tasa de rejected
- * > 30% (señal de que el formato del corpus no es el esperado).
+ * Exit code 1 if: file does not exist, 0 entries parsed, or rejected rate
+ * > 30% (a signal that the corpus format is not what's expected).
  */
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'

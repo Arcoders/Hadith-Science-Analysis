@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
- * F9 — render tests de Modal (a11y), NarratorModal, IllalPanel, NarratorSearch.
- * Requiere jsdom (bloqueado en Node < 20.12). Corre en CI con Node moderno.
+ * F9 — render tests for Modal (a11y), NarratorModal, IllalPanel, NarratorSearch.
+ * Requires jsdom (blocked on Node < 20.12). Runs in CI with modern Node.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
@@ -109,7 +109,7 @@ describe('IllalPanel', () => {
       matn: '',
     })
     render(<IllalPanel illal={r.illal} />)
-    // al menos debe renderizar sin crash; el panel muestra estado limpio o cards
+    // at minimum it must render without crashing; the panel shows the clean state or cards
     expect(document.body.textContent).toBeTruthy()
   })
 })
@@ -133,7 +133,7 @@ describe('NarratorSearch', () => {
     )
     const input = screen.getByLabelText('بحث في الرواة')
     fireEvent.change(input, { target: { value: 'مالك' } })
-    // debounce 200ms; la búsqueda puede devolver varios resultados
+    // debounce 200ms; the search may return several results
     const options = await screen.findAllByRole('option', {}, { timeout: 1000 })
     fireEvent.click(options[0]!)
     expect(screen.getByRole('dialog')).toBeInTheDocument()

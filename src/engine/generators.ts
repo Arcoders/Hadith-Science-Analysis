@@ -1,8 +1,8 @@
 /**
- * Generadores de أسانيد y متون sintéticos. Port literal de engine.js:436-512.
+ * Synthetic أسانيد and متون generators. Literal port of engine.js:436-512.
  *
- * Solo se usan en tests / batch run. La generación es estocástica (depende de
- * Math.random); el parity runner los inyecta tras seedear Math.random.
+ * Used only in tests / batch runs. Generation is stochastic (depends on
+ * Math.random); the parity runner injects them after seeding Math.random.
  */
 import type { NarratorRecord } from './types'
 import { WORDS, DIACS, GEO } from './constants'

@@ -1,6 +1,6 @@
 /**
- * F12 — tests de los detectores avanzados de علل (قلب، تصحيف، إدراج، مخالفة).
- * Entorno node. Usa fixtures sintéticos de AnalyzedLink + la DB real para تصحيف.
+ * F12 — tests for the advanced علل detectors (قلب، تصحيف، إدراج، مخالفة).
+ * Node environment. Uses synthetic AnalyzedLink fixtures + the real DB for تصحيف.
  */
 import { describe, it, expect } from 'vitest'
 import {
@@ -14,7 +14,7 @@ import {
   type NarratorRecord,
 } from '../../src/engine'
 
-// ─── Fixtures mínimos ──────────────────────────────────────────────────────
+// ─── Minimal fixtures ───────────────────────────────────────────────────────
 function mkNarrator(p: Partial<NarratorRecord> & { name: string }): NarratorRecord {
   return {
     name: p.name,
@@ -122,9 +122,9 @@ describe('detectIdraj', () => {
 
 describe('rasmSkeleton', () => {
   it('maps dotting-confusable letters to the same skeleton', () => {
-    // ب ت ث ن ي → mismo grupo de dientes → todas al mismo representante
+    // ب ت ث ن ي → same teeth group → all to the same representative
     expect(rasmSkeleton('بتثني')).toBe(rasmSkeleton('تنبيث'))
-    // حُريز / جريز comparten rasm (ح/ج mismo grupo, ر, ي, ز)
+    // حُريز / جريز share the rasm (ح/ج same group, ر, ي, ز)
     expect(rasmSkeleton('حريز')).toBe(rasmSkeleton('جريز'))
   })
 

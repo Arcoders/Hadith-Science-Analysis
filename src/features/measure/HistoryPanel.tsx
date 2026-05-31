@@ -1,7 +1,7 @@
 /**
- * Panel del historial (السجل الأخير). Port de ui.js:425 (renderHistory).
- * Muestra las 15 entradas más recientes; click → loadFromHistory (re-analiza).
- * Botón مسح limpia todo.
+ * History panel (السجل الأخير). Port of ui.js:425 (renderHistory).
+ * Shows the 15 most recent entries; click → loadFromHistory (re-analyzes).
+ * The مسح button clears everything.
  */
 import { useNavigate } from 'react-router-dom'
 import { useAnalysisStore } from '../../store/analysisStore'

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * F13 — render test de MultiChainPanel. Requiere jsdom (CI con Node moderno).
+ * F13 — render test for MultiChainPanel. Requires jsdom (CI with modern Node).
  */
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'

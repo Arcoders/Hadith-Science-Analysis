@@ -1,8 +1,8 @@
 /**
- * Tests del pipeline de ingestión sobre un mock fixture estilo الشاملة.
+ * Tests for the ingestion pipeline over a الشاملة-style mock fixture.
  *
- * Cuando el usuario provea taqrib-tahdhib.txt real, estos tests siguen
- * validando que la lógica de parsing no se rompió.
+ * When the user provides a real taqrib-tahdhib.txt, these tests keep validating
+ * that the parsing logic didn't break.
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'

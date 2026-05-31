@@ -1,5 +1,5 @@
 /**
- * معجم المصطلحات. Port literal de c:/SONA/js/education.js:8-45 (GLOSSARY).
+ * معجم المصطلحات. Literal port of c:/SONA/js/education.js:8-45 (GLOSSARY).
  */
 export interface GlossaryTerm {
   term: string

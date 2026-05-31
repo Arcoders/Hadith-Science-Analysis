@@ -1,8 +1,8 @@
 /**
- * Mخطط السند الرأسي (SVG). Port literal de visualizer.js:35-151.
- * Geometría exacta preservada: W=360, NH=76, GAP=52, NW=300.
+ * مخطط السند الرأسي (SVG). Literal port of visualizer.js:35-151.
+ * Exact geometry preserved: W=360, NH=76, GAP=52, NW=300.
  *
- * `onNarratorClick` es opcional (F9 lo cablea al modal del راوي).
+ * `onNarratorClick` is optional (F9 wires it to the راوي modal).
  */
 import type { AnalyzedLink, NarratorRecord } from '../../engine'
 import { TABAQAT } from '../../engine'

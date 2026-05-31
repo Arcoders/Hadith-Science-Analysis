@@ -1,25 +1,25 @@
 /**
- * Detectores de علل avanzados (F12) — los 4 que NO requieren corpus multi-طريق:
- *   1. قلب          — انقلاب ترتيب شيخ/تلميذ (relación conocida invertida)
+ * Advanced علل detectors (F12) — the 4 that do NOT require a multi-طريق corpus:
+ *   1. قلب          — انقلاب ترتيب شيخ/تلميذ (known relationship inverted)
  *   2. تصحيف        — اسم يلتبس بآخر بسبب اختلاف الإعجام (نفس الرسم)
- *   3. إدراج        — عبارة مُقحَمة في المتن (heurístico)
- *   4. مخالفة الثقات — راوٍ ضعيف بين ثقات (proxy parcial حتى توفّر الطرق في F14)
+ *   3. إدراج        — عبارة مُقحَمة في المتن (heuristic)
+ *   4. مخالفة الثقات — راوٍ ضعيف بين ثقات (partial proxy حتى توفّر الطرق في F14)
  *
- * Puros: no mutan estado. Operan sobre los AnalyzedLink ya resueltos + la DB.
- * NO entran en `detectIllal` (frozen para parity) — se exponen vía
- * `Engine.detectIllalExtended`.
+ * Pure: they do not mutate state. They operate on the already-resolved
+ * AnalyzedLink + the DB. They do NOT enter `detectIllal` (frozen for parity) —
+ * exposed via `Engine.detectIllalExtended`.
  */
 import type { AnalyzedLink, Illah, NarratorRecord } from '../types'
 import { normName } from '../matching/normalize'
 import { rasmSkeleton } from './rasm'
 
-/** Deriva los nodos ordenados del isnad: [student[0], ...teachers]. */
+/** Derives the ordered isnad nodes: [student[0], ...teachers]. */
 function nodesOf(links: readonly AnalyzedLink[]): NarratorRecord[] {
   if (!links.length) return []
   return [links[0]!.student, ...links.map((l) => l.teacher)]
 }
 
-/** ¿Aparece `name` (normalizado) en la lista de relaciones? (igualdad o inclusión). */
+/** Does `name` (normalized) appear in the relations list? (equality or inclusion). */
 function nameInList(name: string, list: readonly string[] | undefined): boolean {
   if (!list?.length || !name) return false
   const target = normName(name)
@@ -38,10 +38,10 @@ export function detectQalb(links: readonly AnalyzedLink[]): Illah[] {
   for (const link of links) {
     const { student, teacher } = link
     if (student.__unknown || teacher.__unknown) continue
-    // Dirección correcta conocida: el طالب روى عن الشيخ.
+    // Known correct direction: the طالب روى عن الشيخ.
     const forwardKnown =
       nameInList(teacher.name, student.teachers) || nameInList(student.name, teacher.students)
-    // Dirección inversa conocida: el "شيخ" هو في الحقيقة تلميذ الطالب.
+    // Known reverse direction: the "شيخ" هو في الحقيقة تلميذ الطالب.
     const reverseKnown =
       nameInList(teacher.name, student.students) || nameInList(student.name, teacher.teachers)
     if (reverseKnown && !forwardKnown) {
@@ -73,7 +73,7 @@ export function detectTashif(
     seen.add(nm)
     const skel = rasmSkeleton(n.name)
     if (skel.length < 4) continue
-    // Busca otro راوٍ con el mismo rasm pero اسم مختلف.
+    // Look for another راوٍ with the same rasm but a different اسم.
     let confus: NarratorRecord | undefined
     for (const other of db) {
       if (other === n || other.__unknown) continue
@@ -99,9 +99,9 @@ export function detectTashif(
   return out
 }
 
-// ─── 3. إدراج — عبارة مُقحَمة في المتن (heurístico) ─────────────────────────
-// Nota: \b NO funciona con árabe (es para Latin word chars). Usamos fronteras
-// explícitas por espacio/علامة (^|[\s،.]) + lookahead.
+// ─── 3. إدراج — عبارة مُقحَمة في المتن (heuristic) ──────────────────────────
+// Note: \b does NOT work with Arabic (it's for Latin word chars). We use
+// explicit boundaries by space/علامة (^|[\s،.]) + lookahead.
 const IDRAJ_MARKERS: readonly RegExp[] = [
   /(?:^|[\s،.])يعني(?=[\s،.]|$)/,
   /(?:^|[\s،.])أي\s*[:،]/,
@@ -114,7 +114,7 @@ export function detectIdraj(matn: string | null | undefined): Illah[] {
   if (text.length < 20) return []
   for (const re of IDRAJ_MARKERS) {
     const m = re.exec(text)
-    // Solo cuenta si el marcador está EN MEDIO del متن (no al inicio).
+    // Only counts if the marker is IN THE MIDDLE of the متن (not at the start).
     if (m && m.index > 12) {
       return [
         {
@@ -142,7 +142,7 @@ export function detectMukhalafa(links: readonly AnalyzedLink[]): Illah[] {
     const cur = nodes[i]!
     if (cur.__unknown) continue
     const g = gv(cur)
-    // Banda distinta de "ضعف شديد" (<0.3): راوٍ ليّن/ضعيف معتدل بين ثقتين.
+    // Band distinct from "ضعف شديد" (<0.3): راوٍ ليّن/ضعيف معتدل بين ثقتين.
     if (g >= 0.3 && g < 0.6) {
       const prev = gv(nodes[i - 1]!)
       const next = gv(nodes[i + 1]!)
@@ -163,7 +163,7 @@ export function detectMukhalafa(links: readonly AnalyzedLink[]): Illah[] {
   return out
 }
 
-/** Orquestador: corre los 4 detectores avanzados y concatena. */
+/** Orchestrator: runs the 4 advanced detectors and concatenates. */
 export function detectAdvancedIllal(
   links: readonly AnalyzedLink[],
   db: readonly NarratorRecord[],

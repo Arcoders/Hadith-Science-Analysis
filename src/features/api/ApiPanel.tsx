@@ -1,7 +1,7 @@
 /**
- * Sección "📡 أحاديث حقيقية" del sidebar. Port de los handlers de app.js
- * (fetchHadith/fetchRandom) + index.html. Usa TanStack Query (useHadithQuery).
- * Al recibir un hadith → lo analiza (analyzeText) y navega a /measure.
+ * Sidebar "📡 أحاديث حقيقية" section. Port of the app.js handlers
+ * (fetchHadith/fetchRandom) + index.html. Uses TanStack Query (useHadithQuery).
+ * On receiving a hadith → analyzes it (analyzeText) and navigates to /measure.
  */
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -24,7 +24,7 @@ export function ApiPanel() {
 
   const query = useHadithQuery(collection, activeNumber, enabled)
 
-  // Al llegar data nueva → analizar + navegar (una vez por hadith).
+  // On new data arriving → analyze + navigate (once per hadith).
   useEffect(() => {
     const data = query.data
     if (!data || appliedId.current === data.id) return
@@ -40,7 +40,7 @@ export function ApiPanel() {
     appliedId.current = null
     setActiveNumber(numberInput)
     setEnabled(true)
-    // si el número no cambió, fuerza refetch (cache permite, pero queremos re-aplicar)
+    // if the number didn't change, force a refetch (cache allows it, but we want to re-apply)
     if (activeNumber === numberInput) void query.refetch()
   }
 

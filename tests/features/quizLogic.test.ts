@@ -1,5 +1,5 @@
 /**
- * F11 — tests de la lógica pura del quiz + integridad de los datos. Entorno node.
+ * F11 — tests for the pure quiz logic + data integrity. Node environment.
  */
 import { describe, it, expect } from 'vitest'
 import { pickQuestions, gradeQuiz, choiceLetter } from '../../src/features/quiz/quizLogic'
@@ -47,7 +47,7 @@ describe('gradeQuiz', () => {
 
 describe('choiceLetter', () => {
   it('produces the legacy Unicode sequence from U+0627 (ا ب ة ت)', () => {
-    // Port literal de String.fromCharCode(0x0627 + i): secuencia Unicode, no أبجد.
+    // Literal port of String.fromCharCode(0x0627 + i): Unicode sequence, not أبجد.
     expect(choiceLetter(0)).toBe('ا')
     expect(choiceLetter(1)).toBe('ب')
     expect(choiceLetter(2)).toBe('ة')

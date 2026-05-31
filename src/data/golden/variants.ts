@@ -1,6 +1,6 @@
 /**
- * Corpus curado de حالات شذوذ (F14) — روايات متعددة لنفس الحديث، إحداها شاذة
- * (تخالف المحفوظ). Construido على رواة حقيقيين من قاعدة البيانات، بصياغة تُبرز
+ * Curated corpus of حالات شذوذ (F14) — روايات متعددة لنفس الحديث، إحداها شاذة
+ * (تخالف المحفوظ). Built on رواة حقيقيين من قاعدة البيانات، بصياغة تُبرز
  * بنية الشذوذ (محفوظ بالعدد/القوة مقابل رواية مخالفة).
  *
  * هذه حالات تعليمية لاختبار كاشف الشذوذ؛ التحقيق النهائي يرجع لكتب العلل
@@ -13,7 +13,7 @@ export interface VariantCase {
   title: string
   description: string
   chains: AnalysisInput[]
-  /** Índice (0-based) de la طريق esperada como شاذة. */
+  /** Index (0-based) of the طريق expected to be شاذة. */
   expectedShadhIndex: number
   reference: string
 }

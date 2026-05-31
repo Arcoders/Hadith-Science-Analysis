@@ -1,6 +1,6 @@
 /**
- * F7 — tests del analysisStore (Zustand + persist).
- * El shim de localStorage debe importarse PRIMERO.
+ * F7 — analysisStore tests (Zustand + persist).
+ * The localStorage shim must be imported FIRST.
  */
 import './_localStorageShim'
 import { describe, it, expect, beforeEach } from 'vitest'

@@ -1,7 +1,7 @@
 /**
- * Motor del quiz interactivo (estático). Port de quiz.js:155-278 (renderCurrent
- * + handleAnswer + renderResults). Estado local con useReducer — el quiz es
- * autónomo, no necesita store global.
+ * Interactive (static) quiz engine. Port of quiz.js:155-278 (renderCurrent
+ * + handleAnswer + renderResults). Local state with useReducer — the quiz is
+ * self-contained, it does not need a global store.
  */
 import { useReducer } from 'react'
 import type { QuizQuestion } from '../../data/quiz/questions'
@@ -17,7 +17,7 @@ interface Answer {
 interface QuizState {
   index: number
   answers: Answer[]
-  /** opción elegida para la pregunta actual (null = sin responder). */
+  /** option chosen for the current question (null = unanswered). */
   selected: number | null
 }
 
@@ -26,7 +26,7 @@ type Action = { type: 'answer'; chosen: number } | { type: 'next' }
 function reducer(state: QuizState, action: Action, questions: readonly QuizQuestion[]): QuizState {
   switch (action.type) {
     case 'answer': {
-      if (state.selected != null) return state // ya respondida
+      if (state.selected != null) return state // already answered
       const q = questions[state.index]!
       const correct = action.chosen === q.correct
       return {

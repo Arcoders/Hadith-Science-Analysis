@@ -1,7 +1,7 @@
 /**
- * MSW handlers para el API de hadith. Devuelven la forma real
- * `{ data: { contents: { arab, number } } }` con un texto que `splitIsnadMatn`
- * puede separar (contiene «سَمِعْتُ رَسُولَ» como marcador de متن).
+ * MSW handlers for the hadith API. They return the real shape
+ * `{ data: { contents: { arab, number } } }` with text that `splitIsnadMatn`
+ * can split (contains «سَمِعْتُ رَسُولَ» as a متن marker).
  */
 import { http, HttpResponse } from 'msw'
 import { HADITH_API_BASE } from '../../engine'
@@ -27,7 +27,7 @@ export const handlers = [
   }),
 ]
 
-/** Handler que simula error 500 (para tests de fallo). */
+/** Handler that simulates a 500 error (for failure tests). */
 export const errorHandler = http.get(
   `${HADITH_API_BASE}/books/:collection/:number`,
   () => new HttpResponse(null, { status: 500 }),

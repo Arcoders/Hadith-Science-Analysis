@@ -1,6 +1,6 @@
 /**
- * Tab العلل — panel de علل المرصودة (del análisis actual) + دليل العلل.
- * Port estructural de index.html #tab-illal.
+ * العلل tab — panel of علل المرصودة (from the current analysis) + دليل العلل.
+ * Structural port of index.html #tab-illal.
  */
 import { useAnalysisStore } from '../../store/analysisStore'
 import { IllalPanel } from './IllalPanel'

@@ -1,9 +1,9 @@
 /**
- * Form de análisis manual del sidebar — isnad + matn + botones تحليل/ذهبي.
- * Port de los handlers de app.js:199-210. Al analizar navega a /measure.
+ * Sidebar manual analysis form — isnad + matn + تحليل/ذهبي buttons.
+ * Port of the app.js:199-210 handlers. On analyze it navigates to /measure.
  *
- * Inputs controlados desde el store (no react-hook-form: son 2 textareas sin
- * validación compleja; RHF se reserva para el form de generación con 9 campos).
+ * Inputs controlled from the store (not react-hook-form: they are 2 textareas
+ * without complex validation; RHF is reserved for the 9-field generation form).
  */
 import { useNavigate } from 'react-router-dom'
 import { useAnalysisStore } from '../../store/analysisStore'

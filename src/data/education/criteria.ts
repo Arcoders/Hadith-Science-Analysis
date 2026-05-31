@@ -1,5 +1,5 @@
 /**
- * تفاصيل المعايير الخمسة. Port literal de c:/SONA/js/education.js:47-104
+ * تفاصيل المعايير الخمسة. Literal port of c:/SONA/js/education.js:47-104
  * (CRITERIA_DETAIL).
  */
 export interface CriterionExample {

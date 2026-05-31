@@ -1,16 +1,16 @@
 /**
- * F16 — Auditoría de accesibilidad (axe-core) sobre las 6 rutas + estados
- * dinámicos (dashboard poblado, modal de راوٍ abierto).
+ * F16 — Accessibility audit (axe-core) over the 6 routes + dynamic states
+ * (populated dashboard, open راوٍ modal).
  *
- * Gate del plan: «0 violations críticas». Aquí endurecemos a 0 violations de
- * impacto critical|serious sobre WCAG 2.1 A/AA. Las violaciones moderate/minor
- * se imprimen como aviso pero no rompen el build (decisión documentada en
+ * Plan gate: «0 critical violations». Here we tighten to 0 violations of
+ * critical|serious impact under WCAG 2.1 A/AA. moderate/minor violations are
+ * printed as a warning but do not break the build (decision documented in
  * CALIBRATION.md §F16).
  *
- * Nota sobre contraste: los botones `.btn`/`tab activo` usan un
- * `linear-gradient` sin background-color sólido; axe no puede calcular su
- * contraste y los reporta en `incomplete` (no en `violations`). El contraste
- * real se verifica aparte en CALIBRATION.md §F16.
+ * Note on contrast: the `.btn`/`active tab` buttons use a `linear-gradient`
+ * with no solid background-color; axe cannot compute their contrast and reports
+ * them as `incomplete` (not `violations`). The real contrast is verified
+ * separately in CALIBRATION.md §F16.
  */
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
@@ -73,7 +73,7 @@ test.describe('F16 — A11y (axe-core) sobre las 6 rutas', () => {
   test('modal de راوٍ abierto sin violaciones (dialog + focus trap)', async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('بحث في الرواة').fill('مالك')
-    // Scope al listbox de búsqueda — el <select> de colecciones también expone role=option.
+    // Scope to the search listbox — the collections <select> also exposes role=option.
     const listbox = page.getByRole('listbox')
     const options = listbox.getByRole('option')
     await expect(options.first()).toBeVisible()

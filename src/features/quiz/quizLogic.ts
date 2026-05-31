@@ -1,10 +1,10 @@
 /**
- * Lógica pura del quiz (sin React) — shuffle + pick + grading. Port de
- * shuffleAndPick (quiz.js:145) y la lógica de نتائج (quiz.js:242).
+ * Pure quiz logic (no React) — shuffle + pick + grading. Port of
+ * shuffleAndPick (quiz.js:145) and the نتائج logic (quiz.js:242).
  */
 import type { QuizQuestion } from '../../data/quiz/questions'
 
-/** Fisher-Yates con rng inyectable (default Math.random) → testeable. */
+/** Fisher-Yates with injectable rng (default Math.random) → testable. */
 export function pickQuestions(
   all: readonly QuizQuestion[],
   count: number,
@@ -23,7 +23,7 @@ export interface GradeResult {
   c: 'ok' | 'warn' | 'bad'
 }
 
-/** Etiqueta + color según el porcentaje. Port de quiz.js:242. */
+/** Label + color by percentage. Port of quiz.js:242. */
 export function gradeQuiz(correct: number, total: number): GradeResult {
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0
   if (pct >= 90) return { t: 'ممتاز', c: 'ok' }
@@ -32,7 +32,7 @@ export function gradeQuiz(correct: number, total: number): GradeResult {
   return { t: 'بحاجة للمراجعة', c: 'bad' }
 }
 
-/** Letra árabe (أ، ب، ج، د) para la opción i. Port de quiz.js:187. */
+/** Arabic letter (أ، ب، ج، د) for option i. Port of quiz.js:187. */
 export function choiceLetter(i: number): string {
   return String.fromCharCode(0x0627 + i)
 }

@@ -1,15 +1,14 @@
 /**
- * Parity test contra tests/fixtures/parity/cases.json.
+ * Parity test against tests/fixtures/parity/cases.json.
  *
- * Este es el GATE BLOQUEANTE de F2: el motor TS debe producir el MISMO output
- * que el JS original para los 208 casos del snapshot. Cualquier divergencia
- * falla el build.
+ * This is F2's BLOCKING GATE: the TS engine must produce the SAME output as the
+ * original JS for the 208 snapshot cases. Any divergence fails the build.
  *
- * Tolerancias:
- *  - Scores numéricos: ±0.01 (floating-point)
- *  - Strings: exactas
- *  - parse.links / parse.namesOrdered: cero tolerancia
- *  - illal: mismo set de `type` (orden por sev preservado por sort estable)
+ * Tolerances:
+ *  - Numeric scores: ±0.01 (floating-point)
+ *  - Strings: exact
+ *  - parse.links / parse.namesOrdered: zero tolerance
+ *  - illal: same set of `type` (sev order preserved by stable sort)
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -155,7 +154,7 @@ describe('engine parity vs cases.json', () => {
     })
 
     it(`score = ${c.output.score}`, () => {
-      // Score es Math.round(...) → debe ser exacto (no tolerancia)
+      // Score is Math.round(...) → must be exact (no tolerance)
       expect(score).toBe(c.output.score)
     })
 

@@ -1,9 +1,9 @@
 /**
- * Router definition. createBrowserRouter para soporte de loaders/actions
- * en fases futuras (F10 podrá usar loaders para fetch de hadith).
+ * Router definition. createBrowserRouter for loaders/actions support in
+ * future phases (F10 may use loaders to fetch hadith).
  *
- * Lazy: las páginas se importan estáticamente en F6 (bundle tiny) — cuando
- * F8-F11 metan SVGs/zustand reales, migraremos a `lazy:` por route.
+ * Lazy: the pages are imported statically in F6 (tiny bundle) — when F8-F11
+ * bring real SVGs/zustand, we'll migrate to per-route `lazy:`.
  */
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { Layout } from './Layout'

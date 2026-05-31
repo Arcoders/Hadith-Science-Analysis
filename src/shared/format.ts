@@ -1,12 +1,12 @@
 /**
- * Helpers de formato — port literal de las funciones de c:/SONA/js/ui.js
- * (scoreClass:11, pct:17, quantiles:55). Mantenidos puros y testeables.
+ * Formatting helpers — literal port of the c:/SONA/js/ui.js functions
+ * (scoreClass:11, pct:17, quantiles:55). Kept pure and testable.
  */
 import type { HadithGrade } from '../engine'
 
 export type ColorClass = 'ok' | 'warn' | 'bad' | ''
 
-/** Color del score 0-100 (ui.js:11). */
+/** Color for a 0-100 score (ui.js:11). */
 export function scoreClass(v: number): ColorClass {
   if (v >= 80) return 'ok'
   if (v >= 65) return ''
@@ -14,7 +14,7 @@ export function scoreClass(v: number): ColorClass {
   return 'bad'
 }
 
-/** Color de un gradeValue 0-1 (ui.js:18). */
+/** Color for a 0-1 gradeValue (ui.js:18). */
 export function gradeClass(v: number): Exclude<ColorClass, ''> {
   return v >= 0.85 ? 'ok' : v >= 0.65 ? 'warn' : 'bad'
 }
@@ -24,7 +24,7 @@ export function pct(v: number | null | undefined): string {
   return `${Math.round((v || 0) * 100)}%`
 }
 
-/** [q25, q75] redondeados (ui.js:55). Interpolación lineal. */
+/** [q25, q75] rounded (ui.js:55). Linear interpolation. */
 export function quantiles(arr: readonly number[]): [number, number] {
   if (!arr.length) return [NaN, NaN]
   const a = [...arr].sort((x, y) => x - y)
@@ -37,7 +37,7 @@ export function quantiles(arr: readonly number[]): [number, number] {
   return [Math.round(q(0.25)), Math.round(q(0.75))]
 }
 
-/** Mapa clasificación → color del pill (ui.js:270). */
+/** Classification → pill color map (ui.js:270). */
 export function classifyColor(g: HadithGrade): Exclude<ColorClass, ''> | 'info' {
   switch (g) {
     case 'صحيح':

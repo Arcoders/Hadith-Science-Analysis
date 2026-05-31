@@ -1,8 +1,8 @@
 /**
- * Shim de localStorage para entorno node (los tests corren con --environment=node
- * porque jsdom está bloqueado por la versión de Node). Debe importarse ANTES
- * que el store para que el middleware `persist` de zustand lo capture al crear
- * el store (los imports ES se ejecutan en orden de aparición).
+ * localStorage shim for the node environment (the tests run with --environment=node
+ * because jsdom is blocked by the Node version). It must be imported BEFORE the
+ * store so that zustand's `persist` middleware captures it when the store is
+ * created (ES imports run in order of appearance).
  */
 if (typeof globalThis.localStorage === 'undefined') {
   const store = new Map<string, string>()

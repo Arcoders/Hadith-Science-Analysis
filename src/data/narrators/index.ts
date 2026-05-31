@@ -1,8 +1,8 @@
 /**
- * DB pública combinada: original (frozen, 140) + extras (hand-curated, F4+).
+ * Combined public DB: original (frozen, 105) + extras (hand-curated, F4+).
  *
- * Para tests de parity, importa NARRATORS_DB_ORIGINAL — preserva el comportamiento
- * exacto del JS legacy. Para producción y baseline, importa NARRATORS_DB (combinada).
+ * For parity tests, import NARRATORS_DB_ORIGINAL — it preserves the exact
+ * legacy-JS behavior. For production and baseline, import NARRATORS_DB (combined).
  */
 import { NARRATORS_DB_ORIGINAL } from './db'
 import { NARRATORS_DB_EXTRAS } from './db-extras'
@@ -11,14 +11,14 @@ import { NARRATORS_DB_TAQRIB } from './taqrib'
 export { NARRATORS_DB_ORIGINAL, NARRATORS_DB_EXTRAS, NARRATORS_DB_TAQRIB }
 
 /**
- * Combina las tres DBs:
- *   - ORIGINAL: 140 frozen (port del JS legacy)
- *   - EXTRAS:   hand-curated F4+ (con sources obligatorias)
- *   - TAQRIB:   bulk-ingested desde الشاملة (auto-generated)
+ * Combines the three DBs:
+ *   - ORIGINAL: 105 frozen (legacy-JS port)
+ *   - EXTRAS:   hand-curated F4+ (with mandatory sources)
+ *   - TAQRIB:   bulk-ingested from الشاملة (auto-generated)
  *
- * Orden importa: EXTRAS van antes que TAQRIB porque las hand-curated son
- * más ricas (teachers/students/aliases). Si dos entries empatan en score
- * de bestMatch, gana el EXTRAS por aparecer primero.
+ * Order matters: EXTRAS come before TAQRIB because the hand-curated ones are
+ * richer (teachers/students/aliases). If two entries tie on bestMatch score,
+ * EXTRAS wins by appearing first.
  */
 export const NARRATORS_DB: ReadonlyArray<(typeof NARRATORS_DB_ORIGINAL)[number]> = [
   ...NARRATORS_DB_ORIGINAL,

@@ -1,19 +1,19 @@
 /**
- * analysisStore — estado del flujo de análisis (sidebar ↔ measure tab).
+ * analysisStore — state of the analysis flow (sidebar ↔ measure tab).
  *
- * Fuente de verdad de:
- *   - inputs manuales (isnad/matn)
- *   - weights (escala slider 0-100; el ENGINE los normaliza a suma=1)
- *   - resultado actual (`current`)
- *   - historial (`history`) persistido en localStorage
+ * Source of truth for:
+ *   - manual inputs (isnad/matn)
+ *   - weights (0-100 slider scale; the ENGINE normalizes them to sum=1)
+ *   - current result (`current`)
+ *   - history (`history`) persisted in localStorage
  *
- * El ENGINE es un singleton mutable (sus weights se sincronizan con el store).
- * Para un único usuario en el browser esto es correcto; en F8 los Web Workers
- * instanciarán su propio Engine.
+ * The ENGINE is a mutable singleton (its weights sync with the store).
+ * For a single user in the browser this is correct; in F8 the Web Workers
+ * will instantiate their own Engine.
  *
- * Persistencia: solo `weights` + `history` (entradas ligeras). `current` es
- * efímero — al rehidratar se reconstruye re-analizando la última entrada, lo
- * que evita serializar NarratorRecords completos y mantiene el restore barato.
+ * Persistence: only `weights` + `history` (lightweight entries). `current` is
+ * ephemeral — on rehydrate it's reconstructed by re-analyzing the latest entry,
+ * which avoids serializing full NarratorRecords and keeps restore cheap.
  */
 import { create } from 'zustand'
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware'
@@ -48,10 +48,10 @@ function makeId(): string {
 }
 
 /**
- * Storage resiliente: delega a `globalThis.localStorage` en CADA llamada (no
- * cachea disponibilidad). Esto lo hace SSR-safe y robusto a entornos donde el
- * localStorage aparece después de la creación del store (e.g. tests). Si no hay
- * storage, las operaciones son no-ops silenciosos en vez de romper.
+ * Resilient storage: delegates to `globalThis.localStorage` on EVERY call (does
+ * not cache availability). This makes it SSR-safe and robust to environments
+ * where localStorage appears after the store is created (e.g. tests). If there
+ * is no storage, the operations are silent no-ops instead of throwing.
  */
 const resilientStorage: StateStorage = {
   getItem: (name) => {
@@ -65,7 +65,7 @@ const resilientStorage: StateStorage = {
     try {
       globalThis.localStorage?.setItem(name, value)
     } catch {
-      /* storage lleno o indisponible — ignorar */
+      /* storage full or unavailable — ignore */
     }
   },
   removeItem: (name) => {
@@ -87,13 +87,13 @@ interface AnalysisState {
   setIsnad: (v: string) => void
   setMatn: (v: string) => void
   setWeights: (w: Weights) => void
-  /** Analiza los inputs actuales, lo fija como `current` y lo apila en history. */
+  /** Analyzes the current inputs, sets it as `current` and pushes it onto history. */
   analyze: () => AnalysisResult | null
-  /** Setea isnad+matn y analiza en un paso (flujo del API). */
+  /** Sets isnad+matn and analyzes in one step (API flow). */
   analyzeText: (isnad: string, matn: string) => AnalysisResult | null
-  /** Rellena los inputs con la السلسلة الذهبية (no analiza). */
+  /** Fills the inputs with the السلسلة الذهبية (does not analyze). */
   fillGolden: () => void
-  /** Re-analiza una entrada del historial y la fija como current. */
+  /** Re-analyzes a history entry and sets it as current. */
   loadFromHistory: (id: string) => void
   removeFromHistory: (id: string) => void
   clearAll: () => void
@@ -166,8 +166,8 @@ export const useAnalysisStore = create<AnalysisState>()(
       partialize: (s) => ({ weights: s.weights, history: s.history }),
       onRehydrateStorage: () => (state) => {
         if (!state) return
-        // Sincroniza el engine con los pesos persistidos y reconstruye `current`
-        // re-analizando la entrada más reciente (restore tras reload).
+        // Sync the engine with the persisted weights and reconstruct `current`
+        // by re-analyzing the most recent entry (restore after reload).
         ENGINE.setWeights(state.weights)
         const last = state.history[0]
         if (last) {

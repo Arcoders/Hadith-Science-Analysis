@@ -1,4 +1,4 @@
-/** Badge de clasificación (صحيح/حسن/…) — port de ui.js:269. */
+/** Classification badge (صحيح/حسن/…) — port of ui.js:269. */
 import type { HadithGrade } from '../../engine'
 import { classifyColor } from '../format'
 

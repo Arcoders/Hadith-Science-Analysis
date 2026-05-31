@@ -1,10 +1,10 @@
 /**
- * splitIsnadMatn — separa el إسناد del متن en el texto árabe completo de un
- * hadith. Port literal de c:/SONA/js/api.js:91-152. Es lógica de dominio
- * (علم الحديث), no infraestructura de red → vive en engine/parser.
+ * splitIsnadMatn — separates the إسناد from the متن in the full Arabic text of
+ * a hadith. Literal port of c:/SONA/js/api.js:91-152. It is domain logic
+ * (علم الحديث), not network infrastructure → lives in engine/parser.
  */
 
-/** Marcadores que señalan el inicio del متن (fin del إسناد). */
+/** Markers that signal the start of the متن (end of the إسناد). */
 export const MATN_MARKERS: readonly string[] = [
   'أَنَّ رَسُولَ اللَّهِ',
   'أن رسول الله',
@@ -23,7 +23,7 @@ export const MATN_MARKERS: readonly string[] = [
   'قَالَ كَانَ',
 ]
 
-/** صيغ الأداء que marcan el fin del إسناد (fallback). */
+/** صيغ الأداء that mark the end of the إسناد (fallback). */
 const ISNAD_END_WORDS: readonly RegExp[] = [/قَالَ[:،]?\s/, /قَالَتْ[:،]?\s/]
 
 export interface SplitResult {
@@ -36,7 +36,7 @@ export function splitIsnadMatn(fullText: string): SplitResult {
 
   let splitIdx = -1
 
-  // Busca el marcador de متن más cercano
+  // Find the nearest متن marker
   for (const marker of MATN_MARKERS) {
     const idx = fullText.indexOf(marker)
     if (idx > 0 && (splitIdx === -1 || idx < splitIdx)) {
@@ -44,7 +44,7 @@ export function splitIsnadMatn(fullText: string): SplitResult {
     }
   }
 
-  // Fallback: «قال:» después de al menos un cuarto del texto
+  // Fallback: «قال:» after at least a quarter of the text
   if (splitIdx === -1) {
     const minPos = Math.floor(fullText.length * 0.25)
     for (const re of ISNAD_END_WORDS) {
@@ -57,14 +57,14 @@ export function splitIsnadMatn(fullText: string): SplitResult {
   }
 
   if (splitIdx <= 10) {
-    // Texto corto o fallo de separación — todo es متن
+    // Short text or split failure — everything is متن
     return { isnad: '', matn: fullText }
   }
 
   let isnad = fullText.slice(0, splitIdx).trim()
   const matn = fullText.slice(splitIdx).trim()
 
-  // Añade «قال:» al final del إسناد si falta
+  // Append «قال:» to the end of the إسناد if missing
   if (!isnad.endsWith(':') && !isnad.endsWith('،') && !isnad.endsWith('قال')) {
     isnad += ' قال:'
   }

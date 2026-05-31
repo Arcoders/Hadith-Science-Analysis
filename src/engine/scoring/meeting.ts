@@ -1,7 +1,7 @@
 /**
- * Heurísticas de احتمالية اللقاء, إرسال خفي y اختلاط.
- * Port literal de engine.js:60-140. Constantes calibradas a ojo en F0; F5
- * las re-calibra contra el golden dataset. NO modificar números aquí.
+ * Heuristics for احتمالية اللقاء, إرسال خفي and اختلاط.
+ * Literal port of engine.js:60-140. Constants calibrated by eye in F0; F5
+ * re-calibrates them against the golden dataset. Do NOT modify numbers here.
  */
 import type { NarratorRecord, MeetingResult, HiddenCutResult, IkhtilatResult } from '../types'
 import { normName } from '../matching/normalize'
@@ -42,14 +42,14 @@ export function meetingProbability(
   if (samCity) prob += 0.2
   else if (nearCities) prob += 0.08
 
-  // Conocido como talmidh
+  // Known as talmidh
   const studentFirstWord = normName(student.name).split(' ')[0] ?? ''
   const knownStudent =
     studentFirstWord.length > 0 &&
     (teacher.students || []).some((s) => normName(s).includes(studentFirstWord))
   if (knownStudent) prob += 0.25
 
-  // Conocido como shaykh
+  // Known as shaykh
   const teacherFirstWord = normName(teacher.name).split(' ')[0] ?? ''
   const knownTeacher =
     teacherFirstWord.length > 0 &&

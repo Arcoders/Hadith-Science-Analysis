@@ -1,9 +1,9 @@
 /**
- * Gauge circular (score ring). Port de ui.js:26 (setGauge) — el `--val` CSS
- * custom property dibuja el conic-gradient; el número se colorea por scoreClass.
+ * Circular gauge (score ring). Port of ui.js:26 (setGauge) — the `--val` CSS
+ * custom property draws the conic-gradient; the number is colored by scoreClass.
  *
- * Accesibilidad: role="meter" con aria-valuenow/min/max (mejora sobre el
- * original que no exponía nada a AT).
+ * Accessibility: role="meter" with aria-valuenow/min/max (improvement over the
+ * original, which exposed nothing to AT).
  */
 import { scoreClass } from '../format'
 import styles from './Gauge.module.css'

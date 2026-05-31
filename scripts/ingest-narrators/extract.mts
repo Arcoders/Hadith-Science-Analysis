@@ -1,15 +1,15 @@
 /**
- * Extractores por campo. Cada función recibe el texto completo de una
- * ترجمة de تقريب التهذيب (después de preprocessCorpus) y devuelve el campo
- * extraído o `null` si no se puede determinar con confianza.
+ * Per-field extractors. Each function receives the full text of a تقريب التهذيب
+ * ترجمة (after preprocessCorpus) and returns the extracted field, or `null` if
+ * it cannot be determined with confidence.
  *
- * Filosofía: PREFERIR null antes que adivinar. Los entries con campos
- * críticos faltantes (layer / gradeText) caen al pool de "needs review"
- * en el orquestador, no al output final.
+ * Philosophy: PREFER null over guessing. Entries with missing critical fields
+ * (layer / gradeText) fall into the "needs review" pool in the orchestrator,
+ * not into the final output.
  */
 import { stripTashkeelRaw } from './helpers.mts'
 
-// ─── Ordinales árabes → número de طبقة ────────────────────────────────────
+// ─── Arabic ordinals → طبقة number ───────────────────────────────────────
 const ORDINAL_TO_LAYER: ReadonlyMap<string, number> = new Map([
   ['الأولى', 1], ['الأولي', 1], ['الاولى', 1], ['الاولي', 1],
   ['الثانية', 2], ['الثانيه', 2],
@@ -23,7 +23,7 @@ const ORDINAL_TO_LAYER: ReadonlyMap<string, number> = new Map([
   ['العاشرة', 10], ['العاشره', 10],
 ])
 
-// ─── Nombres descriptivos de طبقة (alternativos al ordinal) ───────────────
+// ─── Descriptive طبقة names (alternatives to the ordinal) ─────────────────
 const NAMED_LAYER: ReadonlyArray<[RegExp, number]> = [
   [/صحابي/, 1],
   [/كبار التابعين/, 2],
@@ -35,14 +35,14 @@ const NAMED_LAYER: ReadonlyArray<[RegExp, number]> = [
 ]
 
 /**
- * Extrae la طبقة (1-10) o null si no encuentra.
- * Reconoce: "من السادسة", "من السابعة", "صحابي", "كبار التابعين", etc.
- * Si encuentra múltiples, devuelve la primera ordinal explícita.
+ * Extracts the طبقة (1-10) or null if not found.
+ * Recognizes: "من السادسة", "من السابعة", "صحابي", "كبار التابعين", etc.
+ * If multiple are found, returns the first explicit ordinal.
  */
 export function extractLayer(text: string): number | null {
   const stripped = stripTashkeelRaw(text)
 
-  // 1. Ordinal explícito ("من السادسة")
+  // 1. Explicit ordinal ("من السادسة")
   for (const [ord, layer] of ORDINAL_TO_LAYER) {
     const ordStripped = stripTashkeelRaw(ord)
     if (
@@ -55,7 +55,7 @@ export function extractLayer(text: string): number | null {
     }
   }
 
-  // 2. Nombre descriptivo
+  // 2. Descriptive name
   for (const [pattern, layer] of NAMED_LAYER) {
     if (pattern.test(stripped)) return layer
   }
@@ -95,7 +95,7 @@ const ARABIC_HUNDREDS: ReadonlyMap<string, number> = new Map([
   ['ثلاثمائة', 300], ['ثلاث مائة', 300],
 ])
 
-/** Convierte una secuencia de palabras árabes de número a entero. Devuelve null si no parsea. */
+/** Converts a sequence of Arabic number words to an integer. Returns null if it doesn't parse. */
 export function parseArabicYearWords(phrase: string): number | null {
   const clean = stripTashkeelRaw(phrase).replace(/\s+/g, ' ').trim()
   if (!clean) return null
@@ -112,20 +112,20 @@ export function parseArabicYearWords(phrase: string): number | null {
     total = (total ?? 0) + value
   }
 
-  // Patrones compuestos: "تسع عشرة" (19), "ثلاث وعشرون" (23), "مائة وعشرين" (120)
-  // El loop suma valores, pero "تسع عشرة" debe ser 9+10=19 ✓
+  // Compound patterns: "تسع عشرة" (19), "ثلاث وعشرون" (23), "مائة وعشرين" (120)
+  // The loop sums values, and "تسع عشرة" should be 9+10=19 ✓
   return total
 }
 
 /**
- * Extrae el año de fallecimiento (وفاة). Intenta digits primero, luego words.
- * Devuelve null si no encuentra patrón reconocible.
+ * Extracts the death year (وفاة). Tries digits first, then words.
+ * Returns null if no recognizable pattern is found.
  */
 export function extractDeathYear(text: string): number | null {
   const stripped = stripTashkeelRaw(text)
 
-  // 1. Patrón digital. "مات في رجب سنة 198" → captura 198 (hasta 30 chars entre مات y سنة).
-  //    Para "ت 219" no usamos \b (no funciona con árabe); usamos (?:^|[\s،,]) lookbehind.
+  // 1. Digit pattern. "مات في رجب سنة 198" → captures 198 (up to 30 chars between مات and سنة).
+  //    For "ت 219" we don't use \b (doesn't work with Arabic); we use (?:^|[\s،,]) lookbehind.
   const digitPatterns: RegExp[] = [
     /مات.{0,30}?سنة\s*(\d{1,4})/,
     /توفي.{0,30}?سنة\s*(\d{1,4})/,
@@ -141,7 +141,7 @@ export function extractDeathYear(text: string): number | null {
     }
   }
 
-  // 2. Patrón word-form: "مات سنة تسع عشرة"
+  // 2. Word-form pattern: "مات سنة تسع عشرة"
   const wordMatch = stripped.match(/مات سنة ([^.,،\n]{3,40})|توفي سنة ([^.,،\n]{3,40})/)
   const phrase = wordMatch?.[1] ?? wordMatch?.[2]
   if (phrase) {
@@ -199,9 +199,9 @@ export function extractCity(text: string): string | null {
 
 // ─── Grade extraction ─────────────────────────────────────────────────────
 /**
- * Frases canónicas en orden de PRIORIDAD (más específica primero). El primer
- * match en el texto gana. Esto garantiza que "ثقة حافظ" no sea ensombrecida
- * por el match parcial de "ثقة".
+ * Canonical phrases in PRIORITY order (most specific first). The first match in
+ * the text wins. This guarantees "ثقة حافظ" is not overshadowed by the partial
+ * match of "ثقة".
  */
 const GRADE_PHRASES: readonly string[] = [
   'ثقة ثبت حافظ',
@@ -252,14 +252,14 @@ export function extractGradeText(text: string): string | null {
 
 // ─── Name extraction ──────────────────────────────────────────────────────
 /**
- * Extrae el nombre principal del entry. Heurística:
- *   1. Quita prefijo numérico ("3328 - ") si existe
- *   2. Toma todo hasta la primera coma
+ * Extracts the entry's primary name. Heuristic:
+ *   1. Strip numeric prefix ("3328 - ") if present
+ *   2. Take everything up to the first comma
  *   3. Strip leading/trailing whitespace
  */
 /**
- * Delimiters de campo en تقريب التهذيب. Incluye `،` clásico árabe + variantes
- * OCR (`»` guillemet derecho, `›` single-angle) + Western comma + ` › `.
+ * Field delimiters in تقريب التهذيب. Includes classic Arabic `،` + OCR variants
+ * (`»` right guillemet, `›` single-angle) + Western comma + ` › `.
  */
 const FIELD_SEPARATOR = /[،,»›]/
 
@@ -269,24 +269,24 @@ export function extractName(text: string): string | null {
   const namePart = firstSep > 0 ? noPrefix.slice(0, firstSep) : noPrefix.split(/\n/)[0]
   if (!namePart) return null
   const clean = namePart.trim()
-  // Sanity: nombres muy largos sin separador encontrado son probable OCR fail
-  // (párrafo bundleado). Cap 80 chars cubre nombres clásicos extendidos como
-  // "عبد الله بن الزبير بن عيسى بن عبيد الله بن أسامة القرشي الأسدي" (~62) sin
-  // dejar pasar el ruido (200+ chars típico de bundled paragraph).
+  // Sanity: very long names with no separator found are a probable OCR fail
+  // (bundled paragraph). The 80-char cap covers extended classical names like
+  // "عبد الله بن الزبير بن عيسى بن عبيد الله بن أسامة القرشي الأسدي" (~62) without
+  // letting noise through (200+ chars typical of a bundled paragraph).
   if (clean.length > 80) return null
   return clean.length > 0 ? clean : null
 }
 
 // ─── Aliases extraction ──────────────────────────────────────────────────
 /**
- * Identifica كنى (أبو X, أم X) y nisbah comunes como aliases adicionales.
- * Útil para que el matcher resuelva "أبو الزناد" → entry completo.
+ * Identifies كنى (أبو X, أم X) and common nisbah as additional aliases.
+ * Useful so the matcher resolves "أبو الزناد" → full entry.
  */
 export function extractAliases(name: string, fullText: string): string[] {
   const aliases = new Set<string>()
   const stripped = stripTashkeelRaw(fullText)
 
-  // كنية: "أبو X" / "أم X" en cualquier parte del entry
+  // كنية: "أبو X" / "أم X" anywhere in the entry
   const kunyahMatches = stripped.matchAll(/\b(أبو [ء-ي]+(?: [ء-ي]+)?)\b/g)
   for (const m of kunyahMatches) {
     if (m[1] && m[1] !== name) aliases.add(m[1])

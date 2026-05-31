@@ -1,6 +1,6 @@
 /**
- * F10 — tests de splitIsnadMatn (separación إسناد/متن). Port del comportamiento
- * de api.js:91. Entorno node, función pura.
+ * F10 — splitIsnadMatn tests (إسناد/متن separation). Port of the api.js:91
+ * behavior. Node environment, pure function.
  */
 import { describe, it, expect } from 'vitest'
 import { splitIsnadMatn } from '../../src/engine'
@@ -18,7 +18,7 @@ describe('splitIsnadMatn', () => {
   })
 
   it('picks the EARLIEST متن marker when several apply', () => {
-    // contiene «عن النبي» antes de «يقول»
+    // contains «عن النبي» before «يقول»
     const full = 'حدثنا أ عن ب عن النبي صلى الله عليه وسلم يقول كذا وكذا وكذا وكذا'
     const { isnad, matn } = splitIsnadMatn(full)
     expect(isnad).toContain('حدثنا أ')

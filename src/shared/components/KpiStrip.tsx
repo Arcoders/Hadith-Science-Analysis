@@ -1,6 +1,6 @@
 /**
- * KPI strip — متوسط/الأدنى/الأعلى/P25-P75/العيّنة sobre un conjunto de scores.
- * Port de ui.js:62 (updateKPI). El avg se colorea por scoreClass.
+ * KPI strip — متوسط/الأدنى/الأعلى/P25-P75/العيّنة over a set of scores.
+ * Port of ui.js:62 (updateKPI). The avg is colored by scoreClass.
  */
 import { scoreClass, quantiles } from '../format'
 import styles from './KpiStrip.module.css'

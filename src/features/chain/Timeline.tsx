@@ -1,6 +1,6 @@
 /**
- * الخط الزمني للرواة. Port literal de visualizer.js:212-286.
- * Geometría: W=560, PAD=110, BH=26, G=6, gridlines cada 50 años.
+ * الخط الزمني للرواة. Literal port of visualizer.js:212-286.
+ * Geometry: W=560, PAD=110, BH=26, G=6, gridlines every 50 years.
  */
 import type { AnalyzedLink } from '../../engine'
 import { chainNodes, gradeColor, verbColor } from './chainColors'
@@ -37,7 +37,7 @@ export function Timeline({ links }: TimelineProps) {
 
   const body: React.ReactNode[] = []
 
-  // gridlines cada 50 años
+  // gridlines every 50 years
   for (let yr = Math.ceil(minY / 50) * 50; yr <= maxY; yr += 50) {
     const x = xp(yr)
     body.push(
@@ -127,7 +127,7 @@ export function Timeline({ links }: TimelineProps) {
     }
   }
 
-  // leyenda
+  // legend
   body.push(
     <g key="legend">
       <rect x={PAD} y={H - 14} width={12} height={8} rx={2} fill="#3ddc97" opacity={0.35} />

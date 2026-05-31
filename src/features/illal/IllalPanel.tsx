@@ -1,7 +1,7 @@
 /**
- * Panel de العلل المرصودة. Port de ui.js:184-228 (renderIllalPanel).
- * Las علل llegan ya ordenadas por `sev` desc desde `engine.detectIllal`.
- * Muestra un resumen por severidad + una card por علة (color por sev).
+ * العلل المرصودة panel. Port of ui.js:184-228 (renderIllalPanel).
+ * The علل arrive already sorted by `sev` desc from `engine.detectIllal`.
+ * Shows a per-severity summary + one card per علة (color by sev).
  */
 import type { Illah } from '../../engine'
 import styles from './IllalPanel.module.css'

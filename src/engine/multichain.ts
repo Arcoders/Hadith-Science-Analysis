@@ -1,23 +1,23 @@
 /**
  * analyzeMultiChain (F13) — المتابعات والشواهد.
  *
- * Principio clásico: حديث ضعيف لضعف حفظ راويه (لا لكذبٍ أو وضعٍ) يرتقي إلى
+ * Classical principle: حديث ضعيف لضعف حفظ راويه (لا لكذبٍ أو وضعٍ) يرتقي إلى
  * «حسن لغيره» إذا تابعه أو شهد له طريقٌ آخر مستقل. الضعيف جداً والموضوع لا
  * يرتقيان (لا يُجبر الوضع بالتعدد).
  *
  *   - متابعة: طريق آخر بنفس المعنى تقريباً (jaccard متن عالٍ) يدعم نفس الرواية.
  *   - شاهد:   حديث بمعنى قريب من طريق مختلف (jaccard متوسط).
  *
- * El corroborationBonus ∈ [0, 0.15]. Elevación a حسن لغيره si bonus ≥ 0.05 y
- * la base es exactamente «ضعيف».
+ * The corroborationBonus ∈ [0, 0.15]. Elevation to حسن لغيره if bonus ≥ 0.05
+ * and the base is exactly «ضعيف».
  */
 import type { Engine } from './scoring/Engine'
 import { analyzeHadith, type AnalysisInput, type AnalysisResult } from './analyze'
 import { stripTashkeel, unifyArabicLetters, normName } from './matching/normalize'
 import type { HadithGrade } from './types'
 
-const MUTABAA_JACCARD = 0.7 // متن casi idéntico → متابعة
-const SHAHID_JACCARD = 0.4 // معنى قريب → شاهد
+const MUTABAA_JACCARD = 0.7 // nearly identical متن → متابعة
+const SHAHID_JACCARD = 0.4 // close meaning → شاهد
 const MUTABAA_BONUS = 0.08
 const SHAHID_BONUS = 0.05
 const MAX_BONUS = 0.15
@@ -29,7 +29,7 @@ export interface CorroborationLink {
   index: number
   kind: CorroborationKind
   matnJaccard: number
-  /** Independencia respecto al primario (1 = cadena totalmente distinta). */
+  /** Independence from the primary (1 = totally distinct chain). */
   independence: number
   counts: boolean
 }
@@ -45,7 +45,7 @@ export interface MultiChainResult {
   notes: string[]
 }
 
-/** Tokeniza un متن a un set normalizado (sin tashkeel, unificado). */
+/** Tokenizes a متن into a normalized set (no tashkeel, unified). */
 function matnTokens(matn: string): Set<string> {
   const norm = unifyArabicLetters(stripTashkeel(matn))
     .replace(/[^؀-ۿ\s]/g, ' ')
@@ -64,7 +64,7 @@ export function matnJaccard(a: string, b: string): number {
   return union > 0 ? inter / union : 0
 }
 
-/** Set de narradores (normName) de una cadena analizada. */
+/** Set of narrators (normName) from an analyzed chain. */
 function narratorSet(r: AnalysisResult): Set<string> {
   const names = new Set<string>()
   if (r.links.length) {
@@ -74,7 +74,7 @@ function narratorSet(r: AnalysisResult): Set<string> {
   return names
 }
 
-/** 1 − jaccard(narradores) → 1 significa cadenas totalmente independientes. */
+/** 1 − jaccard(narrators) → 1 means totally independent chains. */
 function independenceOf(a: AnalysisResult, b: AnalysisResult): number {
   const A = narratorSet(a)
   const B = narratorSet(b)
@@ -110,7 +110,7 @@ export function analyzeMultiChain(
     }
   }
 
-  // Primario = mayor score (la طريق más fuerte por sí misma).
+  // Primary = highest score (the strongest طريق on its own).
   let primaryIndex = 0
   for (let i = 1; i < chains.length; i++) {
     if (chains[i]!.score > chains[primaryIndex]!.score) primaryIndex = i
@@ -128,7 +128,7 @@ export function analyzeMultiChain(
     let kind: CorroborationKind = 'غير متعلق'
     if (j >= MUTABAA_JACCARD) kind = 'متابعة'
     else if (j >= SHAHID_JACCARD) kind = 'شاهد'
-    // Cuenta solo si es متابعة/شاهد Y es independiente (راوٍ مختلف en la طريق).
+    // Counts only if it's متابعة/شاهد AND independent (a different راوٍ in the طريق).
     const counts = kind !== 'غير متعلق' && independence > 0
     if (counts) {
       bonus += kind === 'متابعة' ? MUTABAA_BONUS : SHAHID_BONUS

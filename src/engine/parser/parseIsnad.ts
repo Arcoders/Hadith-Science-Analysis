@@ -1,6 +1,6 @@
 /**
- * Parser del isnad textual → links {student, teacher, verb}.
- * Port literal de engine.js:149-175.
+ * Parser for the textual isnad → links {student, teacher, verb}.
+ * Literal port of engine.js:149-175.
  */
 import type { ParsedIsnad } from '../types'
 import { stripTashkeel, normalizeSpaces } from '../matching/normalize'

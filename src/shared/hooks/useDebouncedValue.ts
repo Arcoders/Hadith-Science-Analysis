@@ -1,4 +1,4 @@
-/** Devuelve `value` con retardo `delay` ms tras el último cambio. */
+/** Returns `value` delayed by `delay` ms after the last change. */
 import { useEffect, useState } from 'react'
 
 export function useDebouncedValue<T>(value: T, delay = 200): T {

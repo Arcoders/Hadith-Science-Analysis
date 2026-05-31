@@ -1,5 +1,5 @@
 /**
- * دراسات حالة — أسانيد نموذجية. Port literal de c:/SONA/js/education.js:106-135
+ * دراسات حالة — أسانيد نموذجية. Literal port of c:/SONA/js/education.js:106-135
  * (CASE_STUDIES).
  */
 export interface CaseStudy {

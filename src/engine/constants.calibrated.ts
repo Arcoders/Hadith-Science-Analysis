@@ -5,8 +5,8 @@
 // To use:  import { CALIBRATED_PROFILE } from '@/engine/constants.calibrated'
 //          const engine = new Engine(NARRATORS_DB, CALIBRATED_PROFILE)
 //
-// DEFAULT_PROFILE in constants.ts continúa siendo el JS legacy (preservado para
-// parity tests). Re-run `npm run calibrate` para regenerar.
+// DEFAULT_PROFILE in constants.ts remains the JS legacy one (preserved for
+// parity tests). Re-run `npm run calibrate` to regenerate.
 import type { CalibrationProfile } from './types'
 
 export const CALIBRATED_PROFILE: CalibrationProfile = {

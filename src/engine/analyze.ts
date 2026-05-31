@@ -1,11 +1,11 @@
 /**
- * Orquestación de análisis completo — el equivalente tipado de `analyzeOne`
- * de c:/SONA/js/app.js:79. Compone las piezas puras del Engine en un único
- * `AnalysisResult` inmutable.
+ * Full analysis orchestration — the typed equivalent of `analyzeOne` from
+ * c:/SONA/js/app.js:79. Composes the pure Engine pieces into a single
+ * immutable `AnalysisResult`.
  *
- * NO se añade como método de Engine para mantener la clase enfocada en las
- * operaciones atómicas (que el parity test ejercita individualmente). Este
- * helper es la superficie que la UI consume.
+ * NOT added as an Engine method, to keep the class focused on the atomic
+ * operations (which the parity test exercises individually). This helper is
+ * the surface the UI consumes.
  */
 import type { Engine } from './scoring/Engine'
 import { parseIsnad } from './parser/parseIsnad'
@@ -28,9 +28,9 @@ export interface AnalysisResult {
 }
 
 /**
- * Ejecuta el pipeline completo: parseIsnad → analyzeLink×N → overall →
- * breakdown → classifyHadith → detectIllal. El `score`/`breakdown`/`classify`
- * dependen de los weights/thresholds actuales del engine; los `links` no.
+ * Runs the full pipeline: parseIsnad → analyzeLink×N → overall → breakdown →
+ * classifyHadith → detectIllal. The `score`/`breakdown`/`classify` depend on
+ * the engine's current weights/thresholds; the `links` do not.
  */
 export function analyzeHadith(engine: Engine, { isnad, matn }: AnalysisInput): AnalysisResult {
   const parsed = parseIsnad(isnad)
@@ -43,9 +43,9 @@ export function analyzeHadith(engine: Engine, { isnad, matn }: AnalysisInput): A
 }
 
 /**
- * Recalcula solo lo que depende de los weights/thresholds, reutilizando los
- * `links` ya computados (el matcher caro no se re-ejecuta). Para el caso de
- * mover sliders de pesos con un análisis activo.
+ * Recomputes only what depends on the weights/thresholds, reusing the
+ * already-computed `links` (the expensive matcher is not re-run). For the case
+ * of moving the weight sliders with an active analysis.
  */
 export function recomputeWithWeights(engine: Engine, prev: AnalysisResult): AnalysisResult {
   const breakdown = engine.breakdown(prev.links, prev.matn)

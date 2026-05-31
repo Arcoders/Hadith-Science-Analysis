@@ -1,6 +1,6 @@
 /**
- * Visualización de las 5 dimensiones del breakdown (meet/rijal/isnad/matn/extras)
- * como progress bars. Port de ui.js:164 (renderWeightsViz).
+ * Visualization of the 5 breakdown dimensions (meet/rijal/isnad/matn/extras)
+ * as progress bars. Port of ui.js:164 (renderWeightsViz).
  */
 import type { Breakdown } from '../../engine'
 import { pct } from '../format'

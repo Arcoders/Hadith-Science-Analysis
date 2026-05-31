@@ -1,5 +1,5 @@
 /**
- * F9 — tests de searchNarrators (filtro puro sobre la DB). Entorno node.
+ * F9 — tests for searchNarrators (pure filter over the DB). Node environment.
  */
 import { describe, it, expect } from 'vitest'
 import {
@@ -30,7 +30,7 @@ describe('searchNarrators', () => {
   })
 
   it('caps results at SEARCH_LIMIT', () => {
-    // "بن" aparece en la mayoría de nombres clásicos → muchos hits
+    // "بن" appears in most classical names → many hits
     const hits = searchNarrators(NARRATORS_DB, 'بن')
     expect(hits.length).toBeLessThanOrEqual(SEARCH_LIMIT)
   })

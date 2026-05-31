@@ -1,5 +1,5 @@
 /**
- * F13 — tests de analyzeMultiChain (المتابعات/الشواهد) + matnJaccard. Node env.
+ * F13 — tests for analyzeMultiChain (المتابعات/الشواهد) + matnJaccard. Node env.
  */
 import { describe, it, expect } from 'vitest'
 import {
@@ -34,7 +34,7 @@ describe('analyzeMultiChain', () => {
   })
 
   it('elevates a ضعيف primary when an independent متابعة has near-identical matn', () => {
-    // Dos طرق con narradores distintos (independientes) y نفس المتن.
+    // Two طرق with distinct (independent) narrators and نفس المتن.
     const inputs: AnalysisInput[] = [
       {
         isnad: 'حدثنا الحارث الأعور عن علي قال:',
@@ -47,13 +47,13 @@ describe('analyzeMultiChain', () => {
     ]
     const r = analyzeMultiChain(engine, inputs)
     expect(r.chains).toHaveLength(2)
-    // si la base es ضعيف, debe elevar; si ya es ≥حسن, no degrada.
+    // if the base is ضعيف, it must elevate; if already ≥حسن, it doesn't degrade.
     if (r.baseGrade === 'ضعيف') {
       expect(r.elevated).toBe(true)
       expect(r.finalGrade).toBe('حسن لغيره')
       expect(r.corroborationBonus).toBeGreaterThanOrEqual(0.05)
     }
-    // al menos un corroborador independiente contado
+    // at least one independent corroborator counted
     expect(r.corroborators.some((c) => c.counts)).toBe(true)
   })
 

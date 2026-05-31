@@ -1,21 +1,21 @@
 /**
- * Narradores añadidos en F4+ — hand-curated con `sources` obligatorias.
+ * Narrators added in F4+ — hand-curated with mandatory `sources`.
  *
- * Criterios para añadir una entrada aquí:
- *   1. Cita explícita en `sources` de al menos UNA obra clásica (تقريب التهذيب
+ * Criteria for adding an entry here:
+ *   1. Explicit citation in `sources` of at least ONE classical work (تقريب التهذيب
  *      / الكاشف / تهذيب التهذيب / الجرح والتعديل / ميزان الاعتدال / سير أعلام النبلاء).
- *   2. Campos obligatorios consistentes (birth < death, layer encaja con período).
- *   3. `gradeText` debe estar en GRADE_MAP O incluir `gradeValue` justificado.
- *   4. teachers/students explícitos cuando se conocen — mejora meetingProbability.
+ *   2. Consistent mandatory fields (birth < death, layer fits the period).
+ *   3. `gradeText` must be in GRADE_MAP OR include a justified `gradeValue`.
+ *   4. Explicit teachers/students when known — improves meetingProbability.
  *
- * Las entradas de prioridad inicial (F4 minimal viable) se eligieron para
- * cubrir gaps directos del baseline F3 (en particular real-bukhari-1).
+ * The initial-priority entries (F4 minimal viable) were chosen to cover direct
+ * gaps in the F3 baseline (in particular real-bukhari-1).
  *
- * Fuentes principales por convención:
+ * Main sources by convention:
  *   - تقريب التهذيب لابن حجر العسقلاني (~8,827 ترجمة)
  *   - الكاشف للذهبي (~7,000 ترجمة)
- *   - تهذيب التهذيب لابن حجر (detalle de critiques y رواية)
- *   - سير أعلام النبلاء للذهبي (biografía extendida)
+ *   - تهذيب التهذيب لابن حجر (critiques and رواية detail)
+ *   - سير أعلام النبلاء للذهبي (extended biography)
  */
 import type { NarratorRecord } from '../../engine/types'
 

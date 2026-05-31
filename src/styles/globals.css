@@ -1,7 +1,7 @@
 /* ============================================================
    مختبر تحليل الأسانيد — نظام التصميم
-   Port literal de c:/SONA/css/style.css (preserva tokens y RTL).
-   Las primitivas globales viven aquí; cada feature añade su .module.css.
+   Literal port of c:/SONA/css/style.css (preserves tokens and RTL).
+   The global primitives live here; each feature adds its own .module.css.
    ============================================================ */
 :root {
   --bg: #0e1320;
@@ -323,7 +323,7 @@ button:active {
   }
 }
 
-/* ── Tabs (clave de F6) ─────────────────────────────────── */
+/* ── Tabs (key to F6) ───────────────────────────────────── */
 .tab-nav {
   display: flex;
   gap: 4px;

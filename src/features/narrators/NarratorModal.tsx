@@ -1,8 +1,8 @@
 /**
- * Modal de detalle del راوي. Port de ui.js:280-362 (showNarratorModal) +
- * sección de fuentes (trazabilidad académica del plan: source.work + vol + pág).
+ * راوي detail modal. Port of ui.js:280-362 (showNarratorModal) +
+ * sources section (the plan's academic traceability: source.work + vol + page).
  *
- * Se renderiza una vez en el Layout; lee el راوي seleccionado del uiStore.
+ * Rendered once in the Layout; reads the selected راوي from the uiStore.
  */
 import type { NarratorRecord, NarratorSource } from '../../engine'
 import { TABAQAT } from '../../engine'

@@ -1,7 +1,7 @@
 /**
- * Tab الرواة — الخط الزمني + بطاقات الرواة del isnad actual, ambos clicables
- * para abrir el modal del راوي. Port estructural de index.html #tab-narrators
- * (reusa Timeline/NarratorCards de F8). El modal se gestiona vía uiStore.
+ * الرواة tab — الخط الزمني + بطاقات الرواة of the current isnad, both clickable
+ * to open the راوي modal. Structural port of index.html #tab-narrators
+ * (reuses Timeline/NarratorCards from F8). The modal is managed via uiStore.
  */
 import { useAnalysisStore } from '../../store/analysisStore'
 import { useUiStore } from '../../store/uiStore'

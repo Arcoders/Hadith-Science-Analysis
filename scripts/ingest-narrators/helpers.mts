@@ -1,12 +1,12 @@
 /**
- * Utilidades de normalización para texto de la الشاملة.
+ * Normalization utilities for الشاملة text.
  *
- * Estas funciones NO replican las del engine (`stripTashkeel`/`normName`) —
- * aquellas están diseñadas para matching dentro del runtime. Aquí limpiamos
- * texto raw del corpus antes del parsing estructural.
+ * These functions do NOT replicate the engine's (`stripTashkeel`/`normName`) —
+ * those are designed for matching within the runtime. Here we clean the corpus
+ * raw text before the structural parsing.
  */
 
-/** Mapa de dígitos árabe-índicos (Arabic-Indic) y hindi-extendidos a Western. */
+/** Map of Arabic-Indic and extended-Hindi digits to Western. */
 const DIGIT_MAP: Record<string, string> = {
   '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
   '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
@@ -18,7 +18,7 @@ export function normalizeDigits(s: string): string {
   return s.replace(/[٠-٩۰-۹]/g, (c) => DIGIT_MAP[c] ?? c)
 }
 
-/** Elimina BOM, normaliza CRLF, colapsa espacios múltiples. */
+/** Strips BOM, normalizes CRLF, collapses multiple spaces. */
 export function normalizeWhitespace(s: string): string {
   return s
     .replace(/^﻿/, '')
@@ -28,11 +28,11 @@ export function normalizeWhitespace(s: string): string {
 }
 
 /**
- * Elimina marcadores de la الشاملة que ensucian el texto:
- *   [ص ١٢٣]     marcador de página
- *   (ج 1 ص 200) referencia a volumen y página
- *   (١)         nota al pie suelta
- *   ¤ § ‖       glifos de separación
+ * Strips الشاملة markers that pollute the text:
+ *   [ص ١٢٣]     page marker
+ *   (ج 1 ص 200) volume and page reference
+ *   (١)         stray footnote
+ *   ¤ § ‖       separator glyphs
  */
 export function stripShamelaMarkers(s: string): string {
   return s
@@ -44,20 +44,20 @@ export function stripShamelaMarkers(s: string): string {
     .replace(/-{3,}/g, '')
 }
 
-/** Quita tashkeel (diacríticos árabes) sin tocar la estructura. */
+/** Removes tashkeel (Arabic diacritics) without touching the structure. */
 export function stripTashkeelRaw(s: string): string {
   return s.replace(/[ً-ٰٟۖ-ٰۭ]/g, '')
 }
 
-/** Devuelve true si la cadena contiene cualquier letra árabe. */
+/** Returns true if the string contains any Arabic letter. */
 export function hasArabic(s: string): boolean {
   return /[ا-ي]/.test(s)
 }
 
 /**
- * OCR de manuscritos árabes con frecuencia confunde letras árabes con sus
- * variantes urdu/persas. Esta normalización las mapea de vuelta a árabe puro
- * para que los extractores y el matcher funcionen.
+ * OCR of Arabic manuscripts frequently confuses Arabic letters with their
+ * Urdu/Persian variants. This normalization maps them back to pure Arabic
+ * so that the extractors and the matcher work.
  */
 const URDU_TO_ARABIC: Record<string, string> = {
   'ی': 'ي',
@@ -75,7 +75,7 @@ export function normalizeArabicScript(s: string): string {
   return s.replace(/[یکھںٱپچژگ]/g, (c) => URDU_TO_ARABIC[c] ?? c)
 }
 
-/** Pre-procesamiento completo recomendado antes del parser de entries. */
+/** Full recommended pre-processing before the entries parser. */
 export function preprocessCorpus(raw: string): string {
   return normalizeArabicScript(
     normalizeWhitespace(stripShamelaMarkers(normalizeDigits(raw))),

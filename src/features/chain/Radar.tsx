@@ -1,6 +1,6 @@
 /**
- * Mخطط العنكبوت (radar) de los 5 criterios. Port literal de visualizer.js:156-207.
- * Geometría: W=H=280, R=100, off=-π/2.
+ * مخطط العنكبوت (radar) of the 5 criteria. Literal port of visualizer.js:156-207.
+ * Geometry: W=H=280, R=100, off=-π/2.
  */
 import type { Breakdown } from '../../engine'
 

@@ -1,6 +1,6 @@
 /**
- * الخريطة الجغرافية المبسّطة. Port literal de visualizer.js:291-348.
- * Coordenadas CITY_SVG y polígonos MAP/SEA exactos. W=480, H=320.
+ * الخريطة الجغرافية المبسّطة. Literal port of visualizer.js:291-348.
+ * Exact CITY_SVG coordinates and MAP/SEA polygons. W=480, H=320.
  */
 import type { AnalyzedLink } from '../../engine'
 import { chainNodes, verbColor } from './chainColors'
@@ -50,7 +50,7 @@ export function GeoRoute({ links }: GeoRouteProps) {
   const route = nodes.filter((n) => n.city && CITY_SVG[n.city])
   const body: React.ReactNode[] = []
 
-  // مسار التسلسل (curvas Bézier entre ciudades consecutivas)
+  // مسار التسلسل (Bézier curves between consecutive cities)
   for (let i = 0; i < route.length - 1; i++) {
     const c1 = CITY_SVG[route[i]!.city!]!
     const c2 = CITY_SVG[route[i + 1]!.city!]!

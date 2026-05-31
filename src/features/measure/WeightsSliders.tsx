@@ -1,10 +1,10 @@
 /**
- * Sliders de los 5 pesos w₁…w₅ (escala 0-100 cada uno). Port de app.js:63-76.
+ * Sliders for the 5 weights w₁…w₅ (0-100 scale each). Port of app.js:63-76.
  *
- * Los sliders son independientes; el ENGINE normaliza a suma=1 internamente
- * (vía store.setWeights → ENGINE.setWeights). El display muestra la suma cruda
- * (puede ≠ 100%), igual que el original. Mover un slider re-evalúa el análisis
- * activo (recompute con links cacheados, sin re-correr el matcher).
+ * The sliders are independent; the ENGINE normalizes to sum=1 internally
+ * (via store.setWeights → ENGINE.setWeights). The display shows the raw sum
+ * (may ≠ 100%), like the original. Moving a slider re-evaluates the active
+ * analysis (recompute with cached links, without re-running the matcher).
  */
 import type { Weights } from '../../engine'
 import { useAnalysisStore } from '../../store/analysisStore'

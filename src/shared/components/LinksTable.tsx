@@ -1,9 +1,9 @@
 /**
- * Tabla de وصلات (links) del isnad. Port de ui.js:82 (renderLinks).
- * Cada وصلة: # / الطالب ← الشيخ / الصيغة / اللقاء / التدليس / الاختلاط / المسافة.
+ * isnad وصلات (links) table. Port of ui.js:82 (renderLinks).
+ * Each وصلة: # / الطالب ← الشيخ / الصيغة / اللقاء / التدليس / الاختلاط / المسافة.
  *
- * `onNarratorClick` es opcional — F9 lo cablea al modal del raوي; en F7 los
- * nombres se muestran sin handler (no-op).
+ * `onNarratorClick` is optional — F9 wires it to the راوي modal; in F7 the
+ * names are shown without a handler (no-op).
  */
 import type { AnalyzedLink, NarratorRecord } from '../../engine'
 import { TABAQAT } from '../../engine'

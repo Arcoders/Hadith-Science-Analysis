@@ -1,8 +1,8 @@
 /**
- * Normalización de nombres árabes. Port literal de narrators.js:1286-1346.
+ * Arabic name normalization. Literal port of narrators.js:1286-1346.
  *
- * Pieza CRÍTICA — la protección §IBN§ y el handling de tanwīn nūn ([narrators.js:1326-1332])
- * tomaron tiempo calibrarlos. NO modificar sin un parity test que lo respalde.
+ * CRITICAL piece — the §IBN§ guard and the tanwīn nūn handling ([narrators.js:1326-1332])
+ * took time to calibrate. Do NOT modify without a parity test backing it.
  */
 import { ALIASES } from './aliases'
 
@@ -42,7 +42,7 @@ export function normName(input: string | null | undefined): string {
   n = n.replace(/\b(?:ابي|ابا)\b/g, 'ابو')
   n = n.replace(/\b(?:مولى|الإمام|الامام|الشيخ|الحافظ|الحجه|الحجة|صاحب|الفقيه|القاضي)\b/g, '')
 
-  // Protección §IBN§ + remoción de نون التنوين النهائية
+  // §IBN§ guard + removal of the final نون التنوين
   n = n.replace(/\bابن\b/g, '§IBN§')
   n = n.replace(/\b(\S+)ن\b/g, (m, stem: string) => {
     if (['م', 'ع', 'أ', 'ل', 'ك'].includes(stem)) return m
@@ -50,7 +50,7 @@ export function normName(input: string | null | undefined): string {
   })
   n = n.replace(/§IBN§/g, 'ابن')
 
-  // Resolución de alias tras toda la normalización
+  // Alias resolution after all normalization
   const normalized = normalizeSpaces(n).trim()
   for (const aliasRaw of Object.keys(ALIASES)) {
     const aliasNorm = unifyArabicLetters(stripTashkeel(aliasRaw))

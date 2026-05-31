@@ -1,12 +1,12 @@
 /**
- * Engine — orquestador de análisis. Port literal de engine.js:213-431.
+ * Engine — analysis orchestrator. Literal port of engine.js:213-431.
  *
- * Inmutabilidad: los pesos se mutan vía setWeights (igual que JS) pero el
- * estado del engine es interno y reproducible. Para concurrencia (Web Worker
- * en F8), se debe instanciar uno por worker.
+ * Immutability: the weights are mutated via setWeights (like the JS) but the
+ * engine state is internal and reproducible. For concurrency (Web Worker in
+ * F8), instantiate one per worker.
  *
- * Inyección de DB: el engine recibe el NARRATORS_DB por constructor para
- * facilitar test isolation (vs el global window.NARRATORS del JS original).
+ * DB injection: the engine receives the NARRATORS_DB via constructor to ease
+ * test isolation (vs the original JS global window.NARRATORS).
  */
 import type {
   AnalyzedLink,
@@ -109,8 +109,8 @@ export class Engine {
 
   breakdown(links: readonly AnalyzedLink[], matn: string | null | undefined): Breakdown {
     if (!links.length) {
-      // El JS original NO devuelve matnNotes en este branch. El parity runner
-      // normaliza ambos lados con `matnNotes ?? []`.
+      // The original JS does NOT return matnNotes in this branch. The parity
+      // runner normalizes both sides with `matnNotes ?? []`.
       return {
         meet: 0,
         rijalScore: 0,
@@ -281,9 +281,9 @@ export class Engine {
   }
 
   /**
-   * علل base (parity-frozen) + detectores avanzados de F12 (قلب، تصحيف، إدراج،
-   * مخالفة الثقات الجزئية). Es lo que consume la UI (`analyzeHadith`); el parity
-   * test sigue usando `detectIllal` directo, así que no se ve afectado.
+   * Base علل (parity-frozen) + the F12 advanced detectors (قلب، تصحيف، إدراج،
+   * مخالفة الثقات الجزئية). This is what the UI consumes (`analyzeHadith`); the
+   * parity test still uses `detectIllal` directly, so it is not affected.
    */
   detectIllalExtended(analysis: readonly AnalyzedLink[], matn: string | null | undefined): Illah[] {
     const base = this.detectIllal(analysis, matn)

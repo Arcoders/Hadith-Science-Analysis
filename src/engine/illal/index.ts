@@ -1,4 +1,4 @@
-/** Barrel del módulo de detectores avanzados de علل (F12). */
+/** Barrel for the advanced علل detectors module (F12). */
 export {
   detectQalb,
   detectTashif,

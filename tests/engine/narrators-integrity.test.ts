@@ -1,14 +1,14 @@
 /**
- * Validadores de integridad sobre el corpus de narradores.
+ * Integrity validators over the narrator corpus.
  *
- * Se aplican reglas distintas a:
- *   - NARRATORS_DB_ORIGINAL: garantías mínimas (es port literal del JS, no
- *     podemos forzar `sources` retroactivamente).
- *   - NARRATORS_DB_EXTRAS: reglas estrictas — `sources` obligatorio, todos
- *     los campos coherentes, gradeText reconocido por GRADE_MAP.
+ * Different rules are applied to:
+ *   - NARRATORS_DB_ORIGINAL: minimal guarantees (it's a literal JS port, we
+ *     can't force `sources` retroactively).
+ *   - NARRATORS_DB_EXTRAS: strict rules — `sources` mandatory, all fields
+ *     coherent, gradeText recognized by GRADE_MAP.
  *
- * El conjunto de tests es la red de seguridad de F4: una entrada mal escrita
- * cae aquí antes de tocar producción.
+ * This test set is F4's safety net: a malformed entry falls here before
+ * touching production.
  */
 import { describe, it, expect } from 'vitest'
 import {
@@ -21,8 +21,8 @@ import {
 const VALID_LAYERS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
 const VALID_TADLIS = new Set([0, 1, 2, 3])
 
-/** Ventana razonable de fallecimiento por طبقة (años hijri). Holgada — las
- *  fronteras clásicas son convenciones, no absolutas. ±15 años de tolerancia. */
+/** Reasonable death window per طبقة (hijri years). Loose — the classical
+ *  boundaries are conventions, not absolutes. ±15 years tolerance. */
 const LAYER_DEATH_WINDOW: Record<number, [number, number]> = {
   1: [10, 110], // الصحابة
   2: [60, 130], // كبار التابعين
@@ -36,7 +36,7 @@ const LAYER_DEATH_WINDOW: Record<number, [number, number]> = {
   10: [210, 330],
 }
 
-/** Nombres exentos del check por ser placeholders sintéticos del JS original. */
+/** Names exempt from the check, being synthetic placeholders from the original JS. */
 const VALIDATOR_EXEMPT = new Set(['راوٍ مجهول'])
 
 function describeBaseInvariants(
@@ -126,11 +126,11 @@ function describeBaseInvariants(
         })
 
         it('STRICT: gradeText is recognized in GRADE_MAP', () => {
-          // Si el gradeText no está en GRADE_MAP, gradeValue debe ser explícitamente justificable
-          // (no podemos validar 'justificable' automáticamente; al menos exigimos un texto no vacío).
+          // If gradeText is not in GRADE_MAP, gradeValue must be explicitly justifiable
+          // (we can't validate 'justifiable' automatically; at least we require non-empty text).
           expect(n.gradeText.trim().length).toBeGreaterThan(0)
           if (!(n.gradeText in GRADE_MAP)) {
-            // Permitimos texto libre si critiques contienen al menos una opinión de scholar conocido
+            // We allow free text if critiques contain at least one opinion from a known scholar
             const hasScholarOpinion = n.critiques.some((c) => c.scholar && c.scholar !== '—')
             expect(
               hasScholarOpinion,

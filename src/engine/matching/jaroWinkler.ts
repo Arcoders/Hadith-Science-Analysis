@@ -1,5 +1,5 @@
 /**
- * Jaro-Winkler — port literal de narrators.js:1350-1384. Algoritmo estándar.
+ * Jaro-Winkler — literal port of narrators.js:1350-1384. Standard algorithm.
  */
 export function jaroWinkler(s1: string, s2: string): number {
   if (s1 === s2) return 1

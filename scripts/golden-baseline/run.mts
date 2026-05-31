@@ -1,11 +1,11 @@
 /**
- * Mide la precisión actual del engine contra GOLDEN_DATASET y emite
- * CALIBRATION.md (sección Baseline). Ejecuta:
+ * Measures the engine's current accuracy against GOLDEN_DATASET and emits
+ * CALIBRATION.md (Baseline section). Run:
  *
  *   npm run golden:baseline
  *
- * NO es un gate de CI — F5 lo promueve después de calibrar. F3 solo registra
- * el baseline para que F5 tenga algo contra qué mejorar.
+ * NOT a CI gate — F5 promotes it after calibrating. F3 only records the
+ * baseline so F5 has something to improve against.
  */
 import { writeFileSync, readFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'

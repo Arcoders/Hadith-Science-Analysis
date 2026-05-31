@@ -1,5 +1,5 @@
 /**
- * Funciones geométricas y de طبقات. Port literal de engine.js:22-42.
+ * Geometry and طبقات functions. Literal port of engine.js:22-42.
  */
 import type { GeoPoint, NarratorRecord } from '../types'
 

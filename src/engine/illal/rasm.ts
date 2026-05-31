@@ -1,16 +1,16 @@
 /**
- * Rasm skeleton — مهمل (sin نقط/إعجام). Dos nombres con el MISMO rasm pero
- * نقط distintos son candidatos a تصحيف (error de إعجام del ناسخ). Ej:
+ * Rasm skeleton — مهمل (no نقط/إعجام). Two names with the SAME rasm but
+ * different نقط are candidates for تصحيف (a ناسخ's إعجام error). E.g.:
  *   حُرَيز / جَرير، بِشر / بُسر، سُلَيم / سُلَيمان (no), خِراش / حِراش.
  *
- * Agrupa las letras que comparten الرسم وتختلف بالإعجام، normaliza tashkeel y
- * unifica formas. Construido sobre stripTashkeel del matcher.
+ * Groups letters that share الرسم وتختلف بالإعجام, normalizes tashkeel and
+ * unifies forms. Built on the matcher's stripTashkeel.
  */
 import { stripTashkeel } from '../matching/normalize'
 
-/** Mapa letra → representante del grupo de rasm (إهمال الإعجام). */
+/** Letter → rasm-group representative map (إهمال الإعجام). */
 const RASM_GROUPS: ReadonlyArray<readonly [string, string]> = [
-  ['بتثنيئىی', 'ٮ'], // dientes: ب ت ث ن ي
+  ['بتثنيئىی', 'ٮ'], // teeth: ب ت ث ن ي
   ['جحخ', 'ح'],
   ['دذ', 'د'],
   ['رز', 'ر'],
@@ -33,8 +33,8 @@ for (const [group, rep] of RASM_GROUPS) {
 const _cache = new Map<string, string>()
 
 /**
- * Esqueleto rasm de un nombre: tashkeel fuera, cada letra mapeada a su grupo
- * de إهمال, espacios colapsados. Cacheado por nombre.
+ * Rasm skeleton of a name: tashkeel removed, each letter mapped to its إهمال
+ * group, spaces collapsed. Cached by name.
  */
 export function rasmSkeleton(name: string): string {
   const cached = _cache.get(name)

@@ -1,6 +1,6 @@
 /**
- * verbScore con penalización de تدليس. Port literal de engine.js:45-57.
- * La penalización مدلس + عن es la pieza más sutilmente correcta del motor.
+ * verbScore with تدليس penalty. Literal port of engine.js:45-57.
+ * The مدلس + عن penalty is the most subtly correct piece of the engine.
  */
 import type { NarratorRecord } from '../types'
 import { VERB_SCORES } from '../constants'

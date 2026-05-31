@@ -19,7 +19,7 @@ describe('App shell', () => {
 
   it('lands on /measure by default and shows the measure dashboard', () => {
     render(<App />)
-    // El default redirige a /measure → muestra «لوحة القياس» (componente real de F7)
+    // The default redirects to /measure → shows «لوحة القياس» (real F7 component)
     expect(screen.getByText('لوحة القياس')).toBeInTheDocument()
   })
 })

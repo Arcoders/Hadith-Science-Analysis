@@ -1,6 +1,6 @@
 /**
- * Tab الاختبار — setup (selección de cantidad) → QuizRunner. Sin AI (MVP).
- * Port estructural de index.html #tab-quiz + quiz.js (modo estático).
+ * الاختبار tab — setup (count selection) → QuizRunner. No AI (MVP).
+ * Structural port of index.html #tab-quiz + quiz.js (static mode).
  */
 import { useState } from 'react'
 import { STATIC_QUESTIONS, type QuizQuestion } from '../../data/quiz/questions'

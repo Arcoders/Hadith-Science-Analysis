@@ -1,7 +1,7 @@
 /**
- * Parser principal de تقريب التهذيب — segmenta el corpus en entries y aplica
- * los extractores. NO emite TypeScript; produce IntermediateRecord[] que el
- * validator y el emitter consumen.
+ * Main تقريب التهذيب parser — segments the corpus into entries and applies the
+ * extractors. Does NOT emit TypeScript; produces IntermediateRecord[] that the
+ * validator and the emitter consume.
  */
 import {
   extractLayer,
@@ -15,28 +15,28 @@ import {
 import { preprocessCorpus, stripTashkeelRaw } from './helpers.mts'
 
 export interface IntermediateRecord {
-  /** Número de entry en تقريب التهذيب (estable, sirve como sources.entry). */
+  /** Entry number in تقريب التهذيب (stable, used as sources.entry). */
   entry: number
-  /** Texto raw del entry (después de preprocessCorpus). */
+  /** Raw entry text (after preprocessCorpus). */
   raw: string
-  /** Nombre principal — primer segmento hasta la primera coma. */
+  /** Primary name — first segment up to the first comma. */
   name: string | null
-  /** Aliases inferidos: كنى, nisbah comunes. */
+  /** Inferred aliases: كنى, common nisbah. */
   aliases: string[]
-  /** طبقة 1..10 o null si no se pudo determinar. */
+  /** طبقة 1..10 or null if it couldn't be determined. */
   layer: number | null
-  /** Año hijri o null. */
+  /** Hijri year or null. */
   birth: number | null
   death: number | null
-  /** Ciudad inferida desde nisbah, o null. */
+  /** City inferred from nisbah, or null. */
   city: string | null
-  /** Frase canónica de grado encontrada, o null. */
+  /** Canonical grade phrase found, or null. */
   gradeText: string | null
 }
 
 /**
- * Patrones de líneas que NO son entries — page numbers, headers de sección,
- * footnote bodies. Se eliminan antes de segmentar.
+ * Patterns for lines that are NOT entries — page numbers, section headers,
+ * footnote bodies. Removed before segmenting.
  */
 const NOISE_LINE_PATTERNS: readonly RegExp[] = [
   /^\s*\d{1,5}\s*$/, // standalone digits (page numbers)
@@ -54,8 +54,8 @@ function isNoiseLine(line: string): boolean {
 }
 
 /**
- * Estrategia 1 (clásica): "NN - " prefix delimitado. Funciona en exports de
- * الشاملة que numeran cada ترجمة.
+ * Strategy 1 (classic): delimited "NN - " prefix. Works on الشاملة exports
+ * that number each ترجمة.
  */
 function segmentByNumericPrefix(cleaned: string): { entry: number; text: string }[] {
   const segments: { entry: number; text: string }[] = []
@@ -70,26 +70,26 @@ function segmentByNumericPrefix(cleaned: string): { entry: number; text: string 
 }
 
 /**
- * Estrategia 2 (narrativa): cada entry es UN PÁRRAFO o frase delimitada por
- * `.\n` (period + newline) o blank line. OCR de manuscritos suele usar `.\n`
- * como separador implícito entre tarjamah cuando no hay numeración explícita.
+ * Strategy 2 (narrative): each entry is A PARAGRAPH or phrase delimited by
+ * `.\n` (period + newline) or a blank line. Manuscript OCR often uses `.\n`
+ * as an implicit separator between tarjamah when there's no explicit numbering.
  *
- * Un segmento ES entry si:
- *   - Tiene ≥ 30 chars de texto significativo
- *   - Contiene un layer marker (`من ال*` o nombre de طبقة) O grade phrase O `مات سنة`
- *   - NO empieza con header de sección (`ذكر من اسمه`, `باب الـ`)
+ * A segment IS an entry if:
+ *   - It has ≥ 30 chars of meaningful text
+ *   - It contains a layer marker (`من ال*` or طبقة name) OR a grade phrase OR `مات سنة`
+ *   - It does NOT start with a section header (`ذكر من اسمه`, `باب الـ`)
  */
 function segmentNarrative(cleaned: string): { entry: number; text: string }[] {
-  // Strip noise lines first, then re-join (preservando newlines)
+  // Strip noise lines first, then re-join (preserving newlines)
   const filtered = cleaned
     .split('\n')
     .filter((l) => !isNoiseLine(l))
     .join('\n')
 
-  // Inserta marcadores §BREAK§ en TRES posiciones:
-  //   1. Donde había blank lines (boundary fuerte)
-  //   2. Después de `.\n` (period + newline = end-of-entry típico en OCR)
-  //   3. Después de `.»\n` (period + close-quote + newline)
+  // Insert §BREAK§ markers at THREE positions:
+  //   1. Where there were blank lines (strong boundary)
+  //   2. After `.\n` (period + newline = typical end-of-entry in OCR)
+  //   3. After `.»\n` (period + close-quote + newline)
   const withBoundaries = filtered
     .replace(/\n{2,}/g, '\n§BREAK§\n')
     .replace(/([.,،»])\s*\n(?=[ابتثجحخدذرزسشصضطظعغفقكلمنهوياأإآ])/g, '$1\n§BREAK§\n')
@@ -110,7 +110,7 @@ function segmentNarrative(cleaned: string): { entry: number; text: string }[] {
 
   for (const block of blocks) {
     if (block.length < 30) continue
-    if (block.length > 800) continue // párrafos demasiado largos = multi-entry o intro
+    if (block.length > 800) continue // paragraphs too long = multi-entry or intro
     if (sectionHeader.test(block)) continue
     if (continuationStart.test(block)) continue
     const hasIndicator =
@@ -124,20 +124,20 @@ function segmentNarrative(cleaned: string): { entry: number; text: string }[] {
 }
 
 /**
- * Segmenta el corpus en entries. Intenta dos estrategias en orden:
- *   1. Numeric-prefix ("NNNN - name") — clásico
+ * Segments the corpus into entries. Tries two strategies in order:
+ *   1. Numeric-prefix ("NNNN - name") — classic
  *   2. Narrative — paragraph-based, OCR-friendly
  *
- * Devuelve cada entry con su número (real o sintético) y bloque de texto.
+ * Returns each entry with its number (real or synthetic) and text block.
  */
 export function segmentEntries(corpus: string): { entry: number; text: string }[] {
   const cleaned = preprocessCorpus(corpus)
   const numeric = segmentByNumericPrefix(cleaned)
   const narrative = segmentNarrative(cleaned)
 
-  // Preferimos numeric (IDs reales) SOLO si encuentra al menos la mitad de
-  // lo que detecta narrative. Si numeric << narrative, probablemente lo que
-  // detectó son números espurios (page numbers, footnotes) y no entries.
+  // We prefer numeric (real IDs) ONLY if it finds at least half of what
+  // narrative detects. If numeric << narrative, what it detected is probably
+  // spurious numbers (page numbers, footnotes), not entries.
   if (numeric.length >= 10 && numeric.length >= narrative.length * 0.5) {
     return numeric
   }
@@ -145,7 +145,7 @@ export function segmentEntries(corpus: string): { entry: number; text: string }[
 }
 
 /**
- * Aplica los extractores a un entry segmentado.
+ * Applies the extractors to a segmented entry.
  */
 export function parseEntry(seg: { entry: number; text: string }): IntermediateRecord {
   const name = extractName(seg.text)
@@ -163,7 +163,7 @@ export function parseEntry(seg: { entry: number; text: string }): IntermediateRe
 }
 
 /**
- * Parser end-to-end: corpus → IntermediateRecord[].
+ * End-to-end parser: corpus → IntermediateRecord[].
  */
 export function parseTaqrib(corpus: string): IntermediateRecord[] {
   const segments = segmentEntries(corpus)
@@ -171,9 +171,9 @@ export function parseTaqrib(corpus: string): IntermediateRecord[] {
 }
 
 /**
- * Diagnóstico — útil cuando una corrida falla por encontrar 0 entries.
- * Devuelve la primera porción del corpus normalizado para que el operador
- * vea qué encontró el preprocessor.
+ * Diagnostic — useful when a run fails by finding 0 entries.
+ * Returns the first portion of the normalized corpus so the operator can see
+ * what the preprocessor found.
  */
 export function diagnosePreprocess(corpus: string, chars = 800): string {
   return stripTashkeelRaw(preprocessCorpus(corpus)).slice(0, chars)

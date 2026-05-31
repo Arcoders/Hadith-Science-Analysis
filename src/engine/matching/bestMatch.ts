@@ -1,6 +1,6 @@
 /**
- * Matcher de narradores. Port literal de narrators.js:1387-1493.
- * 7 etapas + fallback. Threshold 0.52 calibrado. NO retunear sin parity.
+ * Narrator matcher. Literal port of narrators.js:1387-1493.
+ * 7 stages + fallback. Calibrated threshold 0.52. Do NOT retune without parity.
  */
 import type { NarratorRecord } from '../types'
 import { ALIASES } from './aliases'
@@ -32,9 +32,9 @@ export function bestNarratorMatch(
 ): NarratorRecord {
   if (!name || !name.trim()) return mkUnknown(name)
 
-  // Etapa 0a (F4+): per-narrator aliases — match exacto tras normName.
-  // Forward-compatible: el original DB no tiene `aliases`, así que es no-op
-  // para parity. Solo entradas hand-curated en db-extras lo aprovechan.
+  // Stage 0a (F4+): per-narrator aliases — exact match after normName.
+  // Forward-compatible: the original DB has no `aliases`, so it's a no-op for
+  // parity. Only hand-curated entries in db-extras take advantage of it.
   const inputNorm = normName(name)
   if (inputNorm) {
     for (const n of db) {
@@ -45,7 +45,7 @@ export function bestNarratorMatch(
     }
   }
 
-  // Etapa 0b: resolución de alias global por igualdad tras stripTashkeel + unify
+  // Stage 0b: global alias resolution by equality after stripTashkeel + unify
   const strippedTashkeel = stripTashkeel(name.trim())
   const aliasResolved = Object.keys(ALIASES).find(
     (k) => unifyArabicLetters(stripTashkeel(k)) === unifyArabicLetters(strippedTashkeel),
@@ -110,7 +110,7 @@ export function bestNarratorMatch(
 
   if (bestScore >= 0.52 && best) return best
 
-  // Fallback: ≥2 long words (>4 chars) que aparezcan en algún candidato
+  // Fallback: ≥2 long words (>4 chars) that appear in some candidate
   if (targetWords.length >= 2) {
     const longWords = targetWords.filter((w) => w.length >= 4)
     if (longWords.length >= 2) {

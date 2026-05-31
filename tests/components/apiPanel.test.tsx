@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
- * F10 — test de integración de ApiPanel: click تحميل → fetch (MSW) → el hadith
- * se analiza y queda en el analysisStore. Requiere jsdom (CI con Node moderno).
+ * F10 — ApiPanel integration test: click تحميل → fetch (MSW) → the hadith is
+ * analyzed and ends up in the analysisStore. Requires jsdom (CI with modern Node).
  */
 import { describe, it, expect, beforeAll, afterAll, afterEach, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
@@ -50,7 +50,7 @@ describe('ApiPanel', () => {
     )
     const current = useAnalysisStore.getState().current!
     expect(current.isnad.length).toBeGreaterThan(0)
-    // el متن del fixture contiene إنما الأعمال بالنيات
+    // the fixture's متن contains إنما الأعمال بالنيات
     expect(current.matn).toContain('الْأَعْمَالُ')
   })
 })

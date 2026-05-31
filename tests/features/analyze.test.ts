@@ -1,6 +1,6 @@
 /**
- * F7 — tests del helper de orquestación analyzeHadith + recomputeWithWeights.
- * Entorno node (no necesita DOM). Usa el ENGINE de producción.
+ * F7 — tests for the orchestration helper analyzeHadith + recomputeWithWeights.
+ * Node environment (does not need DOM). Uses the production ENGINE.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
@@ -42,9 +42,9 @@ describe('analyzeHadith', () => {
   })
 
   it('empty isnad yields موضوع with the no-links default score (20)', () => {
-    // Sin links, breakdown = {meet:0,rijal:0,isnad:0,mScore:0.8,extras:0.8}.
-    // Con DEFAULT_WEIGHTS: overall = 0.15*0.8 + 0.1*0.8 = 0.20 → 20 < daifJiddan(25)
-    // → موضوع. Coincide con el baseline diag-empty-isnad.
+    // No links, breakdown = {meet:0,rijal:0,isnad:0,mScore:0.8,extras:0.8}.
+    // With DEFAULT_WEIGHTS: overall = 0.15*0.8 + 0.1*0.8 = 0.20 → 20 < daifJiddan(25)
+    // → موضوع. Matches the diag-empty-isnad baseline.
     const r = analyzeHadith(engine, { isnad: '', matn: '' })
     expect(r.links.length).toBe(0)
     expect(r.score).toBe(20)

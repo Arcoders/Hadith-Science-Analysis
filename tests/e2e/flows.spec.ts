@@ -1,10 +1,10 @@
 /**
- * F15 — E2E (Playwright): los 5 flujos críticos del plan.
- *   1. Análisis golden (السلسلة الذهبية) → score + clasificación.
- *   2. Cadena rota → score bajo + علة قادحة.
- *   3. Comparación multi-طريق (متابعات/شواهد).
- *   4. Fetch del API (mockeado vía route) → análisis automático.
- *   5. Persistencia: varios análisis + reload → restore desde localStorage.
+ * F15 — E2E (Playwright): the plan's 5 critical flows.
+ *   1. Golden analysis (السلسلة الذهبية) → score + classification.
+ *   2. Broken chain → low score + علة قادحة.
+ *   3. Multi-طريق comparison (متابعات/شواهد).
+ *   4. API fetch (mocked via route) → automatic analysis.
+ *   5. Persistence: several analyses + reload → restore from localStorage.
  */
 import { test, expect, type Page } from '@playwright/test'
 
@@ -17,18 +17,18 @@ async function analyzeManual(page: Page, isnad: string, matn = '') {
 test.describe('Hadith Lab — flujos críticos', () => {
   test('1. análisis golden muestra score y clasificación', async ({ page }) => {
     await page.goto('/')
-    // Botón ذهبي rellena la السلسلة الذهبية
+    // The ذهبي button fills the السلسلة الذهبية
     await page.getByRole('button', { name: 'ذهبي' }).click()
     await expect(page.getByLabel('نص الإسناد')).toHaveValue(/مالك/)
     await page.getByRole('button', { name: 'تحليل' }).click()
 
-    // Aterriza en /measure con el gauge poblado
+    // Lands on /measure with the gauge populated
     await expect(page).toHaveURL(/\/measure/)
     const meter = page.getByRole('meter', { name: 'الدرجة' })
     await expect(meter).toBeVisible()
     const score = Number(await meter.getAttribute('aria-valuenow'))
     expect(score).toBeGreaterThanOrEqual(70)
-    // La cadena analizada se muestra
+    // The analyzed chain is shown
     await expect(page.getByText('الحالة المحلَّلة')).toBeVisible()
   })
 
@@ -42,11 +42,11 @@ test.describe('Hadith Lab — flujos críticos', () => {
     )
     await expect(page).toHaveURL(/\/measure/)
 
-    // Tab العلل debe mostrar علل (no el estado limpio)
+    // The العلل tab must show علل (not the clean state)
     await page.getByRole('link', { name: /العلل/ }).click()
     await expect(page.getByText('العلل المرصودة')).toBeVisible()
     await expect(page.getByText('لم تُرصد علل ظاهرة')).toHaveCount(0)
-    // Resumen de severidad con قادحة
+    // Severity summary with قادحة
     await expect(page.getByText(/قادحة:/)).toBeVisible()
   })
 
@@ -75,7 +75,7 @@ test.describe('Hadith Lab — flujos críticos', () => {
     )
 
     await page.goto('/')
-    // colección bukhari + número 1 por defecto
+    // bukhari collection + number 1 by default
     await page.getByRole('button', { name: 'تحميل' }).click()
 
     await expect(page).toHaveURL(/\/measure/)
@@ -91,17 +91,17 @@ test.describe('Hadith Lab — flujos críticos', () => {
     await page.goto('/')
     await analyzeManual(page, 'حدثنا سفيان عن الأعمش عن أبي وائل قال:', 'متن ثالث')
 
-    // El historial del sidebar tiene entradas
+    // The sidebar history has entries
     await expect(page.getByText('السجل الأخير')).toBeVisible()
 
-    // Reload → el store rehidrata desde localStorage
+    // Reload → the store rehydrates from localStorage
     await page.reload()
-    // El gauge sigue poblado (current reconstruido) y el historial persiste
+    // The gauge stays populated (current reconstructed) and the history persists
     const meter = page.getByRole('meter', { name: 'الدرجة' })
     await expect(meter).toBeVisible()
     const score = Number(await meter.getAttribute('aria-valuenow'))
     expect(Number.isNaN(score)).toBe(false)
-    // localStorage contiene el historial persistido
+    // localStorage contains the persisted history
     const raw = await page.evaluate(() => window.localStorage.getItem('sona-analysis'))
     expect(raw).toBeTruthy()
     const parsed = JSON.parse(raw as string) as { state: { history: unknown[] } }

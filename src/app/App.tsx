@@ -1,6 +1,6 @@
 /**
- * Root de la app: QueryClientProvider (F10) + RouterProvider. Toda la UI vive
- * bajo el Layout con sus 6 rutas hijas.
+ * App root: QueryClientProvider (F10) + RouterProvider. The whole UI lives
+ * under the Layout with its 6 child routes.
  */
 import { QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from 'react-router-dom'

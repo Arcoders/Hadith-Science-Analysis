@@ -1,6 +1,6 @@
 /**
- * computeWeightedGrade — port literal de narrators.js:1170-1193.
- * Pesos por escolástico reflejan precedencia clásica.
+ * computeWeightedGrade — literal port of narrators.js:1170-1193.
+ * The per-scholar weights reflect classical precedence.
  */
 import type { Critique } from '../types'
 

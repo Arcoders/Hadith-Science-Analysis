@@ -1,4 +1,4 @@
-/** Servidor MSW para tests node. Úsese con beforeAll/afterEach/afterAll. */
+/** MSW server for node tests. Use with beforeAll/afterEach/afterAll. */
 import { setupServer } from 'msw/node'
 import { handlers } from './handlers'
 

@@ -1,7 +1,7 @@
 /**
- * Dominio del motor de análisis. Estos tipos reflejan el shape exacto del JS
- * actual (c:/SONA/js) — no se introduce branded/strict types en F2 para
- * preservar parity bit-a-bit. F2.5+ refinará tipos sin cambiar comportamiento.
+ * Analysis engine domain. These types mirror the exact shape of the current JS
+ * (c:/SONA/js) — branded/strict types are NOT introduced in F2 to preserve
+ * bit-for-bit parity. F2.5+ will refine the types without changing behavior.
  */
 
 export interface GeoPoint {
@@ -16,20 +16,20 @@ export interface Critique {
 }
 
 /**
- * Trazabilidad académica obligatoria para cada نَرَّاتor añadido en F4+.
- * Las entradas portadas literalmente del JS original (anteriores a F4) no
- * tienen `sources` poblado — eso se llena por hand-curation cuando se revisan.
+ * Academic traceability — mandatory for every narrator added in F4+.
+ * Entries ported literally from the original JS (pre-F4) have no `sources`
+ * populated — that gets filled by hand-curation when they are reviewed.
  */
 export interface NarratorSource {
-  /** Obra clásica de referencia. */
+  /** Classical reference work. */
   work: 'taqrib' | 'kashif' | 'tahdhib' | 'jarh' | 'mizan' | 'siyar' | 'lisan' | 'other'
-  /** Número de volumen / مجلد. */
+  /** Volume number / مجلد. */
   volume?: number
-  /** Página dentro del volumen. */
+  /** Page within the volume. */
   page?: number
-  /** Número de entrada (e.g., تقريب التهذيب numera cada ترجمة). */
+  /** Entry number (e.g., تقريب التهذيب numbers each ترجمة). */
   entry?: number
-  /** Texto libre si la obra no es estructurada (ej. "ميزان ج 4 ص 12 الترجمة 1234"). */
+  /** Free text when the work is not structured (e.g., "ميزان ج 4 ص 12 الترجمة 1234"). */
   note?: string
 }
 
@@ -43,17 +43,17 @@ export type NarratorType = 'sahabi' | 'mukhadram' | 'tabii' | 'atba' | 'atba-atb
 
 export interface NarratorRecord {
   name: string
-  /** Alias adicionales (además de los del ALIASES global). Resuelven contextualmente. */
+  /** Additional aliases (besides the global ALIASES). Resolved contextually. */
   aliases?: string[]
   layer: number
   birth: number | null
   death: number | null
   city: string | null
-  /** Ciudades visitadas (للرحلة في طلب الحديث). Mejora meetingProbability cuando ciudad base difiere. */
+  /** Cities visited (للرحلة في طلب الحديث). Improves meetingProbability when the base city differs. */
   rihla?: string[]
-  /** Períodos de enseñanza por ciudad. Modela "كان في الكوفة قبل 90هـ ثم انتقل البصرة". */
+  /** Teaching periods per city. Models "كان في الكوفة قبل 90هـ ثم انتقل البصرة". */
   teachingPeriods?: TeachingPeriod[]
-  /** معاصرون conocidos por nombre — útil para detección de قلب en F12. */
+  /** Known معاصرون by name — useful for قلب detection in F12. */
   contemporaries?: string[]
   mudallis: boolean
   tadlisLevel: number
@@ -63,9 +63,9 @@ export interface NarratorRecord {
   critiques: Critique[]
   teachers: string[]
   students: string[]
-  /** Trazabilidad académica — obligatoria para entradas nuevas (F4+). */
+  /** Academic traceability — mandatory for new entries (F4+). */
   sources?: NarratorSource[]
-  /** Categoría derivada (sahabi / tabii / etc.). */
+  /** Derived category (sahabi / tabii / etc.). */
   narratorType?: NarratorType
   __unknown?: boolean
 }
@@ -160,31 +160,31 @@ export interface Illah {
 export type HadithGrade = 'صحيح' | 'حسن' | 'حسن لغيره' | 'ضعيف' | 'ضعيف جداً' | 'موضوع'
 
 /**
- * Umbrales numéricos para `classifyHadith`. Cada uno es el score MÍNIMO para
- * que el motor devuelva esa clasificación; por debajo cae al siguiente nivel.
+ * Numeric thresholds for `classifyHadith`. Each is the MINIMUM score for the
+ * engine to return that classification; below it, falls to the next level.
  * Constraint: `sahih ≥ hasan ≥ hasanLighairih ≥ daif ≥ daifJiddan`.
  */
 export interface ClassifyThresholds {
-  /** Score mínimo para صحيح (además requiere `rijalFloor` y `meetFloor`). */
+  /** Minimum score for صحيح (also requires `rijalFloor` and `meetFloor`). */
   sahih: number
-  /** Score mínimo para حسن (además requiere `rijalHasanFloor`). */
+  /** Minimum score for حسن (also requires `rijalHasanFloor`). */
   hasan: number
   hasanLighairih: number
   daif: number
   daifJiddan: number
-  /** Floor de rijalScore para صحيح. */
+  /** rijalScore floor for صحيح. */
   rijalFloor: number
-  /** Floor de meet para صحيح. */
+  /** meet floor for صحيح. */
   meetFloor: number
-  /** Floor de rijalScore para حسن. */
+  /** rijalScore floor for حسن. */
   rijalHasanFloor: number
 }
 
 /**
- * Perfil completo de calibración del engine. Los pesos suman 1 (se
- * re-normalizan en setWeights). Los thresholds determinan la clasificación.
- * El `CalibrationProfile` se inyecta al Engine via constructor para que tests
- * y solvers puedan barrer el espacio sin tocar singletons.
+ * Full engine calibration profile. The weights sum to 1 (re-normalized in
+ * setWeights). The thresholds determine the classification. The
+ * `CalibrationProfile` is injected into the Engine via constructor so that
+ * tests and solvers can sweep the space without touching singletons.
  */
 export interface CalibrationProfile {
   weights: Weights

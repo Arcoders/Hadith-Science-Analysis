@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /**
- * F7 — component test de WeightsSliders.
+ * F7 — component test for WeightsSliders.
  *
- * NOTA DE ENTORNO: requiere jsdom. En Node < 20.12 jsdom no carga
- * (ERR_REQUIRE_ESM en html-encoding-sniffer). Este archivo vive en
- * tests/components/ y se EXCLUYE del gate local hasta que el entorno suba a
- * Node 20.19/22 LTS. Es válido y correcto para CI con Node moderno.
+ * ENVIRONMENT NOTE: requires jsdom. On Node < 20.12 jsdom does not load
+ * (ERR_REQUIRE_ESM in html-encoding-sniffer). This file lives in
+ * tests/components/ and is EXCLUDED from the local gate until the environment
+ * moves to Node 20.19/22 LTS. It is valid and correct for CI with modern Node.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'

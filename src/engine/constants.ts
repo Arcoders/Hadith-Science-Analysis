@@ -1,6 +1,6 @@
 /**
- * Constantes del dominio — port literal de c:/SONA/js/config.js (do not retune
- * sin justificación documentada en CALIBRATION.md).
+ * Domain constants — literal port of c:/SONA/js/config.js (do not retune
+ * without a justification documented in CALIBRATION.md).
  */
 import type { GeoPoint } from './types'
 
@@ -116,8 +116,8 @@ export const COLLECTIONS: Readonly<Record<string, string>> = {
 export const HADITH_API_BASE = 'https://api.hadith.gading.dev'
 
 /**
- * السلسلة الذهبية — مالك عن نافع عن ابن عمر. Caso golden de referencia para
- * el botón "ذهبي" del sidebar (c:/SONA/js/app.js:208).
+ * السلسلة الذهبية — مالك عن نافع عن ابن عمر. Reference golden case for the
+ * sidebar's "ذهبي" button (c:/SONA/js/app.js:208).
  */
 export const GOLDEN_ISNAD =
   'حدثنا إسحاق بن راهويه حدثنا مالك بن أنس عن نافع مولى ابن عمر عن عبد الله بن عمر قال:'
@@ -126,8 +126,8 @@ export const GOLDEN_MATN = 'إنما الأعمال بالنيات وإنما ل
 export const DEFAULT_WEIGHTS: Weights = { w1: 0.3, w2: 0.3, w3: 0.15, w4: 0.15, w5: 0.1 }
 
 /**
- * Thresholds clásicos del JS legacy. Replican exactamente engine.js:323.
- * F5 los re-calibra; el perfil resultante vive en `constants.calibrated.ts`.
+ * Classic thresholds from the legacy JS. They replicate engine.js:323 exactly.
+ * F5 re-calibrates them; the resulting profile lives in `constants.calibrated.ts`.
  */
 export const DEFAULT_THRESHOLDS: ClassifyThresholds = {
   sahih: 85,

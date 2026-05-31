@@ -1,6 +1,6 @@
 /**
- * Búsqueda de رواة en el sidebar. Port de ui.js:449 (buildNarratorSearch).
- * Debounced; resultados → abren el modal del راوي vía uiStore.
+ * رواة search in the sidebar. Port of ui.js:449 (buildNarratorSearch).
+ * Debounced; results → open the راوي modal via uiStore.
  */
 import { useMemo, useState } from 'react'
 import { NARRATORS_DB, TABAQAT } from '../../engine'

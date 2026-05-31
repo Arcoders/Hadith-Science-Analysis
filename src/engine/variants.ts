@@ -1,7 +1,7 @@
 /**
  * analyzeVariants (F14) — كشف الشذوذ ومخالفة الثقات بمقارنة الروايات.
  *
- * الشذوذ هو dual de المتابعة (F13): بينما تتفق الطرق فتتقوّى (متابعة)، إذا
+ * الشذوذ هو dual of المتابعة (F13): بينما تتفق الطرق فتتقوّى (متابعة)، إذا
  * اختلفت فإحداها شاذة. المنهج:
  *
  *   1. نُجمّع الروايات في عناقيد حسب تشابه المتن (jaccard).
@@ -10,7 +10,7 @@
  *        - إن كان راويه ثقة (rijalScore ≥ 0.75) → «شذوذ» (ثقة خالف من هو أوثق/أكثر).
  *        - إن كان دون ذلك → «مخالفة الثقات / منكر».
  *
- * Requiere ≥ 2 روايات. Si todas concuerdan (عنقود واحد) → لا شذوذ (ذلك متابعة).
+ * Requires ≥ 2 روايات. If they all agree (عنقود واحد) → لا شذوذ (ذلك متابعة).
  */
 import type { Engine } from './scoring/Engine'
 import { analyzeHadith, type AnalysisInput, type AnalysisResult } from './analyze'
@@ -21,22 +21,22 @@ const MERGE_JACCARD = 0.55 // عتبة ضمّ رواية لعنقود قائم
 const THIQA_FLOOR = 0.75 // rijalScore يُعدّ معه الراوي ثقة
 
 export interface VariantCluster {
-  /** Índices de las روايات en este عنقود. */
+  /** Indices of the روايات in this عنقود. */
   members: number[]
-  /** متن representativo (el de la primera رواية del عنقود). */
+  /** Representative متن (that of the first رواية in the عنقود). */
   repMatn: string
-  /** Promedio de rijalScore del عنقود (fuerza de رجاله). */
+  /** Average rijalScore of the عنقود (strength of its رجال). */
   avgRijal: number
-  /** Promedio de score. */
+  /** Average score. */
   avgScore: number
 }
 
 export interface VariantResult {
   chains: AnalysisResult[]
   clusters: VariantCluster[]
-  /** Índice del عنقود المحفوظ (−1 si no hay datos). */
+  /** Index of the عنقود المحفوظ (−1 if no data). */
   preservedIndex: number
-  /** علل de شذوذ/مخالفة detectadas. */
+  /** Detected شذوذ/مخالفة علل. */
   illal: Illah[]
   notes: string[]
 }
@@ -85,7 +85,7 @@ function pickPreserved(clusters: readonly VariantCluster[]): number {
   return best
 }
 
-/** Nombre representativo del راوي más distintivo de una طريق (طالب أول). */
+/** Representative name of the most distinctive راوي of a طريق (first طالب). */
 function reporterName(r: AnalysisResult): string {
   return r.links[0]?.student.name ?? 'الراوي'
 }
@@ -107,7 +107,7 @@ export function analyzeVariants(engine: Engine, inputs: readonly AnalysisInput[]
   const preservedIndex = pickPreserved(clusters)
   const preserved = clusters[preservedIndex]!
 
-  // Un solo عنقود → اتفاق، لا شذوذ.
+  // A single عنقود → agreement, no شذوذ.
   if (clusters.length === 1) {
     return {
       chains,
@@ -126,7 +126,7 @@ export function analyzeVariants(engine: Engine, inputs: readonly AnalysisInput[]
 
   clusters.forEach((cl, ci) => {
     if (ci === preservedIndex) return
-    // ¿El محفوظ es más numeroso o más fuerte? → este عنقود مرجوح.
+    // Is the محفوظ more numerous or stronger? → this عنقود is outweighed.
     const dominatedByCount = preserved.members.length > cl.members.length
     const dominatedByRijal =
       preserved.members.length === cl.members.length && preserved.avgRijal >= cl.avgRijal

@@ -1,6 +1,6 @@
 /**
- * F14 — tests de analyzeVariants (كشف الشذوذ / مخالفة الثقات). Node env.
- * Incluye el gate del plan: «detecta شذوذ معروف في golden curado».
+ * F14 — tests for analyzeVariants (كشف الشذوذ / مخالفة الثقات). Node env.
+ * Includes the plan gate: «detects a known شذوذ in the curated golden corpus».
  */
 import { describe, it, expect } from 'vitest'
 import { Engine, analyzeVariants, NARRATORS_DB, type AnalysisInput } from '../../src/engine'
@@ -51,7 +51,7 @@ describe('analyzeVariants — basics', () => {
     expect(r.clusters.length).toBeGreaterThanOrEqual(2)
     expect(r.illal.length).toBeGreaterThanOrEqual(1)
     expect(['شذوذ', 'مخالفة الثقات']).toContain(r.illal[0]!.type)
-    // el محفوظ debe ser el عنقود de 2 miembros
+    // the محفوظ must be the 2-member عنقود
     expect(r.clusters[r.preservedIndex]!.members.length).toBe(2)
   })
 })
@@ -60,13 +60,13 @@ describe('analyzeVariants — curated golden corpus (gate)', () => {
   for (const c of VARIANT_CASES) {
     it(`detects شذوذ in «${c.title}»`, () => {
       const r = analyzeVariants(engine, c.chains)
-      // Debe producir ≥1 علة de شذوذ/مخالفة
+      // Must produce ≥1 شذوذ/مخالفة علة
       expect(r.illal.length).toBeGreaterThanOrEqual(1)
       for (const il of r.illal) {
         expect(['شذوذ', 'مخالفة الثقات']).toContain(il.type)
         expect(il.sev).toBe(3)
       }
-      // El محفوظ NO debe ser la طريق شاذة esperada
+      // The محفوظ must NOT be the expected شاذة طريق
       const preserved = r.clusters[r.preservedIndex]!
       expect(preserved.members).not.toContain(c.expectedShadhIndex)
     })

@@ -1,10 +1,10 @@
 /**
- * Aliases / كنى → اسم كامل في القاعدة. Port literal de narrators.js:1198.
+ * Aliases / كنى → full name in the DB. Literal port of narrators.js:1198.
  *
- * Notas:
- *  - "ح و" y "ح" (تحويل) mapean a "" para que el parser pueda ignorarlas.
- *  - El bug de colisión "حماد" / "أبيه" / "أبو نعيم" se preserva en F2 para
- *    parity. La desambiguación contextual se introduce en F12 (detector قلب).
+ * Notes:
+ *  - "ح و" and "ح" (تحويل) map to "" so the parser can ignore them.
+ *  - The "حماد" / "أبيه" / "أبو نعيم" collision bug is preserved in F2 for
+ *    parity. Contextual disambiguation is introduced in F12 (قلب detector).
  */
 export const ALIASES: Readonly<Record<string, string>> = {
   'ابن سيرين': 'محمد بن سيرين',

@@ -1,4 +1,4 @@
-/* Modal overlay + box — port de css/style.css:380 (.modal-overlay/.modal-box). */
+/* Modal overlay + box — port of css/style.css:380 (.modal-overlay/.modal-box). */
 .overlay {
   position: fixed;
   inset: 0;
@@ -33,7 +33,7 @@
 .close {
   position: absolute;
   top: 12px;
-  inset-inline-start: 14px; /* RTL-safe: izquierda en LTR, derecha en RTL */
+  inset-inline-start: 14px; /* RTL-safe: left in LTR, right in RTL */
   background: var(--card);
   border: 1px solid var(--grid);
   color: var(--muted);

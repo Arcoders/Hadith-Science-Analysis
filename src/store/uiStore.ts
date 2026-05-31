@@ -1,9 +1,9 @@
 /**
- * uiStore — estado de UI efímero compartido entre componentes desacoplados.
- * Por ahora: el modal del راوي. Cualquier vista (tabla de وصلات, mخطط السند,
- * بطاقات الرواة, búsqueda) llama `openNarrator(n)`; el modal se renderiza una
- * sola vez en el Layout y lee de aquí. Reemplaza el `window.UI.showNarratorModal`
- * global del JS original con estado tipado.
+ * uiStore — ephemeral UI state shared across decoupled components.
+ * For now: the راوي modal. Any view (وصلات table, مخطط السند,
+ * بطاقات الرواة, search) calls `openNarrator(n)`; the modal is rendered once
+ * in the Layout and reads from here. Replaces the original JS global
+ * `window.UI.showNarratorModal` with typed state.
  */
 import { create } from 'zustand'
 import type { NarratorRecord } from '../engine'

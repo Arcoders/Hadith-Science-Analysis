@@ -1,8 +1,8 @@
 /**
- * F7 — invariante de normalización de pesos. `setWeights` debe normalizar a
- * suma=1 sin importar la escala de entrada (los sliders dan 0-100). Es la
- * lógica que `WeightsSliders` delega al engine (el componente solo muestra la
- * suma cruda). Test en entorno node — no necesita DOM.
+ * F7 — weight normalization invariant. `setWeights` must normalize to sum=1
+ * regardless of the input scale (the sliders give 0-100). It's the logic that
+ * `WeightsSliders` delegates to the engine (the component only shows the raw
+ * sum). Test in node environment — does not need DOM.
  */
 import { describe, it, expect } from 'vitest'
 import { Engine, NARRATORS_DB } from '../../src/engine'

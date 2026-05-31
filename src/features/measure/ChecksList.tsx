@@ -1,5 +1,5 @@
 /**
- * Listas de مؤشرات الإسناد / مؤشرات المتن. Port de ui.js:134 (listChecks).
+ * Lists of مؤشرات الإسناد / مؤشرات المتن. Port of ui.js:134 (listChecks).
  */
 import type { AnalyzedLink } from '../../engine'
 
