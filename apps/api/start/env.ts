@@ -28,4 +28,15 @@ export default await Env.create(new URL('../', import.meta.url), {
   DB_USER: Env.schema.string(),
   DB_PASSWORD: Env.schema.string.optional(),
   DB_DATABASE: Env.schema.string(),
+
+  /*
+  |----------------------------------------------------------
+  | Rate limiting for the CPU-bound analyze endpoints (§6.5/§10.3).
+  | Optional — sensible defaults live in config/ratelimit.ts; tests
+  | tighten them via .env.test for fast, deterministic 429 assertions.
+  |----------------------------------------------------------
+  */
+  ANALYZE_RATE_LIMIT: Env.schema.number.optional(),
+  ANALYZE_MULTI_RATE_LIMIT: Env.schema.number.optional(),
+  RATE_LIMIT_WINDOW_MS: Env.schema.number.optional(),
 })

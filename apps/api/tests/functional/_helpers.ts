@@ -102,6 +102,7 @@ export async function refreshStats(): Promise<void> {
  * `seedAnalysisRefs()`.
  */
 const DOMAIN_TABLES = [
+  'rate_limits',
   'corroboration_links',
   'multi_chain_analyses',
   'analyses',

@@ -9,6 +9,7 @@
 
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
+import { rateLimitConfig } from '#config/ratelimit'
 import { buildOpenApiDocument } from '@sona/contracts'
 
 const AnalyzeController = () => import('#modules/analysis/analyze_controller')
@@ -34,8 +35,14 @@ router.get('/', async () => {
 router
   .group(() => {
     router.get('/openapi.json', async () => buildOpenApiDocument())
-    router.post('/analyze', [AnalyzeController, 'handle'])
-    router.post('/analyze/multi', [AnalyzeController, 'multi'])
+    // CPU-bound — throttled per identity (§6.5/§10.3) so a pathological caller
+    // can't saturate a worker; the controllers still do optional auth + persist.
+    router
+      .post('/analyze', [AnalyzeController, 'handle'])
+      .use(middleware.throttle(rateLimitConfig.analyze))
+    router
+      .post('/analyze/multi', [AnalyzeController, 'multi'])
+      .use(middleware.throttle(rateLimitConfig.analyzeMulti))
 
     // Reproducibility contract (plan §6.1): persisted analyses + dataset version.
     router.get('/datasets/current', [DatasetsController, 'current'])
