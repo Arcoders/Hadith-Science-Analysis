@@ -75,6 +75,17 @@ export const proposalReviewSchema = z
 export type ProposalReview = z.infer<typeof proposalReviewSchema>
 
 /**
+ * GET /api/v1/narrators/:id/graph — شيخ/تلميذ graph traversal (plan §3.2).
+ * `depth` bounds the recursive walk; `direction` chooses ascending (teachers),
+ * descending (students) or both.
+ */
+export const narratorGraphQuerySchema = z.object({
+  depth: z.coerce.number().int().min(1).max(6).optional(),
+  direction: z.enum(['teachers', 'students', 'both']).optional(),
+})
+export type NarratorGraphQuery = z.infer<typeof narratorGraphQuerySchema>
+
+/**
  * GET /api/v1/search/hadiths — Arabic full-text search over matn/isnad (plan
  * §6.3). `q` is normalized with the engine before building the tsquery, so
  * matches are tashkeel/letter-form insensitive.

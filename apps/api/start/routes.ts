@@ -37,6 +37,7 @@ router
     router.get('/narrators/:id/critiques', [NarratorsController, 'critiques'])
     router.get('/narrators/:id/sources', [NarratorsController, 'sources'])
     router.get('/narrators/:id/relations', [NarratorsController, 'relations'])
+    router.get('/narrators/:id/graph', [NarratorsController, 'graph'])
     router
       .patch('/narrators/:id', [NarratorsController, 'update'])
       .use([middleware.auth(), middleware.permission({ permissions: ['narrator.update'] })])

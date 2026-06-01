@@ -1,5 +1,10 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import { narratorsQuerySchema, narratorUpdateSchema, zodIssuesToDetails } from '@sona/contracts'
+import {
+  narratorsQuerySchema,
+  narratorUpdateSchema,
+  narratorGraphQuerySchema,
+  zodIssuesToDetails,
+} from '@sona/contracts'
 import db from '@adonisjs/lucid/services/db'
 import Narrator from '#models/narrator'
 import NarratorCritique from '#models/narrator_critique'
@@ -80,6 +85,80 @@ export default class NarratorsController {
       query.where('direction', direction)
     }
     return response.ok(await query)
+  }
+
+  /**
+   * GET /api/v1/narrators/:id/graph?depth=N&direction=teachers|students|both —
+   * recursive شيخ/تلميذ traversal over resolved relations (plan §2.5c / §3.2),
+   * with depth bound and cycle protection. Returns {nodes, edges} ready for the
+   * front-end visualizations (Timeline/GeoRoute/Radar).
+   */
+  async graph({ params, request, response }: HttpContext) {
+    const parsed = narratorGraphQuerySchema.safeParse(request.qs())
+    if (!parsed.success) {
+      return response.status(422).send({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Parámetros del grafo inválidos.',
+          details: zodIssuesToDetails(parsed.error),
+          requestId: request.id(),
+        },
+      })
+    }
+
+    const root = await Narrator.find(params.id)
+    if (!root) {
+      return response.status(404).send({
+        error: { code: 'NOT_FOUND', message: 'Narrator not found.', requestId: request.id() },
+      })
+    }
+
+    const { depth = 2, direction = 'both' } = parsed.data
+    const dirs =
+      direction === 'both'
+        ? ['teacher', 'student']
+        : [direction === 'teachers' ? 'teacher' : 'student']
+
+    const nodeIds = new Set<number>([root.id])
+    const edges: { source: number; target: number; direction: string; depth: number }[] = []
+
+    for (const dir of dirs) {
+      const result = await db.rawQuery(
+        `WITH RECURSIVE chain AS (
+           SELECT narrator_id AS source, related_narrator_id AS target, 1 AS depth,
+                  ARRAY[narrator_id, related_narrator_id] AS path
+             FROM narrator_relations
+            WHERE narrator_id = ? AND direction = ? AND related_narrator_id IS NOT NULL
+           UNION ALL
+           SELECT r.narrator_id, r.related_narrator_id, c.depth + 1, c.path || r.related_narrator_id
+             FROM narrator_relations r
+             JOIN chain c ON r.narrator_id = c.target
+            WHERE r.direction = ? AND r.related_narrator_id IS NOT NULL
+              AND c.depth < ? AND NOT r.related_narrator_id = ANY(c.path)
+         )
+         SELECT source, target, min(depth) AS depth FROM chain GROUP BY source, target`,
+        [root.id, dir, dir, depth]
+      )
+      for (const row of result.rows) {
+        const source = Number(row.source)
+        const target = Number(row.target)
+        nodeIds.add(source)
+        nodeIds.add(target)
+        edges.push({ source, target, direction: dir, depth: Number(row.depth) })
+      }
+    }
+
+    const nodes = await Narrator.query()
+      .whereIn('id', [...nodeIds])
+      .select('id', 'name', 'layer')
+
+    return response.ok({
+      root: { id: root.id, name: root.name, layer: root.layer },
+      depth,
+      direction,
+      nodes: nodes.map((n) => ({ id: n.id, name: n.name, layer: n.layer })),
+      edges,
+    })
   }
 
   /**
