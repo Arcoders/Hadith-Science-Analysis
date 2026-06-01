@@ -80,6 +80,109 @@ export const proposalReviewSchema = z
   .strict()
 export type ProposalReview = z.infer<typeof proposalReviewSchema>
 
+/* ──────────────────────────────────────────────────────────────────────────
+ * Narrator sub-entity editorial operations (plan §3.1/§3.6)
+ *
+ * Critiques (جرح وتعديل), sources (academic provenance) and شيخ/تلميذ relations
+ * are edited through the SAME proposal→review→approve workflow as scalar fields,
+ * but as add/update/remove operations on a sub-collection. A proposal carries an
+ * `op` discriminator; `add`/`update` carry `data`, `update`/`remove` a `targetId`
+ * (the sub-row id). The reviewer approves with the generic /proposals endpoints.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+export const subEntityKindSchema = z.enum(['critique', 'source', 'relation'])
+export type SubEntityKind = z.infer<typeof subEntityKindSchema>
+
+/** Classical works cited as a narrator's provenance (matches the DB enum, §2.1). */
+export const narratorSourceWorks = [
+  'taqrib',
+  'kashif',
+  'tahdhib',
+  'jarh',
+  'mizan',
+  'siyar',
+  'lisan',
+  'other',
+] as const
+
+/** جرح وتعديل — a scholar's verdict. `scholar` is the key field for an `add`. */
+export const critiqueDataSchema = z
+  .object({
+    scholar: z.string().min(1),
+    opinion: z.string().min(1).optional(),
+    grade: z.number().min(0).max(1).nullable().optional(),
+    position: z.number().int().min(0).optional(),
+  })
+  .strict()
+
+/** Academic provenance — `work` (classical source) is required for an `add`. */
+export const sourceDataSchema = z
+  .object({
+    work: z.enum(narratorSourceWorks),
+    volume: z.number().int().nullable().optional(),
+    page: z.number().int().nullable().optional(),
+    entry: z.number().int().nullable().optional(),
+    note: z.string().min(1).nullable().optional(),
+    position: z.number().int().min(0).optional(),
+  })
+  .strict()
+
+/**
+ * A شيخ/تلميذ edge added/edited by hand. `relatedNarratorId` (optional) is the
+ * editor pre-resolving the edge to a real narrator; left out, the edge stays
+ * `unresolved` for the resolution queue (§3.7). The `*_norm` is derived server-side.
+ */
+export const relationDataSchema = z
+  .object({
+    direction: z.enum(['teacher', 'student']),
+    relatedName: z.string().min(1),
+    relatedNarratorId: z.number().int().positive().nullable().optional(),
+  })
+  .strict()
+
+const reasonField = z.string().min(1).max(500).optional()
+
+/**
+ * Builds the add/update/remove discriminated union for a sub-collection: `add`
+ * needs the full `data`, `update` a `targetId` + partial `data`, `remove` only a
+ * `targetId`. `.strict()` rejects unknown keys; target ownership (the row belongs
+ * to the parent narrator) is enforced in the domain layer at propose + approve.
+ */
+function subEntityProposal<S extends z.ZodObject>(dataSchema: S) {
+  return z.discriminatedUnion('op', [
+    z.object({ op: z.literal('add'), data: dataSchema, reason: reasonField }).strict(),
+    z
+      .object({
+        op: z.literal('update'),
+        targetId: z.number().int().positive(),
+        data: dataSchema.partial(),
+        reason: reasonField,
+      })
+      .strict(),
+    z
+      .object({
+        op: z.literal('remove'),
+        targetId: z.number().int().positive(),
+        reason: reasonField,
+      })
+      .strict(),
+  ])
+}
+
+export const critiqueProposalSchema = subEntityProposal(critiqueDataSchema)
+export const sourceProposalSchema = subEntityProposal(sourceDataSchema)
+export const relationProposalSchema = subEntityProposal(relationDataSchema)
+export type CritiqueProposal = z.infer<typeof critiqueProposalSchema>
+export type SourceProposal = z.infer<typeof sourceProposalSchema>
+export type RelationProposal = z.infer<typeof relationProposalSchema>
+
+/** The proposal schema for a given sub-collection kind. */
+export const subEntityProposalSchemas = {
+  critique: critiqueProposalSchema,
+  source: sourceProposalSchema,
+  relation: relationProposalSchema,
+} as const
+
 /**
  * GET /api/v1/narrators/:id/graph — شيخ/تلميذ graph traversal (plan §3.2).
  * `depth` bounds the recursive walk; `direction` chooses ascending (teachers),

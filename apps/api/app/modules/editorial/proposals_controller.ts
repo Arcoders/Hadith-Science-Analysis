@@ -8,7 +8,16 @@ import {
 import db from '@adonisjs/lucid/services/db'
 import ChangeProposal from '#models/change_proposal'
 import Narrator from '#models/narrator'
+import NarratorCritique from '#models/narrator_critique'
+import NarratorSource from '#models/narrator_source'
+import NarratorRelation from '#models/narrator_relation'
 import { applyNarratorEdit, validateMergedNarrator } from '#modules/narrators/narrator_editor'
+import {
+  applySubProposal,
+  subKindForEntityType,
+  validateSubProposal,
+  type SubProposalPayload,
+} from '#modules/narrators/narrator_subentity_editor'
 
 /**
  * Editorial workflow (plan §3.6): a contributor proposes an edit; an
@@ -73,8 +82,9 @@ export default class ProposalsController {
     const proposal = await ChangeProposal.find(params.id)
     if (!proposal) return this.notFound(response, request, 'Proposal not found.')
 
-    let diff: { field: string; before: unknown; after: unknown }[] = []
+    // Scalar narrator edit → field-by-field diff against the current entity.
     if (proposal.entityType === 'narrator') {
+      let diff: { field: string; before: unknown; after: unknown }[] = []
       const narrator = await Narrator.find(proposal.entityId)
       if (narrator) {
         const current = narrator.serialize()
@@ -84,9 +94,33 @@ export default class ProposalsController {
           after,
         }))
       }
+      return response.ok({ ...proposal.serialize(), diff })
     }
 
-    return response.ok({ ...proposal.serialize(), diff })
+    // Sub-collection op → surface the op + the current target row (for update/remove).
+    const kind = subKindForEntityType(proposal.entityType)
+    if (kind) {
+      const payload = proposal.payload as unknown as SubProposalPayload
+      let target: unknown = null
+      if (payload.targetId !== undefined) {
+        const row = await this.findSubRow(kind, payload.targetId)
+        target = row ? row.serialize() : null
+      }
+      return response.ok({ ...proposal.serialize(), subEntity: { kind, op: payload.op, target } })
+    }
+
+    return response.ok({ ...proposal.serialize(), diff: [] })
+  }
+
+  /** Loads a sub-row by kind for the review diff (read-only). */
+  private async findSubRow(
+    kind: ReturnType<typeof subKindForEntityType>,
+    id: number
+  ): Promise<NarratorCritique | NarratorSource | NarratorRelation | null> {
+    if (kind === 'critique') return NarratorCritique.find(id)
+    if (kind === 'source') return NarratorSource.find(id)
+    if (kind === 'relation') return NarratorRelation.find(id)
+    return null
   }
 
   /** POST /api/v1/proposals/:id/approve — apply + version + audit (proposal.approve). */
@@ -106,49 +140,79 @@ export default class ProposalsController {
     if (proposal.status !== 'in_review') {
       return this.conflict(response, request, `La propuesta ya está «${proposal.status}».`)
     }
-    if (proposal.entityType !== 'narrator') {
-      return this.unprocessable(response, request, `Entidad no soportada: ${proposal.entityType}.`)
-    }
-
-    const narrator = await Narrator.find(proposal.entityId)
-    if (!narrator)
-      return this.notFound(response, request, 'El narrador de la propuesta ya no existe.')
-
-    // Re-validate the stored payload shape + the invariant against the CURRENT entity.
-    const fields = narratorEditFieldsSchema.parse(proposal.payload)
-    const invalid = validateMergedNarrator(narrator, fields)
-    if (invalid) {
-      return this.unprocessable(
-        response,
-        request,
-        'Aplicar la propuesta violaría una invariante.',
-        [invalid]
-      )
-    }
 
     const reviewerId = auth.getUserOrFail().id
-    await db.transaction(async (trx) => {
-      await applyNarratorEdit(
-        narrator,
-        fields,
-        {
-          actorId: reviewerId,
-          reason: proposal.reason
-            ? `[propuesta #${proposal.id}] ${proposal.reason}`
-            : `[propuesta #${proposal.id}]`,
-          ip: request.ip(),
-          userAgent: request.header('user-agent') ?? null,
-        },
-        trx
-      )
-      proposal.status = 'approved'
-      proposal.reviewerId = reviewerId
-      proposal.reviewNote = parsed.data.note ?? null
-      proposal.useTransaction(trx)
-      await proposal.save()
-    })
+    const reviewNote = parsed.data.note ?? null
+    const reason = proposal.reason
+      ? `[propuesta #${proposal.id}] ${proposal.reason}`
+      : `[propuesta #${proposal.id}]`
+    const editOpts = {
+      actorId: reviewerId,
+      reason,
+      ip: request.ip(),
+      userAgent: request.header('user-agent') ?? null,
+    }
 
-    return response.ok({ proposal: proposal.serialize(), narrator: narrator.serialize() })
+    // Scalar narrator edit.
+    if (proposal.entityType === 'narrator') {
+      const narrator = await Narrator.find(proposal.entityId)
+      if (!narrator)
+        return this.notFound(response, request, 'El narrador de la propuesta ya no existe.')
+
+      // Re-validate the stored payload shape + the invariant against the CURRENT entity.
+      const fields = narratorEditFieldsSchema.parse(proposal.payload)
+      const invalid = validateMergedNarrator(narrator, fields)
+      if (invalid) {
+        return this.unprocessable(
+          response,
+          request,
+          'Aplicar la propuesta violaría una invariante.',
+          [invalid]
+        )
+      }
+
+      await db.transaction(async (trx) => {
+        await applyNarratorEdit(narrator, fields, editOpts, trx)
+        proposal.status = 'approved'
+        proposal.reviewerId = reviewerId
+        proposal.reviewNote = reviewNote
+        proposal.useTransaction(trx)
+        await proposal.save()
+      })
+
+      return response.ok({ proposal: proposal.serialize(), narrator: narrator.serialize() })
+    }
+
+    // Sub-collection op (critique / source / relation) — same audited workflow.
+    const kind = subKindForEntityType(proposal.entityType)
+    if (kind) {
+      const narrator = await Narrator.find(proposal.entityId)
+      if (!narrator)
+        return this.notFound(response, request, 'El narrador de la propuesta ya no existe.')
+
+      const payload = proposal.payload as unknown as SubProposalPayload
+      // Re-check ownership/existence against the CURRENT state (the row may have changed).
+      const invalid = await validateSubProposal(narrator.id, payload)
+      if (invalid) {
+        return this.unprocessable(response, request, 'Ya no se puede aplicar la propuesta.', [
+          invalid,
+        ])
+      }
+
+      let applied: Awaited<ReturnType<typeof applySubProposal>> | undefined
+      await db.transaction(async (trx) => {
+        applied = await applySubProposal(narrator.id, payload, editOpts, trx)
+        proposal.status = 'approved'
+        proposal.reviewerId = reviewerId
+        proposal.reviewNote = reviewNote
+        proposal.useTransaction(trx)
+        await proposal.save()
+      })
+
+      return response.ok({ proposal: proposal.serialize(), applied })
+    }
+
+    return this.unprocessable(response, request, `Entidad no soportada: ${proposal.entityType}.`)
   }
 
   /** POST /api/v1/proposals/:id/reject — close without applying (proposal.approve). */

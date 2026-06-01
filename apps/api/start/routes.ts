@@ -19,6 +19,7 @@ const AuthController = () => import('#modules/iam/auth_controller')
 const AdminController = () => import('#modules/iam/admin_controller')
 const AuditController = () => import('#modules/audit/audit_controller')
 const ProposalsController = () => import('#modules/editorial/proposals_controller')
+const SubProposalsController = () => import('#modules/editorial/sub_proposals_controller')
 const RelationsController = () => import('#modules/editorial/relations_controller')
 const SearchController = () => import('#modules/search/search_controller')
 
@@ -46,6 +47,17 @@ router
     // Editorial workflow (plan §3.6): propose (contributor) → review/approve (editor)
     router
       .post('/narrators/:id/proposals', [ProposalsController, 'create'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.create'] })])
+
+    // Editorial CRUD of sub-collections (plan §3.1): add/update/remove via proposals
+    router
+      .post('/narrators/:id/critiques/proposals', [SubProposalsController, 'critiques'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.create'] })])
+    router
+      .post('/narrators/:id/sources/proposals', [SubProposalsController, 'sources'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.create'] })])
+    router
+      .post('/narrators/:id/relations/proposals', [SubProposalsController, 'relations'])
       .use([middleware.auth(), middleware.permission({ permissions: ['proposal.create'] })])
     router
       .get('/proposals', [ProposalsController, 'index'])
