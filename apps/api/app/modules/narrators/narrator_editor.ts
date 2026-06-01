@@ -2,6 +2,7 @@ import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
 import type { NarratorEditFields } from '@sona/contracts'
 import Narrator from '#models/narrator'
 import auditService from '#services/audit_service'
+import datasetVersionService from '#services/dataset_version_service'
 
 /**
  * Shared narrator-edit domain logic (plan §3.1), used by BOTH the direct edit
@@ -54,6 +55,14 @@ export async function applyNarratorEdit(
     reason: opts.reason ?? null,
     ip: opts.ip ?? null,
     userAgent: opts.userAgent ?? null,
+    trx,
+  })
+  // The corpus changed → a new dataset version that fresh analyses will pin (§6.1).
+  await datasetVersionService.bump({
+    entityType: 'narrator',
+    entityId: String(narrator.id),
+    action: 'narrator.update',
+    actorId: opts.actorId,
     trx,
   })
   return { before }

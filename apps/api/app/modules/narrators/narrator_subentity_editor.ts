@@ -6,6 +6,7 @@ import NarratorCritique from '#models/narrator_critique'
 import NarratorSource from '#models/narrator_source'
 import NarratorRelation from '#models/narrator_relation'
 import auditService from '#services/audit_service'
+import datasetVersionService from '#services/dataset_version_service'
 import type { ApplyEditOptions } from '#modules/narrators/narrator_editor'
 
 /**
@@ -245,6 +246,8 @@ export async function applySubProposal(
     userAgent: opts.userAgent ?? null,
     trx,
   })
+  // A sub-collection change is a corpus change → bump the dataset version (§6.1).
+  await datasetVersionService.bump({ entityType, entityId, action, actorId: opts.actorId, trx })
 
   return { entityType, entityId, action, after }
 }

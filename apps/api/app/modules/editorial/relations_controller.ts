@@ -3,6 +3,7 @@ import { relationResolveSchema, zodIssuesToDetails } from '@sona/contracts'
 import db from '@adonisjs/lucid/services/db'
 import NarratorRelation from '#models/narrator_relation'
 import auditService from '#services/audit_service'
+import datasetVersionService from '#services/dataset_version_service'
 
 /**
  * Editorial review of fuzzy شيخ/تلميذ resolution (plan §3.7). Reviewers see the
@@ -88,6 +89,14 @@ export default class RelationsController {
         reason: note ?? null,
         ip: request.ip(),
         userAgent: request.header('user-agent') ?? null,
+        trx,
+      })
+      // Resolving an edge changes the شيخ/تلميذ graph → bump the dataset version (§6.1).
+      await datasetVersionService.bump({
+        entityType: 'narrator_relation',
+        entityId: String(relation.id),
+        action: accept ? 'relation.resolve' : 'relation.reject',
+        actorId,
         trx,
       })
     })

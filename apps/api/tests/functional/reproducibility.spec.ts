@@ -12,9 +12,11 @@ test.group('Reproducibility contract', (group) => {
   group.setup(async () => {
     await resetDomain()
     await seedRbac()
+  })
+  group.each.setup(async () => {
+    await resetDomain()
     await seedAnalysisRefs()
   })
-  group.each.setup(() => resetDomain())
 
   test('authenticated /analyze persists the verdict + its trio', async ({ client, assert }) => {
     const token = await loginAs(client, USERS.editor)

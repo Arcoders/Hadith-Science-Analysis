@@ -95,7 +95,12 @@ export async function refreshStats(): Promise<void> {
   await db.rawQuery('REFRESH MATERIALIZED VIEW mv_narrator_stats')
 }
 
-/** Tables truncated between tests; auth + reference data (calibration/dataset) preserved. */
+/**
+ * Tables truncated between tests; auth (users/roles/permissions) is preserved.
+ * Reference data (calibration_profiles, dataset_versions) IS reset too — editorial
+ * mutations bump dataset_versions, so each test re-seeds a clean v1.0 baseline via
+ * `seedAnalysisRefs()`.
+ */
 const DOMAIN_TABLES = [
   'analyses',
   'audit_logs',
@@ -107,6 +112,8 @@ const DOMAIN_TABLES = [
   'hadiths',
   'narrators',
   'collections',
+  'calibration_profiles',
+  'dataset_versions',
   'auth_access_tokens',
 ]
 export async function resetDomain(): Promise<void> {
