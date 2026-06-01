@@ -5,7 +5,7 @@
  *   - rejected: hard violation (no name, invalid layer, birth>death)
  */
 import type { IntermediateRecord } from './parse.mts'
-import { GRADE_MAP } from '../../src/engine/constants.ts'
+import { GRADE_MAP } from '@sona/engine'
 
 export type ValidationOutcome = 'valid' | 'review' | 'rejected'
 

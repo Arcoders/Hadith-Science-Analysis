@@ -19,7 +19,8 @@ export default defineConfig({
     css: false,
     // Los specs de Playwright (tests/e2e/**) usan su propio runner; vitest no
     // debe colectarlos — su `test.describe` lanza fuera del contexto de PW.
-    exclude: [...configDefaults.exclude, 'tests/e2e/**'],
+    // apps/** tiene su propio runner (Japa, Postgres real) — fuera del vitest del web.
+    exclude: [...configDefaults.exclude, 'tests/e2e/**', 'apps/**', 'packages/**'],
     // Varios tests de integración corren el matcher completo (bestNarratorMatch
     // sobre ~3.3k narradores con jaro-winkler ≈ 2.5s por análisis). Las pruebas
     // del store hacen 2 análisis encadenados → headroom necesario. F-perf

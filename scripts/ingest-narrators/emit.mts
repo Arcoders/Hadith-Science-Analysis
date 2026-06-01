@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import type { IntermediateRecord } from './parse.mts'
-import { GRADE_MAP } from '../../src/engine/constants.ts'
+import { GRADE_MAP } from '@sona/engine'
 
 interface EmitOptions {
   outDir: string

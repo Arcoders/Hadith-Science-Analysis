@@ -31,7 +31,7 @@ import { anneal, DEFAULT_CONFIG } from './anneal.mts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '../..')
-const OUT_TS = resolve(ROOT, 'src/engine/constants.calibrated.ts')
+const OUT_TS = resolve(ROOT, 'packages/engine/src/constants.calibrated.ts')
 const OUT_REPORT = resolve(ROOT, 'data/intermediate/calibrate-report.json')
 
 // ─── Deterministic split: hold-out by mulberry32 seed ───────────────────

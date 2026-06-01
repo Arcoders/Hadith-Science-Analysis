@@ -1,4 +1,4 @@
-import { NARRATORS_DB_TAQRIB } from '../../src/data/narrators/taqrib/index.ts'
+import { NARRATORS_DB_TAQRIB } from '@sona/narrator-data'
 
 const db = NARRATORS_DB_TAQRIB
 console.log('Total emitted:', db.length)
