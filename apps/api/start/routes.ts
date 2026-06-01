@@ -24,6 +24,7 @@ const ProposalsController = () => import('#modules/editorial/proposals_controlle
 const SubProposalsController = () => import('#modules/editorial/sub_proposals_controller')
 const RelationsController = () => import('#modules/editorial/relations_controller')
 const SearchController = () => import('#modules/search/search_controller')
+const StatsController = () => import('#modules/stats/stats_controller')
 
 router.get('/', async () => {
   return { service: 'sona-api', status: 'ok' }
@@ -98,6 +99,9 @@ router
       .use([middleware.auth(), middleware.permission({ permissions: ['user.manage'] })])
     router
       .get('/admin/audit', [AuditController, 'index'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['audit.read'] })])
+    router
+      .get('/admin/stats', [StatsController, 'index'])
       .use([middleware.auth(), middleware.permission({ permissions: ['audit.read'] })])
   })
   .prefix('/api/v1')

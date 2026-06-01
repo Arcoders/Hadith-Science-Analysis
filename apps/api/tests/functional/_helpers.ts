@@ -89,6 +89,12 @@ export async function seedAnalysisRefs(): Promise<void> {
   )
 }
 
+/** Refreshes the dashboard materialized views (so KPIs reflect seeded fixtures). */
+export async function refreshStats(): Promise<void> {
+  await db.rawQuery('REFRESH MATERIALIZED VIEW mv_corpus_kpis')
+  await db.rawQuery('REFRESH MATERIALIZED VIEW mv_narrator_stats')
+}
+
 /** Tables truncated between tests; auth + reference data (calibration/dataset) preserved. */
 const DOMAIN_TABLES = [
   'analyses',
