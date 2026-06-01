@@ -1,6 +1,6 @@
 import { BaseCommand, flags } from '@adonisjs/core/ace'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
-import { splitIsnadMatn } from '@sona/engine'
+import { splitIsnadMatn, normText } from '@sona/engine'
 import Collection from '#models/collection'
 import Hadith from '#models/hadith'
 
@@ -140,6 +140,8 @@ export default class HadithHarvest extends BaseCommand {
             matnText: matn,
             fullText: arab,
             gradeLabel: guessGrade(slug),
+            matnNorm: normText(matn),
+            isnadNorm: normText(isnad),
           })
         }
         if (rows.length > 0) {

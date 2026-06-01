@@ -19,6 +19,7 @@ const AuthController = () => import('#modules/iam/auth_controller')
 const AdminController = () => import('#modules/iam/admin_controller')
 const AuditController = () => import('#modules/audit/audit_controller')
 const ProposalsController = () => import('#modules/editorial/proposals_controller')
+const SearchController = () => import('#modules/search/search_controller')
 
 router.get('/', async () => {
   return { service: 'sona-api', status: 'ok' }
@@ -30,6 +31,7 @@ router
     router.post('/analyze', [AnalyzeController, 'handle'])
     router.get('/collections', [CollectionsController, 'index'])
     router.get('/collections/:slug/hadiths/:number', [HadithsController, 'show'])
+    router.get('/search/hadiths', [SearchController, 'hadiths'])
     router.get('/narrators', [NarratorsController, 'index'])
     router.get('/narrators/:id', [NarratorsController, 'show'])
     router.get('/narrators/:id/critiques', [NarratorsController, 'critiques'])

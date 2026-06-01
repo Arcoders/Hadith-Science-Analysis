@@ -52,6 +52,7 @@ export {
   normalizeSpaces,
   unifyArabicLetters,
   normName,
+  normText,
   jaroWinkler,
   computeWeightedGrade,
   bestNarratorMatch,

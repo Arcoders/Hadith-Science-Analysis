@@ -74,6 +74,19 @@ export const proposalReviewSchema = z
   .strict()
 export type ProposalReview = z.infer<typeof proposalReviewSchema>
 
+/**
+ * GET /api/v1/search/hadiths — Arabic full-text search over matn/isnad (plan
+ * §6.3). `q` is normalized with the engine before building the tsquery, so
+ * matches are tashkeel/letter-form insensitive.
+ */
+export const searchHadithsQuerySchema = z.object({
+  q: z.string().min(1, 'La búsqueda «q» es obligatoria.'),
+  collection: z.string().min(1).optional(),
+  page: z.coerce.number().int().min(1).optional(),
+  limit: z.coerce.number().int().min(1).max(50).optional(),
+})
+export type SearchHadithsQuery = z.infer<typeof searchHadithsQuerySchema>
+
 /** Stable error-code enum used across the API. */
 export const errorCodeSchema = z.enum([
   'VALIDATION_ERROR',

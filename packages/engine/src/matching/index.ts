@@ -1,4 +1,4 @@
-export { stripTashkeel, normalizeSpaces, unifyArabicLetters, normName } from './normalize'
+export { stripTashkeel, normalizeSpaces, unifyArabicLetters, normName, normText } from './normalize'
 export { jaroWinkler } from './jaroWinkler'
 export { computeWeightedGrade } from './grades'
 export { bestNarratorMatch, mkUnknown } from './bestMatch'

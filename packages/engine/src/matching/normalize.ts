@@ -24,6 +24,18 @@ export function unifyArabicLetters(s: string | null | undefined): string {
     .replace(/[ؐ-ًؚ-ٟۖ-ۭ]/g, '')
 }
 
+/**
+ * Full-text normalization for matn/isnad SEARCH: strip tashkeel, unify Arabic
+ * letters (آأإٱ→ا, ى→ي, ة→ه, …) and collapse spaces. Unlike {@link normName} it
+ * does NOT drop isnad verbs/honorifics or resolve aliases, so it preserves the
+ * متن wording — searching with or without tashkeel matches the same hadith.
+ * Single source of the FTS normalization (ADR-013): the app writes the `*_norm`
+ * columns with this; Postgres only indexes them.
+ */
+export function normText(input: string | null | undefined): string {
+  return normalizeSpaces(unifyArabicLetters(stripTashkeel(input)))
+}
+
 export function normName(input: string | null | undefined): string {
   if (!input) return ''
   let n = stripTashkeel(input)

@@ -23,6 +23,14 @@ export default class Hadith extends BaseModel {
   @column()
   declare gradeLabel: string | null
 
+  // App-normalized text for FTS (engine normText, ADR-013); search_vector is a
+  // generated tsvector over these columns.
+  @column()
+  declare matnNorm: string | null
+
+  @column()
+  declare isnadNorm: string | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
