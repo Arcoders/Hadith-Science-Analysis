@@ -1,0 +1,7 @@
+# pnpm workspace (plan ADR-001 — fase tooling).
+# El paquete raíz (sona-react, la app web) es la raíz del workspace; estos globs
+# añaden el backend y los paquetes isomórficos compartidos. La relocalización
+# física de la web a apps/web queda diferida (se hace cuando el rediseño aterrice).
+packages:
+  - 'apps/*'
+  - 'packages/*'

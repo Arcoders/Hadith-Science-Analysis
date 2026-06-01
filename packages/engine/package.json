@@ -18,7 +18,7 @@
     "build": "tsup"
   },
   "dependencies": {
-    "@sona/domain-types": "file:../domain-types"
+    "@sona/domain-types": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^8.5.0"

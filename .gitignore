@@ -19,6 +19,9 @@ coverage
 playwright-report
 test-results
 
+# Turborepo task cache
+.turbo
+
 # Raw corpus dumps (الشاملة exports etc.) and intermediate JSON — usually big.
 # Processed output lives in src/data/narrators/taqrib/ (committed).
 data/raw/*
