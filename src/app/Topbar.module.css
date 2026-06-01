@@ -1,0 +1,94 @@
+.topbar {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background: var(--paper-raised);
+  border-bottom: 1px solid var(--rule);
+}
+.menuBtn {
+  display: none;
+  align-items: center;
+  padding: var(--space-2);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+}
+.menuBtn:hover {
+  background: var(--paper-sunken);
+}
+.brand {
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Command/search trigger — a soft pill that grows to a comfortable width. */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: text;
+}
+.search:hover {
+  border-color: var(--rule-strong);
+}
+.searchText {
+  flex: 1;
+  text-align: start;
+}
+.kbd {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+.newBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 1024px) {
+  .menuBtn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 760px) {
+  .searchText,
+  .kbd {
+    display: none;
+  }
+  .search {
+    flex: 0 0 auto;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .newBtn span {
+    display: none;
+  }
+  .brand {
+    display: none;
+  }
+}

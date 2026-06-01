@@ -4,17 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f2e9d5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17130c" media="(prefers-color-scheme: dark)" />
     <title>مختبر تحليل الأسانيد — Hadith Lab</title>
     <meta
       name="description"
       content="مختبر تحليل أسانيد الأحاديث: تقييم الإسناد والمتن وكشف العلل بمعايير المحدّثين الكلاسيكيين في الجرح والتعديل."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Anti-flash: set the theme attribute before first paint. -->
+    <script>
+      (function () {
+        try {
+          var t
+          var raw = localStorage.getItem('sona-settings')
+          if (raw) t = (JSON.parse(raw).state || {}).theme
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.setAttribute('data-theme', t)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

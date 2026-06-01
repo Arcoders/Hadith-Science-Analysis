@@ -9,6 +9,7 @@
  *   - autofocus on the close button
  */
 import { useEffect, useRef, type ReactNode } from 'react'
+import { X } from 'lucide-react'
 import styles from './Modal.module.css'
 
 interface ModalProps {
@@ -87,7 +88,7 @@ export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
           onClick={onClose}
           aria-label="إغلاق"
         >
-          ✕
+          <X size={16} aria-hidden="true" />
         </button>
         {children}
       </div>

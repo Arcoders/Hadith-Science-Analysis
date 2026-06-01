@@ -16,7 +16,8 @@
  * which avoids serializing full NarratorRecords and keeps restore cheap.
  */
 import { create } from 'zustand'
-import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware'
+import { persist, createJSONStorage } from 'zustand/middleware'
+import { resilientStorage } from '../shared/storage'
 import {
   ENGINE,
   analyzeHadith,
@@ -45,36 +46,6 @@ function makeId(): string {
     return crypto.randomUUID()
   }
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
-}
-
-/**
- * Resilient storage: delegates to `globalThis.localStorage` on EVERY call (does
- * not cache availability). This makes it SSR-safe and robust to environments
- * where localStorage appears after the store is created (e.g. tests). If there
- * is no storage, the operations are silent no-ops instead of throwing.
- */
-const resilientStorage: StateStorage = {
-  getItem: (name) => {
-    try {
-      return globalThis.localStorage?.getItem(name) ?? null
-    } catch {
-      return null
-    }
-  },
-  setItem: (name, value) => {
-    try {
-      globalThis.localStorage?.setItem(name, value)
-    } catch {
-      /* storage full or unavailable — ignore */
-    }
-  },
-  removeItem: (name) => {
-    try {
-      globalThis.localStorage?.removeItem(name)
-    } catch {
-      /* noop */
-    }
-  },
 }
 
 interface AnalysisState {

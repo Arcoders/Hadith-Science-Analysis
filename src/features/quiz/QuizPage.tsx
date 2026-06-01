@@ -4,6 +4,7 @@
  */
 import { useState } from 'react'
 import { STATIC_QUESTIONS, type QuizQuestion } from '../../data/quiz/questions'
+import { SectionHeading } from '../../shared/ui'
 import { pickQuestions } from './quizLogic'
 import { QuizRunner } from './QuizRunner'
 
@@ -32,7 +33,7 @@ export function QuizPage() {
   return (
     <div className="grid" style={{ gap: 12 }}>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>🎓 اختبار معلوماتك في علم الحديث</h2>
+        <SectionHeading>اختبار معلوماتك في علم الحديث</SectionHeading>
         <p className="muted mini">
           اختبر فهمك للمصطلحات والمعايير الكلاسيكية. {STATIC_QUESTIONS.length} أسئلة في البنك،
           تُختار عشوائياً.

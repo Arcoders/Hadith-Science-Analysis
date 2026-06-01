@@ -50,7 +50,7 @@ export function ChainPage() {
       </div>
 
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>🗺️ المسار الجغرافي</h2>
+        <h2 style={{ marginTop: 0 }}>المسار الجغرافي</h2>
         {current ? <GeoRoute links={links} /> : <EmptyHint />}
       </div>
 
@@ -82,14 +82,14 @@ function ColorKey() {
         مفتاح الألوان
       </div>
       <div className="grid g2" style={{ gap: 6, fontSize: 12, color: 'var(--muted)' }}>
-        <KeyRow color="#3ddc97" label="ثقة حافظ ≥90%" />
-        <KeyRow color="#7ed9a8" label="ثقة 75–89%" />
-        <KeyRow color="#ffb703" label="صدوق 60–74%" />
-        <KeyRow color="#ef476f" label="ضعيف <40%" />
-        <KeyRow color="#3ddc97" label="سهم أخضر = حدثنا" />
-        <KeyRow color="#ffb703" label="سهم أصفر = عن ثقة" />
-        <KeyRow color="#ef476f" label="سهم أحمر متقطع = مدلّس+عن" />
-        <KeyRow color="#6aa0ff" label="سهم أزرق = أخبرنا" />
+        <KeyRow color="var(--grade-sahih)" label="ثقة حافظ ≥90%" />
+        <KeyRow color="var(--grade-hasan)" label="ثقة 75–89%" />
+        <KeyRow color="var(--grade-daif)" label="صدوق 60–74%" />
+        <KeyRow color="var(--grade-mawdu)" label="ضعيف <40%" />
+        <KeyRow color="var(--grade-sahih)" label="سهم = حدثنا (سماع)" />
+        <KeyRow color="var(--grade-daif)" label="سهم = عن ثقة" />
+        <KeyRow color="var(--grade-mawdu)" label="سهم متقطع = مدلّس+عن" />
+        <KeyRow color="var(--accent-2)" label="سهم = أخبرنا" />
       </div>
     </div>
   )

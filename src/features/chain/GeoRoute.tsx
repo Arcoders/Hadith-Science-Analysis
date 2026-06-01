@@ -1,13 +1,14 @@
 /**
- * الخريطة الجغرافية المبسّطة. Literal port of visualizer.js:291-348.
- * Exact CITY_SVG coordinates and MAP/SEA polygons. W=480, H=320.
+ * الخريطة الجغرافية المبسّطة. Exact CITY_SVG coordinates and MAP/SEA polygons.
+ * W=480, H=320. Colors tokenized to a sepia map that themes light/dark.
  */
 import type { AnalyzedLink } from '../../engine'
 import { chainNodes, verbColor } from './chainColors'
 
 const W = 480
 const H = 320
-const FONT = 'Cairo,Arial'
+const NASKH = "'Cairo',system-ui,sans-serif"
+const MONO = "'IBM Plex Mono',monospace"
 
 interface CityPoint {
   x: number
@@ -68,8 +69,8 @@ export function GeoRoute({ links }: GeoRouteProps) {
           strokeDasharray="6,3"
           opacity={0.85}
         />
-        <circle cx={mx} cy={my} r={8} fill={`${vc}22`} stroke={vc} strokeWidth={1} />
-        <text x={mx} y={my + 4} textAnchor="middle" fontFamily={FONT} fontSize={8} fill={vc}>
+        <circle cx={mx} cy={my} r={8} fill={vc} fillOpacity={0.14} stroke={vc} strokeWidth={1} />
+        <text x={mx} y={my + 4} textAnchor="middle" fontFamily={MONO} fontSize={8} fill={vc}>
           {i + 1}
         </text>
       </g>,
@@ -89,12 +90,12 @@ export function GeoRoute({ links }: GeoRouteProps) {
           cx={p.x}
           cy={p.y}
           r={r}
-          fill={isRoute ? '#6aa0ff' : '#1e2d50'}
-          stroke={isRoute ? '#fff' : '#2a3a5a'}
+          fill={isRoute ? 'var(--accent-2)' : 'var(--viz-map-stroke)'}
+          stroke={isRoute ? 'var(--paper-raised)' : 'var(--viz-map-stroke)'}
           strokeWidth={isRoute ? 2 : 1}
         />
         {isRoute ? (
-          <text x={p.x + 11} y={p.y + 4} fontFamily={FONT} fontSize={10} fill="#9fb0d9">
+          <text x={p.x + 11} y={p.y + 4} fontFamily={NASKH} fontSize={11} fill="var(--ink-soft)">
             {city}
           </text>
         ) : null}
@@ -106,13 +107,18 @@ export function GeoRoute({ links }: GeoRouteProps) {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox={`0 0 ${W} ${H}`}
-      style={{ width: '100%', height: 'auto', borderRadius: 10 }}
+      style={{ width: '100%', height: 'auto', borderRadius: 8 }}
       role="img"
       aria-label="المسار الجغرافي للرواية"
     >
-      <rect width={W} height={H} fill="#080e1e" rx={8} />
-      <polygon points={SEA} fill="#0d1f3c" opacity={0.7} />
-      <polygon points={MAP} fill="#0c1830" stroke="#1e2d50" strokeWidth={2} />
+      <rect width={W} height={H} fill="var(--paper-sunken)" rx={8} />
+      <polygon points={SEA} fill="var(--viz-map-sea)" opacity={0.8} />
+      <polygon
+        points={MAP}
+        fill="var(--viz-map-land)"
+        stroke="var(--viz-map-stroke)"
+        strokeWidth={2}
+      />
       {body}
       <rect
         x={10}
@@ -120,11 +126,18 @@ export function GeoRoute({ links }: GeoRouteProps) {
         width={120}
         height={24}
         rx={6}
-        fill="#0e1320"
-        stroke="#222a45"
+        fill="var(--paper-raised)"
+        stroke="var(--rule)"
         strokeWidth={1}
       />
-      <text x={70} y={26} textAnchor="middle" fontFamily={FONT} fontSize={11} fill="#9fb0d9">
+      <text
+        x={70}
+        y={26}
+        textAnchor="middle"
+        fontFamily={NASKH}
+        fontSize={12}
+        fill="var(--ink-muted)"
+      >
         مسار الرواية
       </text>
     </svg>

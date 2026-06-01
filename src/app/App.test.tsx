@@ -3,23 +3,24 @@ import { render, screen, within } from '@testing-library/react'
 import { App } from './App'
 
 describe('App shell', () => {
-  it('renders Arabic title in the sidebar', () => {
+  it('renders the brand in the topbar', () => {
     render(<App />)
     expect(screen.getByText(/مختبر/)).toBeInTheDocument()
   })
 
-  it('renders the 6 tab navigation links', () => {
+  it('renders the primary navigation with all destinations', () => {
     render(<App />)
-    const nav = screen.getByRole('navigation', { name: 'تبويبات' })
-    const tabs = ['القياس', 'السند', 'الرواة', 'العلل', 'الاختبار', 'التعليم']
-    for (const label of tabs) {
+    const nav = screen.getByRole('navigation', { name: 'التنقل الرئيسي' })
+    const items = ['نظرة عامة', 'القياس', 'السند', 'الرواة', 'العلل', 'الاختبار', 'التعليم']
+    for (const label of items) {
       expect(within(nav).getByText(new RegExp(label))).toBeInTheDocument()
     }
   })
 
-  it('lands on /measure by default and shows the measure dashboard', () => {
+  it('lands on /overview by default and shows the dashboard', async () => {
     render(<App />)
-    // The default redirects to /measure → shows «لوحة القياس» (real F7 component)
-    expect(screen.getByText('لوحة القياس')).toBeInTheDocument()
+    // The default redirects to /overview (code-split) → KPI card label is unique
+    // to the OverviewPage (the nav also has a «نظرة عامة» link).
+    expect(await screen.findByText('إجمالي التحاليل')).toBeInTheDocument()
   })
 })

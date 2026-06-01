@@ -1,0 +1,32 @@
+/* الحُكم — verdict stamp. */
+.badge {
+  display: inline-block;
+  font-family: var(--font-naskh);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--rule-strong);
+  color: var(--ink);
+}
+.ok {
+  color: var(--ok-fg);
+  border-color: color-mix(in srgb, var(--grade-sahih) 55%, var(--rule));
+  background: color-mix(in srgb, var(--grade-sahih) 10%, transparent);
+}
+.warn {
+  color: var(--warn-fg);
+  border-color: color-mix(in srgb, var(--grade-daif) 55%, var(--rule));
+  background: color-mix(in srgb, var(--grade-daif) 10%, transparent);
+}
+.bad {
+  color: var(--bad-fg);
+  border-color: color-mix(in srgb, var(--grade-mawdu) 55%, var(--rule));
+  background: color-mix(in srgb, var(--grade-mawdu) 10%, transparent);
+}
+.info {
+  color: var(--info-fg);
+  border-color: color-mix(in srgb, var(--accent-2) 55%, var(--rule));
+  background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+}

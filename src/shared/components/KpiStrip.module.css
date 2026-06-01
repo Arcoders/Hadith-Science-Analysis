@@ -1,18 +1,20 @@
-/* KPI strip — port of css/style.css:166 (.kpi). */
+/* KPI strip — avg/min/max/quantiles/count. */
 .kpi {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  gap: var(--space-3);
 }
 .item {
-  background: #10162a;
-  border: 1px solid var(--grid);
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  padding: 10px;
+  padding: var(--space-3);
 }
 .big {
-  font-size: 20px;
-  font-weight: 900;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+  font-weight: 700;
   margin-top: 2px;
 }
 

@@ -1,6 +1,6 @@
 /**
- * مخطط العنكبوت (radar) of the 5 criteria. Literal port of visualizer.js:156-207.
- * Geometry: W=H=280, R=100, off=-π/2.
+ * مخطط العنكبوت (radar) of the 5 criteria. Geometry: W=H=280, R=100, off=-π/2.
+ * Colors tokenized for theming; numbers in mono, labels in Naskh.
  */
 import type { Breakdown } from '../../engine'
 
@@ -9,7 +9,8 @@ const H = 280
 const cx = W / 2
 const cy = H / 2
 const R = 100
-const FONT = 'Cairo,Arial'
+const NASKH = "'Cairo',system-ui,sans-serif"
+const MONO = "'IBM Plex Mono',monospace"
 
 interface RadarProps {
   breakdown: Breakdown | null
@@ -41,7 +42,7 @@ export function Radar({ breakdown }: RadarProps) {
         key={`ring-${gi}`}
         points={pts}
         fill="none"
-        stroke="#222a45"
+        stroke="var(--viz-rule)"
         strokeWidth={f === 1 ? 1.5 : 1}
       />,
     )
@@ -50,9 +51,9 @@ export function Radar({ breakdown }: RadarProps) {
         key={`ringlbl-${gi}`}
         x={cx + R * f + 3}
         y={cy + 4}
-        fontFamily={FONT}
+        fontFamily={MONO}
         fontSize={8}
-        fill="#3a4a7a"
+        fill="var(--viz-muted)"
       >
         {Math.round(f * 100)}
       </text>,
@@ -66,7 +67,15 @@ export function Radar({ breakdown }: RadarProps) {
     const anc = xl < cx - 8 ? 'end' : xl > cx + 8 ? 'start' : 'middle'
     const ly = yl > cy + 8 ? yl + 5 : yl < cy - 8 ? yl - 3 : yl + 4
     axesEls.push(
-      <line key={`axis-${i}`} x1={cx} y1={cy} x2={xe} y2={ye} stroke="#2a335c" strokeWidth={1} />,
+      <line
+        key={`axis-${i}`}
+        x1={cx}
+        y1={cy}
+        x2={xe}
+        y2={ye}
+        stroke="var(--viz-rule)"
+        strokeWidth={1}
+      />,
     )
     axesEls.push(
       <text
@@ -74,10 +83,10 @@ export function Radar({ breakdown }: RadarProps) {
         x={xl}
         y={ly}
         textAnchor={anc}
-        fontFamily={FONT}
+        fontFamily={NASKH}
         fontSize={12}
         fontWeight={700}
-        fill="#9fb0d9"
+        fill="var(--ink-muted)"
       >
         {ax.label}
       </text>,
@@ -97,8 +106,8 @@ export function Radar({ breakdown }: RadarProps) {
         cx={x}
         cy={y}
         r={5}
-        fill="#6aa0ff"
-        stroke="#0e1320"
+        fill="var(--accent-2)"
+        stroke="var(--paper-raised)"
         strokeWidth={2}
       />,
     )
@@ -108,9 +117,9 @@ export function Radar({ breakdown }: RadarProps) {
         x={lx}
         y={ly + 4}
         textAnchor="middle"
-        fontFamily={FONT}
+        fontFamily={MONO}
         fontSize={9}
-        fill="#a0c4ff"
+        fill="var(--accent-2)"
         fontWeight={700}
       >
         {pctStr}
@@ -130,7 +139,13 @@ export function Radar({ breakdown }: RadarProps) {
     >
       {grid}
       {axesEls}
-      <polygon points={dataPts} fill="#6aa0ff25" stroke="#6aa0ff" strokeWidth={2.5} />
+      <polygon
+        points={dataPts}
+        fill="var(--accent-2)"
+        fillOpacity={0.15}
+        stroke="var(--accent-2)"
+        strokeWidth={2.5}
+      />
       {dataDots}
     </svg>
   )

@@ -4,6 +4,7 @@
  * self-contained, it does not need a global store.
  */
 import { useReducer } from 'react'
+import { Award, Check, X } from 'lucide-react'
 import type { QuizQuestion } from '../../data/quiz/questions'
 import { gradeQuiz, choiceLetter } from './quizLogic'
 import styles from './QuizRunner.module.css'
@@ -137,7 +138,8 @@ function Feedback({
     <div className={styles['feedback']}>
       <div className={`card ${styles['fbCard']} ${styles[tone]}`}>
         <div className={styles['fbHead']} style={{ color: `var(--${tone})` }}>
-          {correct ? '✅ إجابة صحيحة!' : `❌ الإجابة: ${q.choices[q.correct]}`}
+          {correct ? <Check size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />}
+          <span>{correct ? 'إجابة صحيحة!' : `الإجابة: ${q.choices[q.correct]}`}</span>
         </div>
         <p className={`mini ${styles['fbExpl']}`}>{q.explanation}</p>
       </div>
@@ -160,12 +162,13 @@ function Results({
   const correct = answers.filter((a) => a.correct).length
   const pct = Math.round((correct / total) * 100)
   const grade = gradeQuiz(correct, total)
-  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '📚' : '💪'
 
   return (
     <div>
       <div className={`card ${styles['resultCard']}`}>
-        <div className={styles['resultEmoji']}>{emoji}</div>
+        <div className={styles['resultEmoji']} style={{ color: `var(--${grade.c})` }}>
+          <Award size={40} aria-hidden="true" />
+        </div>
         <div className={styles['resultPct']} style={{ color: `var(--${grade.c})` }}>
           {pct}%
         </div>
@@ -194,7 +197,7 @@ function Results({
                   {a.q.question.slice(0, 80)}…
                 </div>
                 {!a.correct ? (
-                  <div className="mini" style={{ color: 'var(--ok)' }}>
+                  <div className="mini" style={{ color: 'var(--ok-fg)' }}>
                     الصواب: {a.q.choices[a.q.correct]}
                   </div>
                 ) : null}

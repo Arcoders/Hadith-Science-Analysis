@@ -9,13 +9,14 @@ import { GLOSSARY } from '../../data/education/glossary'
 import { CRITERIA_DETAIL, type CriterionDetail } from '../../data/education/criteria'
 import { CASE_STUDIES, type CaseStudy } from '../../data/education/caseStudies'
 import { useAnalysisStore } from '../../store/analysisStore'
+import { SectionHeading } from '../../shared/ui'
 import styles from './EducationPage.module.css'
 
 export function EducationPage() {
   return (
     <div className="grid" style={{ gap: 12 }}>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>🎓 منهجية علم الحديث في خمسة معايير</h2>
+        <SectionHeading>منهجية علم الحديث في خمسة معايير</SectionHeading>
         <p className="muted mini">
           يقوم هذا المختبر على المعايير الخمسة التي طبّقها علماء الحديث كالبخاري ومسلم وأحمد وابن
           معين لتمييز الصحيح من الضعيف. انقر على أي معيار للتفاصيل.
@@ -28,7 +29,7 @@ export function EducationPage() {
       </div>
 
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>📚 دراسات حالة — أسانيد نموذجية</h2>
+        <SectionHeading>دراسات حالة — أسانيد نموذجية</SectionHeading>
         <p className="muted mini">انقر لتحميل الإسناد في المختبر وتحليله.</p>
         <div className="grid g2" style={{ gap: 10, marginTop: 10 }}>
           {CASE_STUDIES.map((cs) => (
@@ -52,9 +53,7 @@ function CriterionCard({ c }: { c: CriterionDetail }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
       >
-        <div>
-          <span style={{ fontSize: 16 }}>{c.icon}</span> <strong>{c.arTitle}</strong>
-        </div>
+        <strong>{c.arTitle}</strong>
         <span className="mini muted">{open ? '▴' : '▾'}</span>
       </button>
       {open ? (
@@ -128,7 +127,7 @@ function Glossary() {
 
   return (
     <div className="card">
-      <h2 style={{ marginTop: 0 }}>📖 معجم المصطلحات</h2>
+      <SectionHeading>معجم المصطلحات</SectionHeading>
       <input
         type="text"
         value={query}

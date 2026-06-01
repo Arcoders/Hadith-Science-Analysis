@@ -1,25 +1,25 @@
-/* بطاقات الرواة — port of visualizer.js:367 inline styles + css/style.css avatar/card. */
+/* بطاقات الرواة. */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 10px;
 }
 .card {
-  background: var(--card);
-  border: 1px solid var(--grid);
-  border-radius: 12px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
   padding: 12px;
   cursor: pointer;
   transition:
-    border-color 0.2s,
-    transform 0.1s;
+    border-color var(--dur-1),
+    transform var(--dur-1);
   text-align: start;
   width: 100%;
   font: inherit;
   color: inherit;
 }
 .card:hover {
-  border-color: #6aa0ff;
+  border-color: var(--accent-2);
   transform: translateY(-1px);
 }
 .head {
@@ -29,39 +29,41 @@
   margin-bottom: 8px;
 }
 .avatar {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-naskh);
   font-size: 20px;
-  font-weight: 900;
-  border: 2px solid;
+  font-weight: 700;
+  border: 1.5px solid;
   flex-shrink: 0;
 }
 .avatar.ok {
-  border-color: var(--ok);
-  color: var(--ok);
+  border-color: var(--grade-sahih);
+  color: var(--grade-sahih);
 }
 .avatar.warn {
-  border-color: var(--warn);
-  color: var(--warn);
+  border-color: var(--grade-daif);
+  color: var(--grade-daif);
 }
 .avatar.bad {
-  border-color: var(--bad);
-  color: var(--bad);
+  border-color: var(--grade-mawdu);
+  color: var(--grade-mawdu);
 }
 .name {
+  font-family: var(--font-naskh);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 .pctPill {
   margin-inline-start: auto;
 }
 .critique {
   margin-top: 5px;
-  color: #6a80a9;
+  color: var(--ink-muted);
 }
 .mudallisPill {
   margin-top: 6px;

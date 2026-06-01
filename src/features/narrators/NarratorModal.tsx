@@ -4,6 +4,7 @@
  *
  * Rendered once in the Layout; reads the selected راوي from the uiStore.
  */
+import { Library } from 'lucide-react'
 import type { NarratorRecord, NarratorSource } from '../../engine'
 import { TABAQAT } from '../../engine'
 import { Modal } from '../../shared/components/Modal'
@@ -77,7 +78,7 @@ function NarratorBody({ n }: { n: NarratorRecord }) {
             <div className="progress">
               <div style={{ width: pct(gv) }} />
             </div>
-            <div className="mini" style={{ marginTop: 3, color: `var(--${cls})` }}>
+            <div className="mini" style={{ marginTop: 3, color: `var(--${cls}-fg)` }}>
               {pct(gv)}
             </div>
           </div>
@@ -143,8 +144,9 @@ function NarratorBody({ n }: { n: NarratorRecord }) {
         <div className={`card ${styles['smallCard']}`}>
           <div className="mini muted">المصادر — للتحقق الأكاديمي</div>
           {n.sources.map((s, i) => (
-            <div key={i} className={`mini ${styles['sourceItem']}`}>
-              📚 {sourceText(s)}
+            <div key={i} className={`mini ${styles['sourceItem']} row`} style={{ gap: 6 }}>
+              <Library size={13} aria-hidden="true" style={{ flexShrink: 0, opacity: 0.7 }} />
+              <span>{sourceText(s)}</span>
             </div>
           ))}
         </div>

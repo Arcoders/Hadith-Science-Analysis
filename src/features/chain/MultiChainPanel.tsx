@@ -13,6 +13,7 @@ import {
   type VariantResult,
 } from '../../engine'
 import { ClassifyBadge } from '../../shared/components/ClassifyBadge'
+import { SectionHeading } from '../../shared/ui'
 import { IllalPanel } from '../illal/IllalPanel'
 import styles from './MultiChainPanel.module.css'
 
@@ -47,9 +48,9 @@ export function MultiChainPanel() {
 
   return (
     <div className="card">
-      <h2 style={{ marginTop: 0 }}>
-        ⚖️ المتابعات والشواهد <span className="mini muted">(قارن طرقاً متعددة)</span>
-      </h2>
+      <SectionHeading>
+        المتابعات والشواهد <span className="mini muted">(قارن طرقاً متعددة)</span>
+      </SectionHeading>
       <p className="mini muted" style={{ marginBottom: 10 }}>
         أدخل طريقين أو ثلاثة لنفس الحديث. إن تابع طريقٌ مستقلٌّ روايةً ضعيفةً، ارتقت إلى «حسن
         لغيره».
@@ -92,7 +93,7 @@ export function MultiChainPanel() {
 
       {variants && variants.illal.length > 0 ? (
         <div className={`card ${styles['verdict']}`} style={{ borderColor: 'var(--bad)' }}>
-          <h3 style={{ marginTop: 0 }}>🌗 كشف الشذوذ / مخالفة الثقات</h3>
+          <h3 style={{ marginTop: 0 }}>كشف الشذوذ / مخالفة الثقات</h3>
           {variants.notes.map((n, i) => (
             <p key={i} className="note mini" style={{ marginBottom: 6 }}>
               {n}

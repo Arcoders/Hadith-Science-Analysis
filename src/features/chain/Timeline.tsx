@@ -1,6 +1,6 @@
 /**
- * الخط الزمني للرواة. Literal port of visualizer.js:212-286.
- * Geometry: W=560, PAD=110, BH=26, G=6, gridlines every 50 years.
+ * الخط الزمني للرواة. Geometry: W=560, PAD=110, BH=26, G=6, gridlines every
+ * 50 years. Colors tokenized; years in mono, names/legend in Naskh.
  */
 import type { AnalyzedLink } from '../../engine'
 import { chainNodes, gradeColor, verbColor } from './chainColors'
@@ -10,7 +10,8 @@ const PAD = 110
 const TW = W - PAD - 20
 const BH = 26
 const G = 6
-const FONT = 'Cairo,Arial'
+const NASKH = "'Cairo',system-ui,sans-serif"
+const MONO = "'IBM Plex Mono',monospace"
 
 interface TimelineProps {
   links: readonly AnalyzedLink[]
@@ -47,7 +48,7 @@ export function Timeline({ links }: TimelineProps) {
         y1={18}
         x2={x}
         y2={H - 10}
-        stroke="#1e2a45"
+        stroke="var(--viz-rule)"
         strokeWidth={1}
       />,
     )
@@ -57,9 +58,9 @@ export function Timeline({ links }: TimelineProps) {
         x={x}
         y={13}
         textAnchor="middle"
-        fontFamily={FONT}
+        fontFamily={MONO}
         fontSize={8}
-        fill="#3a4a7a"
+        fill="var(--viz-muted)"
       >
         {yr}هـ
       </text>,
@@ -88,10 +89,10 @@ export function Timeline({ links }: TimelineProps) {
           fill={c.bg}
           stroke={c.stroke}
           strokeWidth={1.2}
-          opacity={0.75}
+          opacity={0.9}
         />
         <rect x={xT} y={y1 + 5} width={tw} height={BH - 10} rx={4} fill={c.stroke} opacity={0.35} />
-        <text x={lx} y={y1 + 18} fontFamily={FONT} fontSize={10} fill={c.text} fontWeight={600}>
+        <text x={lx} y={y1 + 18} fontFamily={NASKH} fontSize={11} fill={c.text} fontWeight={700}>
           {n.name.slice(0, 16)}
         </text>
       </g>,
@@ -118,10 +119,10 @@ export function Timeline({ links }: TimelineProps) {
             width={xe - xs}
             height={6}
             rx={3}
-            fill="#3ddc97"
+            fill="var(--grade-sahih)"
             opacity={0.4}
           />
-          <rect x={xs} y={yMid - 3} width={xe - xs} height={6} rx={3} fill={vc} opacity={0.25} />
+          <rect x={xs} y={yMid - 3} width={xe - xs} height={6} rx={3} fill={vc} opacity={0.3} />
         </g>,
       )
     }
@@ -130,12 +131,28 @@ export function Timeline({ links }: TimelineProps) {
   // legend
   body.push(
     <g key="legend">
-      <rect x={PAD} y={H - 14} width={12} height={8} rx={2} fill="#3ddc97" opacity={0.35} />
-      <text x={PAD + 16} y={H - 7} fontFamily={FONT} fontSize={8} fill="#6a80a9">
+      <rect
+        x={PAD}
+        y={H - 14}
+        width={12}
+        height={8}
+        rx={2}
+        fill="var(--grade-sahih)"
+        opacity={0.35}
+      />
+      <text x={PAD + 16} y={H - 7} fontFamily={NASKH} fontSize={9} fill="var(--viz-muted)">
         فترة التدريس
       </text>
-      <rect x={PAD + 100} y={H - 14} width={12} height={8} rx={2} fill="#3ddc97" opacity={0.4} />
-      <text x={PAD + 116} y={H - 7} fontFamily={FONT} fontSize={8} fill="#6a80a9">
+      <rect
+        x={PAD + 100}
+        y={H - 14}
+        width={12}
+        height={8}
+        rx={2}
+        fill="var(--grade-sahih)"
+        opacity={0.4}
+      />
+      <text x={PAD + 116} y={H - 7} fontFamily={NASKH} fontSize={9} fill="var(--viz-muted)">
         تداخل اللقاء
       </text>
     </g>,

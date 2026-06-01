@@ -5,6 +5,7 @@
  */
 import { useAnalysisStore } from '../../store/analysisStore'
 import { useUiStore } from '../../store/uiStore'
+import { SectionHeading } from '../../shared/ui'
 import { Timeline } from '../chain/Timeline'
 import { NarratorCards } from '../chain/NarratorCards'
 
@@ -16,7 +17,7 @@ export function NarratorsPage() {
   return (
     <div className="grid" style={{ gap: 12 }}>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>📅 الخط الزمني</h2>
+        <SectionHeading>الخط الزمني</SectionHeading>
         <p className="mini muted">الشريط الكامل = الحياة. الداخلي = التدريس. الأخضر = تداخل.</p>
         <div style={{ marginTop: 10 }}>
           {current ? (
@@ -30,9 +31,9 @@ export function NarratorsPage() {
       </div>
 
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>
-          👥 بطاقات الرواة <span className="mini muted">(انقر للتفاصيل)</span>
-        </h2>
+        <SectionHeading>
+          بطاقات الرواة <span className="mini muted">(انقر للتفاصيل)</span>
+        </SectionHeading>
         <div style={{ marginTop: 10 }}>
           {current ? (
             <NarratorCards links={links} onNarratorClick={openNarrator} />

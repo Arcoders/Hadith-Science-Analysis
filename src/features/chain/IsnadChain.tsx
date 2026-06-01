@@ -1,12 +1,13 @@
 /**
- * مخطط السند الرأسي (SVG). Literal port of visualizer.js:35-151.
- * Exact geometry preserved: W=360, NH=76, GAP=52, NW=300.
+ * مخطط السند الرأسي (SVG). Geometry preserved exactly: W=360, NH=76, GAP=52,
+ * NW=300. Colors are themeable tokens (see chainColors); alpha tints use
+ * fill-opacity rather than hex-append so they resolve with CSS variables.
  *
- * `onNarratorClick` is optional (F9 wires it to the راوي modal).
+ * `onNarratorClick` is optional (wired to the راوي modal).
  */
 import type { AnalyzedLink, NarratorRecord } from '../../engine'
 import { TABAQAT } from '../../engine'
-import { chainNodes, gradeColor, verbColor } from './chainColors'
+import { chainNodes, gradeColor, verbColor, meetColor } from './chainColors'
 
 const W = 360
 const NH = 76
@@ -14,7 +15,9 @@ const GAP = 52
 const NW = 300
 const NX = (W - NW) / 2
 
-const FONT = 'Cairo,Arial'
+const NASKH = "'Cairo',system-ui,sans-serif"
+const UI = "'Cairo',system-ui,sans-serif"
+const MONO = "'IBM Plex Mono',monospace"
 
 interface IsnadChainProps {
   links: readonly AnalyzedLink[]
@@ -59,17 +62,17 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
           y={y}
           width={NW}
           height={NH}
-          rx={12}
+          rx={8}
           fill={c.bg}
           stroke={c.stroke}
-          strokeWidth={1.8}
+          strokeWidth={1.5}
         />
         <text
           x={W / 2}
           y={y + 24}
           textAnchor="middle"
-          fontFamily={FONT}
-          fontSize={14}
+          fontFamily={NASKH}
+          fontSize={15}
           fontWeight={700}
           fill={c.text}
         >
@@ -81,9 +84,9 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
             x={W / 2}
             y={y + 41}
             textAnchor="middle"
-            fontFamily={FONT}
+            fontFamily={UI}
             fontSize={10}
-            fill="#5a70a0"
+            fill="var(--viz-muted)"
           >
             {tab}
           </text>
@@ -93,9 +96,9 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
             x={W / 2}
             y={y + 58}
             textAnchor="middle"
-            fontFamily={FONT}
+            fontFamily={UI}
             fontSize={10}
-            fill="#7a90b9"
+            fill="var(--viz-muted)"
           >
             {meta}
           </text>
@@ -105,8 +108,9 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
           y={y + 6}
           width={48}
           height={20}
-          rx={10}
-          fill={`${c.stroke}1a`}
+          rx={6}
+          fill={c.stroke}
+          fillOpacity={0.12}
           stroke={c.stroke}
           strokeWidth={1}
         />
@@ -114,7 +118,7 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
           x={NX + NW - 28}
           y={y + 19}
           textAnchor="middle"
-          fontFamily={FONT}
+          fontFamily={MONO}
           fontSize={10}
           fill={c.stroke}
           fontWeight={700}
@@ -130,8 +134,7 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
       const isTad = link.tadlisIssue === 'bad'
       const vc = verbColor(verb, isTad)
       const meetPct = Math.round((link.meetProb || 0) * 100)
-      const meetC =
-        link.meetStatus === 'ok' ? '#3ddc97' : link.meetStatus === 'warn' ? '#ffb703' : '#ef476f'
+      const meetC = meetColor(link.meetStatus)
       const y1 = y + NH + 2
       const y2 = y + NH + GAP - 6
       const mid = (y1 + y2) / 2
@@ -169,8 +172,8 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
             y={mid - 11}
             width={vw}
             height={22}
-            rx={11}
-            fill="#0f1630"
+            rx={8}
+            fill="var(--paper-raised)"
             stroke={vc}
             strokeWidth={1}
           />
@@ -178,10 +181,10 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
             x={W / 2 + 10 + vw / 2}
             y={mid + 5}
             textAnchor="middle"
-            fontFamily={FONT}
-            fontSize={11}
+            fontFamily={NASKH}
+            fontSize={12}
             fill={vc}
-            fontWeight={600}
+            fontWeight={700}
           >
             {verb}
           </text>
@@ -190,8 +193,9 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
             y={mid - 11}
             width={42}
             height={22}
-            rx={11}
-            fill={`${meetC}15`}
+            rx={8}
+            fill={meetC}
+            fillOpacity={0.1}
             stroke={meetC}
             strokeWidth={1}
           />
@@ -199,7 +203,7 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
             x={W / 2 - 33}
             y={mid + 5}
             textAnchor="middle"
-            fontFamily={FONT}
+            fontFamily={MONO}
             fontSize={10}
             fill={meetC}
             fontWeight={700}
@@ -223,7 +227,7 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
       refY={3.5}
       orient="auto"
     >
-      <polygon points="0 0,10 3.5,0 7" fill="#6aa0ff" />
+      <polygon points="0 0,10 3.5,0 7" fill="var(--viz-prophet)" />
     </marker>,
   )
   body.push(
@@ -233,29 +237,36 @@ export function IsnadChain({ links, onNarratorClick }: IsnadChainProps) {
         y1={GAP + (nodes.length - 1) * (NH + GAP) + NH + 2}
         x2={W / 2}
         y2={propY + 20 - 34}
-        stroke="#6aa0ff"
+        stroke="var(--viz-prophet)"
         strokeWidth={2.5}
         markerEnd="url(#mprop)"
       />
-      <circle cx={W / 2} cy={propY + 24} r={34} fill="#0a1428" stroke="#6aa0ff" strokeWidth={2} />
+      <circle
+        cx={W / 2}
+        cy={propY + 24}
+        r={34}
+        fill="var(--paper-sunken)"
+        stroke="var(--viz-prophet)"
+        strokeWidth={2}
+      />
       <text
         x={W / 2}
         y={propY + 18}
         textAnchor="middle"
-        fontFamily={FONT}
-        fontSize={13}
+        fontFamily={NASKH}
+        fontSize={14}
         fontWeight={700}
-        fill="#6aa0ff"
+        fill="var(--viz-prophet)"
       >
         النبي
       </text>
       <text
         x={W / 2}
-        y={propY + 35}
+        y={propY + 36}
         textAnchor="middle"
-        fontFamily={FONT}
-        fontSize={12}
-        fill="#6aa0ff"
+        fontFamily={NASKH}
+        fontSize={13}
+        fill="var(--viz-prophet)"
       >
         ﷺ
       </text>

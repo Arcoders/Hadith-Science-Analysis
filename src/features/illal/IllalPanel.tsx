@@ -3,6 +3,7 @@
  * The علل arrive already sorted by `sev` desc from `engine.detectIllal`.
  * Shows a per-severity summary + one card per علة (color by sev).
  */
+import { ShieldCheck } from 'lucide-react'
 import type { Illah } from '../../engine'
 import styles from './IllalPanel.module.css'
 
@@ -18,8 +19,10 @@ export function IllalPanel({ illal }: IllalPanelProps) {
   if (!illal.length) {
     return (
       <div className={`card ${styles['empty']}`}>
-        <span className={styles['emptyIcon']}>✅</span>
-        <p style={{ margin: '8px 0', fontWeight: 700, color: 'var(--ok)' }}>لم تُرصد علل ظاهرة</p>
+        <ShieldCheck size={32} className={styles['emptyIcon']} aria-hidden="true" />
+        <p style={{ margin: '8px 0', fontWeight: 700, color: 'var(--ok-fg)' }}>
+          لم تُرصد علل ظاهرة
+        </p>
         <p className="muted mini">
           الإسناد يبدو سليماً من الناحية الشكلية — قد تكون هناك علل خفية تحتاج مقارنة بطرق أخرى.
         </p>
@@ -48,7 +51,7 @@ export function IllalPanel({ illal }: IllalPanelProps) {
           <div key={i} className={`card ${styles['illahCard']} ${styles[cls]}`}>
             <div className={styles['head']}>
               <div className={styles['headLeft']}>
-                <span className={styles['icon']}>{il.icon}</span>
+                <span className={`dot ${cls}`} aria-hidden="true" />
                 <strong>{il.type}</strong>
                 <span className={`pill ${cls}`}>{il.severity}</span>
               </div>

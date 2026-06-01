@@ -1,98 +1,29 @@
-/* Shell layout — sidebar + main panel.
-   Variables taken from globals.css; nothing hard-coded. */
-.layout {
-  display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 16px;
-  padding: 16px;
+.app {
   height: 100vh;
+  display: grid;
+  grid-template-rows: var(--topbar-h) 1fr;
+  background: var(--paper);
+}
+.body {
+  display: grid;
+  grid-template-columns: var(--nav-w) 1fr;
   min-height: 0;
 }
-
-.sidebar {
-  background: var(--panel);
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-lg);
-  padding: 14px;
-  overflow-y: auto;
+.app[data-rail='true'] .body {
+  grid-template-columns: var(--nav-w) 1fr var(--rail-w);
 }
-
-.sidebarTitle {
-  line-height: 1.3;
-}
-
-.sidebarSubtitle {
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 14px;
-}
-
 .main {
-  background: var(--panel);
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-lg);
-  padding: 14px;
   overflow-y: auto;
-  min-height: 0;
+  min-width: 0;
+  padding: var(--space-5) var(--space-6) var(--space-7);
 }
 
-.tabNav {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--card);
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-sm);
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-
-.tabBtn {
-  display: inline-block;
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 7px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    background 0.15s,
-    color 0.15s;
-}
-
-.tabBtn:hover {
-  background: var(--grid);
-  color: var(--text);
-}
-
-.tabBtnActive {
-  background: linear-gradient(135deg, #6aa0ff33, #8b5cf633);
-  color: var(--text);
-  border-color: #6aa0ff55;
-}
-
-.placeholderSection {
-  margin-top: 14px;
-  padding: 10px 12px;
-  background: var(--card);
-  border: 1px dashed var(--grid);
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.placeholderSection h2 {
-  color: var(--text);
-  font-size: 13px;
-  margin: 0 0 4px;
-}
-
-@media (max-width: 900px) {
-  .layout {
+@media (max-width: 1024px) {
+  .body,
+  .app[data-rail='true'] .body {
     grid-template-columns: 1fr;
-    height: auto;
+  }
+  .main {
+    padding: var(--space-4) var(--space-4) var(--space-7);
   }
 }

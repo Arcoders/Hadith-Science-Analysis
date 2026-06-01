@@ -7,24 +7,25 @@
 .progress {
   flex: 1;
   height: 8px;
-  background: var(--input-bg);
-  border: 1px solid var(--border);
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #6aa0ff, #8b5cf6);
-  transition: width 0.4s ease;
+  background: var(--accent-2);
+  transition: width var(--dur-2) var(--ease);
 }
 .questionCard {
   margin-bottom: 12px;
-  border-color: var(--info);
+  border-color: var(--accent-2);
 }
 .questionText {
-  font-size: 15px;
+  font-family: var(--font-naskh);
+  font-size: var(--text-md);
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.7;
   margin: 0;
 }
 .choices {
@@ -32,31 +33,31 @@
   gap: 8px;
 }
 .choice {
-  background: var(--card);
-  border: 1.5px solid var(--grid);
-  border-radius: 10px;
+  background: var(--paper-sunken);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-sm);
   padding: 12px 16px;
   text-align: start;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  color: var(--text);
+  color: var(--ink);
   transition:
-    border-color 0.15s,
-    background 0.15s;
+    border-color var(--dur-1),
+    background var(--dur-1);
 }
 .choice:not(:disabled):hover {
-  border-color: var(--info);
+  border-color: var(--accent-2);
 }
 .choice.correct {
-  background: #0d2b1e;
-  border-color: var(--ok);
-  color: var(--ok);
+  background: color-mix(in srgb, var(--grade-sahih) 12%, var(--paper-raised));
+  border-color: var(--grade-sahih);
+  color: var(--ok-fg);
 }
 .choice.wrong {
-  background: #250a14;
-  border-color: var(--bad);
-  color: var(--bad);
+  background: color-mix(in srgb, var(--grade-mawdu) 12%, var(--paper-raised));
+  border-color: var(--grade-mawdu);
+  color: var(--bad-fg);
 }
 .choice:disabled {
   cursor: default;
@@ -68,19 +69,22 @@
   padding: 12px;
 }
 .fbCard.ok {
-  border-color: var(--ok);
+  border-color: var(--grade-sahih);
 }
 .fbCard.bad {
-  border-color: var(--bad);
+  border-color: var(--grade-mawdu);
 }
 .fbHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 700;
   margin-bottom: 6px;
 }
 .fbExpl {
   margin: 0;
   line-height: 1.7;
-  color: #c0cce8;
+  color: var(--ink-soft);
 }
 .nextBtn {
   margin-top: 10px;
@@ -92,14 +96,18 @@
   margin-bottom: 12px;
 }
 .resultEmoji {
-  font-size: 36px;
+  color: var(--accent);
   margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
 }
 .resultPct {
-  font-size: 28px;
-  font-weight: 900;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-2xl);
+  font-weight: 700;
 }
 .reviewItem {
   padding: 8px 0;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 1px solid var(--rule);
 }

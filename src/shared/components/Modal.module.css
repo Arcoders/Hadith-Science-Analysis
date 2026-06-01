@@ -1,29 +1,30 @@
-/* Modal overlay + box — port of css/style.css:380 (.modal-overlay/.modal-box). */
+/* Modal overlay + leaf. Warm ink scrim; the box is a pasted sheet. */
 .overlay {
   position: fixed;
   inset: 0;
-  background: #000000bb;
+  background: rgba(20, 14, 4, 0.5);
   z-index: 1000;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 30px 16px;
+  padding: var(--space-6) var(--space-4);
   overflow-y: auto;
 }
 .box {
-  background: var(--panel);
-  border: 1px solid var(--grid);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: var(--space-5);
   width: 100%;
-  max-width: 560px;
+  max-width: 580px;
   position: relative;
-  animation: slideIn 0.25s ease;
+  box-shadow: var(--shadow-leaf);
+  animation: slideIn var(--dur-2) var(--ease);
 }
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(-16px);
   }
   to {
     opacity: 1;
@@ -33,21 +34,21 @@
 .close {
   position: absolute;
   top: 12px;
-  inset-inline-start: 14px; /* RTL-safe: left in LTR, right in RTL */
-  background: var(--card);
-  border: 1px solid var(--grid);
-  color: var(--muted);
-  border-radius: 8px;
+  inset-inline-start: 14px; /* RTL-safe */
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  border-radius: var(--radius-sm);
   width: 30px;
   height: 30px;
   padding: 0;
-  font-size: 14px;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 .close:hover {
-  color: var(--bad);
-  border-color: var(--bad);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--paper-sunken);
 }

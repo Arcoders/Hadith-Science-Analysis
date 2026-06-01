@@ -1,0 +1,74 @@
+.nav {
+  background: var(--paper-raised);
+  border-inline-end: 1px solid var(--rule);
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background var(--dur-1),
+    color var(--dur-1);
+}
+.item:hover {
+  background: var(--paper-sunken);
+  color: var(--ink);
+  text-decoration: none;
+}
+.icon {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: color var(--dur-1);
+}
+.active {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.active .icon {
+  color: var(--accent);
+}
+.label {
+  flex: 1;
+}
+
+.backdrop {
+  display: none;
+}
+
+/* ── Drawer on small screens ───────────────────────────────── */
+@media (max-width: 1024px) {
+  .nav {
+    position: fixed;
+    inset-block: var(--topbar-h) 0;
+    inset-inline-start: 0; /* right in RTL */
+    width: min(78vw, 260px);
+    z-index: 60;
+    transform: translateX(100%);
+    transition: transform var(--dur-2) var(--ease);
+    box-shadow: var(--shadow-md);
+  }
+  .open {
+    transform: translateX(0);
+  }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--topbar-h) 0 0;
+    z-index: 55;
+    background: var(--scrim);
+  }
+}

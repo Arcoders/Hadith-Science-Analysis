@@ -10,13 +10,13 @@
   background: var(--input-bg);
 }
 .status.ok {
-  border-color: #2b4c40;
-  color: var(--ok);
+  border-color: color-mix(in srgb, var(--grade-sahih) 45%, var(--rule));
+  color: var(--ok-fg);
 }
 .status.bad {
-  border-color: #5a2632;
-  color: var(--bad);
+  border-color: color-mix(in srgb, var(--grade-mawdu) 45%, var(--rule));
+  color: var(--bad-fg);
 }
 .status.loading {
-  color: var(--info);
+  color: var(--info-fg);
 }

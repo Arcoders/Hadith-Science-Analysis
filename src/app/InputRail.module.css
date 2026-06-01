@@ -1,0 +1,77 @@
+.rail {
+  background: var(--paper-raised);
+  border-inline-start: 1px solid var(--rule);
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+.section {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+.section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.heading {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.mobileHeader {
+  display: none;
+}
+.closeBtn {
+  padding: var(--space-1);
+  color: var(--ink-muted);
+  border-radius: var(--radius-sm);
+}
+.closeBtn:hover {
+  color: var(--ink);
+  background: var(--paper-sunken);
+}
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .rail {
+    position: fixed;
+    inset-block: var(--topbar-h) 0;
+    inset-inline-end: 0; /* left in RTL */
+    width: min(86vw, 360px);
+    z-index: 60;
+    transform: translateX(-100%); /* hidden off the end (left) edge in RTL */
+    transition: transform var(--dur-2) var(--ease);
+    box-shadow: var(--shadow-md);
+  }
+  .open {
+    transform: translateX(0);
+  }
+  .mobileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--topbar-h) 0 0;
+    z-index: 55;
+    background: var(--scrim);
+  }
+}
+
+/* LTR safety (app is RTL, but keep the transform direction correct). */
+[dir='ltr'] .rail {
+  transform: translateX(100%);
+}
+[dir='ltr'] .open {
+  transform: translateX(0);
+}

@@ -6,8 +6,10 @@
  * Reads everything from the analysisStore. The KPI/histogram operate on the
  * scores of the full history (the original's "batch").
  */
+import { Printer } from 'lucide-react'
 import { useAnalysisStore } from '../../store/analysisStore'
 import { useUiStore } from '../../store/uiStore'
+import { Button } from '../../shared/ui'
 import { Gauge } from '../../shared/components/Gauge'
 import { ClassifyBadge } from '../../shared/components/ClassifyBadge'
 import { KpiStrip } from '../../shared/components/KpiStrip'
@@ -36,7 +38,7 @@ export function MeasurePage() {
                 صحيح ≥85
               </span>
               <span className="row mini">
-                <span className="dot" style={{ background: '#7ed9a8' }} />
+                <span className="dot" style={{ background: 'var(--grade-hasan)' }} />
                 حسن 70–84
               </span>
               <span className="row mini">
@@ -97,15 +99,26 @@ export function MeasurePage() {
       {/* Caso analizado */}
       {current ? (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>الحالة المحلَّلة</h2>
+          <div className="row" style={{ justifyContent: 'space-between', marginBottom: 4 }}>
+            <h2 style={{ margin: 0 }}>الحالة المحلَّلة</h2>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="no-print"
+              leftIcon={<Printer size={14} aria-hidden="true" />}
+              onClick={() => window.print()}
+            >
+              طبع التخريج
+            </Button>
+          </div>
           <div className="grid g2" style={{ marginBottom: 10 }}>
             <div>
               <div className="mini muted">الإسناد</div>
-              <div className={`pill ${styles['isnadView']}`}>{current.isnad}</div>
+              <div className={styles['isnadView']}>{current.isnad}</div>
             </div>
             <div>
               <div className="mini muted">المتن</div>
-              <div className={`pill ${styles['isnadView']}`}>{current.matn || '—'}</div>
+              <div className={styles['isnadView']}>{current.matn || '—'}</div>
             </div>
           </div>
           <LinksTable links={current.links} onNarratorClick={openNarrator} />

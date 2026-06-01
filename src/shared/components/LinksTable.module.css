@@ -1,43 +1,47 @@
-/* جدول الوصلات — port of css/style.css:222 (.table). */
+/* جدول الوصلات — ruled rows (thin solid rules, tabular index). */
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .table th,
 .table td {
-  border-bottom: 1px dashed #2a335c;
-  padding: 8px 6px;
+  border-bottom: 1px solid var(--rule);
+  padding: var(--space-2) var(--space-2);
   text-align: start;
   vertical-align: top;
 }
 .table th {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 .idx {
   text-align: center;
-  color: var(--muted);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
 }
 .narratorLink {
   cursor: pointer;
-  color: var(--info);
+  color: var(--info-fg);
   background: none;
   border: none;
   padding: 0;
   font: inherit;
+  font-weight: 600;
 }
 .narratorLink:hover {
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .tabaqah {
-  font-size: 10px;
-  border-radius: 4px;
-  padding: 2px 6px;
-  background: #1f2a50;
-  color: var(--muted);
-  border: 1px solid var(--grid);
+  font-family: var(--font-naskh);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
   margin-inline-start: 4px;
 }
 .scroll {

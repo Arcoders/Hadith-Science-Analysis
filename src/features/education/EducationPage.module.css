@@ -14,13 +14,16 @@
   margin-top: 10px;
 }
 .formula {
-  background: #080f20;
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
   margin: 8px 0;
   padding: 8px;
 }
 .formula code {
+  font-family: var(--font-mono);
   font-size: 11px;
-  color: #6aa0ff;
+  color: var(--info-fg);
   direction: ltr;
   display: block;
   white-space: pre-wrap;
@@ -50,7 +53,7 @@
   line-height: 1.8;
 }
 .caseMatn {
-  color: #9fb0d9;
+  color: var(--ink-soft);
   margin-bottom: 6px;
 }
 .loadBtn {

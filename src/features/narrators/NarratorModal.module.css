@@ -1,56 +1,54 @@
+/* راوي ترجمة — biographical entry styling. */
 .header {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 .avatar {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  font-weight: 900;
-  border: 2px solid;
+  font-family: var(--font-naskh);
+  font-size: 22px;
+  font-weight: 700;
+  border: 1.5px solid;
   flex-shrink: 0;
 }
 .avatar.ok {
-  border-color: var(--ok);
-  color: var(--ok);
+  border-color: var(--grade-sahih);
+  color: var(--grade-sahih);
 }
 .avatar.warn {
-  border-color: var(--warn);
-  color: var(--warn);
+  border-color: var(--grade-daif);
+  color: var(--grade-daif);
 }
 .avatar.bad {
-  border-color: var(--bad);
-  color: var(--bad);
+  border-color: var(--grade-mawdu);
+  color: var(--grade-mawdu);
 }
 .title {
   margin: 0 0 6px;
-  font-size: 18px;
+  font-family: var(--font-naskh);
+  font-size: var(--text-lg);
+  font-weight: 700;
 }
 .smallCard {
-  padding: 10px;
+  padding: var(--space-3);
 }
+/* The crit table also carries the global .table class (rules/padding). */
 .critTable {
-  font-size: 12px;
-}
-.critTable td,
-.critTable th {
-  border-bottom: 1px dashed #2a335c;
-  padding: 6px;
-  text-align: start;
-  vertical-align: top;
+  font-size: var(--text-xs);
 }
 .scholar {
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 700;
 }
 .opinion {
-  color: #c0cce8;
+  color: var(--ink-soft);
 }
 .relList {
   margin-top: 4px;

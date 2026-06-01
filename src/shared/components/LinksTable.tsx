@@ -37,7 +37,7 @@ function NarratorName({
           {n.name}
         </button>
       ) : (
-        <span style={{ color: 'var(--info)' }}>{n.name}</span>
+        <span style={{ color: 'var(--info-fg)' }}>{n.name}</span>
       )}
       {tab ? <span className={styles['tabaqah']}>{tab}</span> : null}
     </>

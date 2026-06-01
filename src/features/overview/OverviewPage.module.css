@@ -1,0 +1,120 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Grade distribution */
+.dist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.distRow {
+  display: grid;
+  grid-template-columns: 84px 1fr 28px;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.distLabel {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.distTrack {
+  height: 8px;
+  background: var(--paper-sunken);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.distFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink-muted);
+  transition: width var(--dur-2) var(--ease);
+}
+.distFill[data-tone='ok'] {
+  background: var(--grade-sahih);
+}
+.distFill[data-tone='warn'] {
+  background: var(--grade-daif);
+}
+.distFill[data-tone='bad'] {
+  background: var(--grade-mawdu);
+}
+.distFill[data-tone='info'] {
+  background: var(--accent-2);
+}
+.distCount {
+  text-align: end;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+/* Toolbar (search + filter) in the table header */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-2);
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+}
+.searchBox input {
+  width: 160px;
+  border: none;
+  background: transparent;
+  padding: var(--space-1) 0;
+}
+.searchBox input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.filter {
+  width: auto;
+}
+.isnadCell {
+  display: block;
+  max-width: 46ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 980px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .searchBox input {
+    width: 110px;
+  }
+}

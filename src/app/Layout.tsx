@@ -1,82 +1,98 @@
 /**
- * App shell: sidebar (placeholder until F7) + main panel with TabNav + Outlet.
+ * App shell (SaaS): Topbar + slim AppNav + routed main + contextual InputRail
+ * + CommandPalette. On ≤1024px the nav and rail become drawers.
  *
- * The 6 routes are mounted as children of the Outlet. NavLink resolves the
- * active one automatically — `tabBtnActive` is applied in `className={({isActive})}`.
- *
- * Bracket notation in styles[...] comes from strict TS `noPropertyAccessFromIndexSignature`.
+ * The input rail (analysis tools) shows only on Overview and /measure; the
+ * 6 feature routes render in <main>. ⌘K/Ctrl+K opens the command palette.
  */
-import { NavLink, Outlet } from 'react-router-dom'
-import styles from './Layout.module.css'
-import { ManualAnalysisForm } from '../features/measure/ManualAnalysisForm'
-import { WeightsSliders } from '../features/measure/WeightsSliders'
-import { HistoryPanel } from '../features/measure/HistoryPanel'
-import { NarratorSearch } from '../features/narrators/NarratorSearch'
+import { Suspense, useEffect, useState } from 'react'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Topbar } from './Topbar'
+import { AppNav } from './AppNav'
+import { InputRail } from './InputRail'
+import { CommandPalette } from './CommandPalette'
+import { RAIL_ROUTES } from './navItems'
 import { NarratorModal } from '../features/narrators/NarratorModal'
-import { ApiPanel } from '../features/api/ApiPanel'
-
-interface TabDef {
-  to: string
-  label: string
-  icon: string
-}
-
-const TABS: readonly TabDef[] = [
-  { to: '/measure', label: 'القياس', icon: '📊' },
-  { to: '/chain', label: 'السند', icon: '🔗' },
-  { to: '/narrators', label: 'الرواة', icon: '👥' },
-  { to: '/illal', label: 'العلل', icon: '⚕️' },
-  { to: '/quiz', label: 'الاختبار', icon: '🎓' },
-  { to: '/education', label: 'التعليم', icon: '📖' },
-]
+import styles from './Layout.module.css'
 
 export function Layout() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [navOpen, setNavOpen] = useState(false)
+  const [railOpen, setRailOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+
+  const showRail = RAIL_ROUTES.has(location.pathname)
+  const showHistory = location.pathname === '/measure'
+
+  // ⌘K / Ctrl+K toggles the command palette.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen((o) => !o)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
+  // Close transient drawers when the route changes (standard overlay sync).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close overlays on navigation
+    setNavOpen(false)
+    setRailOpen(false)
+  }, [location.pathname])
+
+  const onNewAnalysis = () => {
+    if (!showRail) {
+      void navigate('/measure')
+      return
+    }
+    setRailOpen(true)
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLTextAreaElement>('textarea[aria-label="نص الإسناد"]')?.focus()
+    })
+  }
+
   return (
-    <div className={styles['layout']}>
+    <div className={styles['app']} data-rail={showRail ? 'true' : 'false'}>
       <a href="#main-content" className="skip-link">
         تخطَّ إلى المحتوى
       </a>
-      <aside className={styles['sidebar']} aria-label="الشريط الجانبي">
-        <h1 className={styles['sidebarTitle']}>
-          🔬 مختبر
-          <br />
-          علم الحديث
-        </h1>
-        <p className={styles['sidebarSubtitle']}>تحليل الأسانيد بمعايير المحدّثين الكلاسيكيين</p>
 
-        <h2>📡 أحاديث حقيقية</h2>
-        <ApiPanel />
+      <Topbar
+        onMenuClick={() => setNavOpen(true)}
+        onSearchClick={() => setPaletteOpen(true)}
+        onNewAnalysis={onNewAnalysis}
+      />
 
-        <h2>✏️ تحليل يدوي</h2>
-        <ManualAnalysisForm />
+      <div className={styles['body']}>
+        <AppNav open={navOpen} onNavigate={() => setNavOpen(false)} />
 
-        <h2>🔍 بحث الرواة</h2>
-        <NarratorSearch />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className={styles['main']}
+          aria-label="المحتوى الرئيسي"
+        >
+          <Suspense
+            fallback={
+              <p className="muted" style={{ textAlign: 'center', padding: 40 }}>
+                <span className="spinner" /> جارٍ التحميل…
+              </p>
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </main>
 
-        <h2>⚖️ أوزان التقييم</h2>
-        <WeightsSliders />
+        {showRail ? (
+          <InputRail showHistory={showHistory} open={railOpen} onClose={() => setRailOpen(false)} />
+        ) : null}
+      </div>
 
-        <h2>📋 السجل الأخير</h2>
-        <HistoryPanel />
-      </aside>
-
-      <main id="main-content" tabIndex={-1} className={styles['main']} aria-label="المحتوى الرئيسي">
-        <nav className={styles['tabNav']} aria-label="تبويبات">
-          {TABS.map((t) => (
-            <NavLink
-              key={t.to}
-              to={t.to}
-              className={({ isActive }) =>
-                isActive ? `${styles['tabBtn']} ${styles['tabBtnActive']}` : styles['tabBtn']
-              }
-            >
-              {t.icon} {t.label}
-            </NavLink>
-          ))}
-        </nav>
-        <Outlet />
-      </main>
-
+      {paletteOpen ? <CommandPalette onClose={() => setPaletteOpen(false)} /> : null}
       <NarratorModal />
     </div>
   )

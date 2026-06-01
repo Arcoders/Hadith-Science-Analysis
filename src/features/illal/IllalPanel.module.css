@@ -31,7 +31,7 @@
 }
 .desc {
   margin: 4px 0;
-  color: #c0cce8;
+  color: var(--ink-soft);
 }
 .remedy {
   margin-top: 6px;
@@ -41,5 +41,5 @@
   padding: 24px;
 }
 .emptyIcon {
-  font-size: 32px;
+  color: var(--grade-sahih);
 }

@@ -1,7 +1,7 @@
-/* المقياس الدائري — port of css/style.css:145 (.score). */
+/* المقياس الدائري — ring arc colored by grade band (var(--ring)). */
 .gauge {
-  width: 140px;
-  height: 140px;
+  width: 148px;
+  height: 148px;
   margin: 0 auto;
   position: relative;
   display: grid;
@@ -12,16 +12,23 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(var(--ok) calc(var(--val) * 1%), #2a2f4e 0);
-  -webkit-mask: radial-gradient(circle 57px at center, transparent 56px, #000 57px);
-  mask: radial-gradient(circle 57px at center, transparent 56px, #000 57px);
+  background: conic-gradient(var(--ring, var(--accent)) calc(var(--val) * 1%), var(--rule) 0);
+  -webkit-mask: radial-gradient(circle 60px at center, transparent 59px, #000 60px);
+  mask: radial-gradient(circle 60px at center, transparent 59px, #000 60px);
+  transition: background var(--dur-2) var(--ease);
 }
 .num {
-  font-size: 30px;
-  font-weight: 900;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
 }
 .cap {
-  font-size: 11px;
-  color: var(--muted);
+  font-family: var(--font-naskh);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
   text-align: center;
+  margin-top: 2px;
 }
