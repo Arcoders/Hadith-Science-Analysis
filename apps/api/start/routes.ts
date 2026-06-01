@@ -13,6 +13,7 @@ import { buildOpenApiDocument } from '@sona/contracts'
 
 const AnalyzeController = () => import('#modules/analysis/analyze_controller')
 const AnalysesController = () => import('#modules/analysis/analyses_controller')
+const MultiChainController = () => import('#modules/analysis/multichain_controller')
 const DatasetsController = () => import('#modules/analysis/datasets_controller')
 const CollectionsController = () => import('#modules/catalog/collections_controller')
 const HadithsController = () => import('#modules/catalog/hadiths_controller')
@@ -40,6 +41,10 @@ router
     router.get('/datasets/current', [DatasetsController, 'current'])
     router.get('/analyses/:id', [AnalysesController, 'show']).use(middleware.auth())
     router.post('/analyses/:id/reproduce', [AnalysesController, 'reproduce']).use(middleware.auth())
+    router.get('/multichain/:id', [MultiChainController, 'show']).use(middleware.auth())
+    router
+      .post('/multichain/:id/reproduce', [MultiChainController, 'reproduce'])
+      .use(middleware.auth())
     router.get('/collections', [CollectionsController, 'index'])
     router.get('/collections/:slug/hadiths/:number', [HadithsController, 'show'])
     router.get('/search/hadiths', [SearchController, 'hadiths'])

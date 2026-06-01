@@ -4,7 +4,12 @@ import {
   analyzeMultiRequestSchema,
   zodIssuesToDetails,
 } from '@sona/contracts'
-import { analyze, analyzeMulti, persistAnalysis } from '#modules/analysis/analysis_service'
+import {
+  analyze,
+  analyzeMulti,
+  persistAnalysis,
+  persistMultiChain,
+} from '#modules/analysis/analysis_service'
 
 /**
  * POST /api/v1/analyze — runs the isnād/matn analysis server-side via the
@@ -49,7 +54,7 @@ export default class AnalyzeController {
    * engine elevates a ضعيف to «حسن لغيره» when independent corroborators support
    * it. Stateless (not persisted).
    */
-  async multi({ request, response }: HttpContext) {
+  async multi({ request, response, auth }: HttpContext) {
     const parsed = analyzeMultiRequestSchema.safeParse(request.body())
     if (!parsed.success) {
       return response.status(422).send({
@@ -66,6 +71,16 @@ export default class AnalyzeController {
       isnad: c.isnad.trim(),
       matn: (c.matn ?? '').trim(),
     }))
-    return response.ok(await analyzeMulti(inputs))
+    const result = await analyzeMulti(inputs)
+
+    // Optional auth: persist + return multiChainId only for an authenticated user.
+    const guard = auth.use('api')
+    let multiChainId: number | undefined
+    if (await guard.check()) {
+      const stored = await persistMultiChain(result, inputs, guard.user!.id)
+      multiChainId = stored.id
+    }
+
+    return response.ok({ ...result, multiChainId })
   }
 }
