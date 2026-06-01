@@ -35,9 +35,23 @@ export default class NarratorsController {
     }
 
     const { q, page = 1, limit = 20 } = parsed.data
-    const query = Narrator.query().orderBy('layer').orderBy('name')
-    if (q && q.trim().length > 0) {
-      query.whereILike('name_norm', `%${normName(q)}%`)
+    const query = Narrator.query()
+    const qNorm = q?.trim() ? normName(q) : ''
+
+    if (qNorm) {
+      // OCR-tolerant fuzzy search (plan §2.5b): substring OR trigram similarity
+      // (idx_narrators_name_trgm), ranked by closeness. `name_norm` is normalized
+      // by the same engine normalizer as the query (ADR-013).
+      query
+        .where((b) => {
+          b.whereILike('name_norm', `%${qNorm}%`).orWhereRaw('similarity(name_norm, ?) > 0.25', [
+            qNorm,
+          ])
+        })
+        .orderByRaw('similarity(name_norm, ?) DESC', [qNorm])
+        .orderBy('layer', 'asc')
+    } else {
+      query.orderBy('layer').orderBy('name')
     }
 
     return response.ok(await query.paginate(page, limit))
