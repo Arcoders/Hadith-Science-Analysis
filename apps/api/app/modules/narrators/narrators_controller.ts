@@ -2,6 +2,9 @@ import type { HttpContext } from '@adonisjs/core/http'
 import { narratorsQuerySchema, narratorUpdateSchema, zodIssuesToDetails } from '@sona/contracts'
 import db from '@adonisjs/lucid/services/db'
 import Narrator from '#models/narrator'
+import NarratorCritique from '#models/narrator_critique'
+import NarratorSourceModel from '#models/narrator_source'
+import NarratorRelation from '#models/narrator_relation'
 import { applyNarratorEdit, validateMergedNarrator } from '#modules/narrators/narrator_editor'
 import { normName } from '@sona/engine'
 
@@ -43,6 +46,40 @@ export default class NarratorsController {
       })
     }
     return response.ok(narrator)
+  }
+
+  /** GET /api/v1/narrators/:id/critiques — جرح وتعديل (normalized table, §3). */
+  async critiques({ params, response }: HttpContext) {
+    const rows = await NarratorCritique.query()
+      .where('narratorId', params.id)
+      .orderBy('position', 'asc')
+    return response.ok(rows)
+  }
+
+  /** GET /api/v1/narrators/:id/sources — academic provenance (normalized table, §3.4). */
+  async sources({ params, response }: HttpContext) {
+    const rows = await NarratorSourceModel.query()
+      .where('narratorId', params.id)
+      .orderBy('position', 'asc')
+    return response.ok(rows)
+  }
+
+  /**
+   * GET /api/v1/narrators/:id/relations?direction=teacher|student — the شيخ/تلميذ
+   * graph edges with their resolution (plan §3.3). Resolved edges preload the
+   * related narrator's id/name/layer.
+   */
+  async relations({ params, request, response }: HttpContext) {
+    const direction = request.qs().direction
+    const query = NarratorRelation.query()
+      .where('narratorId', params.id)
+      .preload('relatedNarrator', (b) => b.select('id', 'name', 'layer'))
+      .orderBy('direction', 'asc')
+      .orderBy('id', 'asc')
+    if (direction === 'teacher' || direction === 'student') {
+      query.where('direction', direction)
+    }
+    return response.ok(await query)
   }
 
   /**

@@ -32,6 +32,9 @@ router
     router.get('/collections/:slug/hadiths/:number', [HadithsController, 'show'])
     router.get('/narrators', [NarratorsController, 'index'])
     router.get('/narrators/:id', [NarratorsController, 'show'])
+    router.get('/narrators/:id/critiques', [NarratorsController, 'critiques'])
+    router.get('/narrators/:id/sources', [NarratorsController, 'sources'])
+    router.get('/narrators/:id/relations', [NarratorsController, 'relations'])
     router
       .patch('/narrators/:id', [NarratorsController, 'update'])
       .use([middleware.auth(), middleware.permission({ permissions: ['narrator.update'] })])
