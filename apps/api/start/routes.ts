@@ -12,6 +12,8 @@ import { middleware } from '#start/kernel'
 import { buildOpenApiDocument } from '@sona/contracts'
 
 const AnalyzeController = () => import('#modules/analysis/analyze_controller')
+const AnalysesController = () => import('#modules/analysis/analyses_controller')
+const DatasetsController = () => import('#modules/analysis/datasets_controller')
 const CollectionsController = () => import('#modules/catalog/collections_controller')
 const HadithsController = () => import('#modules/catalog/hadiths_controller')
 const NarratorsController = () => import('#modules/narrators/narrators_controller')
@@ -31,6 +33,11 @@ router
   .group(() => {
     router.get('/openapi.json', async () => buildOpenApiDocument())
     router.post('/analyze', [AnalyzeController, 'handle'])
+
+    // Reproducibility contract (plan §6.1): persisted analyses + dataset version.
+    router.get('/datasets/current', [DatasetsController, 'current'])
+    router.get('/analyses/:id', [AnalysesController, 'show']).use(middleware.auth())
+    router.post('/analyses/:id/reproduce', [AnalysesController, 'reproduce']).use(middleware.auth())
     router.get('/collections', [CollectionsController, 'index'])
     router.get('/collections/:slug/hadiths/:number', [HadithsController, 'show'])
     router.get('/search/hadiths', [SearchController, 'hadiths'])

@@ -1,16 +1,18 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { analyzeRequestSchema, zodIssuesToDetails } from '@sona/contracts'
-import { analyze } from '#modules/analysis/analysis_service'
+import { analyze, persistAnalysis } from '#modules/analysis/analysis_service'
 
 /**
  * POST /api/v1/analyze — runs the isnād/matn analysis server-side via the
- * shared `@sona/engine` (Postgres-backed narrator source).
+ * shared `@sona/engine` (Postgres-backed narrator source). When the request is
+ * authenticated, the verdict is **persisted** with its reproducibility trio
+ * (§6.1) and the new `analysisId` is returned; anonymous calls are not stored.
  *
  * Validation uses the `@sona/contracts` Zod schema — the single source of truth
  * shared with the OpenAPI doc and the future typed client (ADR-012).
  */
 export default class AnalyzeController {
-  async handle({ request, response }: HttpContext) {
+  async handle({ request, response, auth }: HttpContext) {
     const parsed = analyzeRequestSchema.safeParse(request.body())
     if (!parsed.success) {
       return response.status(422).send({
@@ -25,6 +27,16 @@ export default class AnalyzeController {
 
     const isnad = parsed.data.isnad.trim()
     const matn = (parsed.data.matn ?? '').trim()
-    return response.ok(await analyze({ isnad, matn }))
+    const result = await analyze({ isnad, matn })
+
+    // Optional auth on a public route: persist only for an authenticated user.
+    const guard = auth.use('api')
+    let analysisId: number | undefined
+    if (await guard.check()) {
+      const stored = await persistAnalysis(result, guard.user!.id)
+      analysisId = stored.id
+    }
+
+    return response.ok({ ...result, analysisId })
   }
 }

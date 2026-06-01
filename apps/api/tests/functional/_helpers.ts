@@ -1,12 +1,15 @@
 import type { ApiClient } from '@japa/api-client'
 import db from '@adonisjs/lucid/services/db'
-import { normName, normText } from '@sona/engine'
+import { normName, normText, DEFAULT_PROFILE } from '@sona/engine'
 import Permission from '#models/permission'
 import Role from '#models/role'
 import User from '#models/user'
 import Narrator from '#models/narrator'
 import Collection from '#models/collection'
 import Hadith from '#models/hadith'
+import DatasetVersion from '#models/dataset_version'
+import CalibrationProfile from '#models/calibration_profile'
+import { ENGINE_VERSION } from '#modules/analysis/versioning'
 
 /**
  * Shared fixtures for the functional suite (plan §9, ADR-009: real Postgres, no
@@ -69,8 +72,26 @@ export async function seedRbac(): Promise<void> {
   }
 }
 
-/** Tables truncated between tests; auth (users/roles/permissions) is preserved. */
+/** Idempotent reference data for the reproducibility contract (§6.1). */
+export async function seedAnalysisRefs(): Promise<void> {
+  await DatasetVersion.updateOrCreate(
+    { versionLabel: 'v1.0' },
+    { snapshotMetadata: { note: 'test corpus' } }
+  )
+  await CalibrationProfile.updateOrCreate(
+    { name: 'default' },
+    {
+      weights: DEFAULT_PROFILE.weights,
+      thresholds: DEFAULT_PROFILE.thresholds,
+      engineVersion: ENGINE_VERSION,
+      isDefault: true,
+    }
+  )
+}
+
+/** Tables truncated between tests; auth + reference data (calibration/dataset) preserved. */
 const DOMAIN_TABLES = [
+  'analyses',
   'audit_logs',
   'entity_versions',
   'change_proposals',
