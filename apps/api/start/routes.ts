@@ -8,12 +8,15 @@
 */
 
 import router from '@adonisjs/core/services/router'
+import { middleware } from '#start/kernel'
 import { buildOpenApiDocument } from '@sona/contracts'
 
 const AnalyzeController = () => import('#modules/analysis/analyze_controller')
 const CollectionsController = () => import('#modules/catalog/collections_controller')
 const HadithsController = () => import('#modules/catalog/hadiths_controller')
 const NarratorsController = () => import('#modules/narrators/narrators_controller')
+const AuthController = () => import('#modules/iam/auth_controller')
+const AdminController = () => import('#modules/iam/admin_controller')
 
 router.get('/', async () => {
   return { service: 'sona-api', status: 'ok' }
@@ -27,5 +30,15 @@ router
     router.get('/collections/:slug/hadiths/:number', [HadithsController, 'show'])
     router.get('/narrators', [NarratorsController, 'index'])
     router.get('/narrators/:id', [NarratorsController, 'show'])
+
+    // Auth (plan §7)
+    router.post('/auth/login', [AuthController, 'login'])
+    router.get('/auth/me', [AuthController, 'me']).use(middleware.auth())
+    router.post('/auth/logout', [AuthController, 'logout']).use(middleware.auth())
+
+    // Admin — RBAC-gated (auth + permission)
+    router
+      .get('/admin/ping', [AdminController, 'ping'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['user.manage'] })])
   })
   .prefix('/api/v1')

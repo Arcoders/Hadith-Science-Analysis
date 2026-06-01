@@ -15,6 +15,13 @@ export const analyzeRequestSchema = z.object({
 })
 export type AnalyzeRequest = z.infer<typeof analyzeRequestSchema>
 
+/** POST /api/v1/auth/login — request body. */
+export const loginRequestSchema = z.object({
+  email: z.email('Email inválido.'),
+  password: z.string().min(1, 'La contraseña es obligatoria.'),
+})
+export type LoginRequest = z.infer<typeof loginRequestSchema>
+
 /** GET /api/v1/narrators — query params. */
 export const narratorsQuerySchema = z.object({
   q: z.string().optional(),
@@ -26,6 +33,7 @@ export type NarratorsQuery = z.infer<typeof narratorsQuerySchema>
 /** Stable error-code enum used across the API. */
 export const errorCodeSchema = z.enum([
   'VALIDATION_ERROR',
+  'UNAUTHENTICATED',
   'NOT_FOUND',
   'FORBIDDEN',
   'CONFLICT',
