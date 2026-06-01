@@ -68,6 +68,12 @@ export const proposalCreateSchema = z
   .strict()
 export type ProposalCreate = z.infer<typeof proposalCreateSchema>
 
+/** POST /api/v1/relations/:id/resolve — confirm (accept) or reject a fuzzy suggestion (§3.7). */
+export const relationResolveSchema = z
+  .object({ accept: z.boolean(), note: z.string().min(1).max(500).optional() })
+  .strict()
+export type RelationResolve = z.infer<typeof relationResolveSchema>
+
 /** POST /api/v1/proposals/:id/{approve,reject} — reviewer's optional note. */
 export const proposalReviewSchema = z
   .object({ note: z.string().min(1).max(500).optional() })

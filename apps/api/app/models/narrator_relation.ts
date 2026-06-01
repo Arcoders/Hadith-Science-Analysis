@@ -32,7 +32,13 @@ export default class NarratorRelation extends BaseModel {
   declare confidence: number
 
   @column()
-  declare resolutionStatus: 'resolved' | 'unresolved'
+  declare resolutionStatus: 'resolved' | 'unresolved' | 'suggested'
+
+  @column()
+  declare resolutionMethod: 'exact' | 'fuzzy' | 'manual' | null
+
+  @belongsTo(() => Narrator, { foreignKey: 'narratorId' })
+  declare narrator: BelongsTo<typeof Narrator>
 
   @belongsTo(() => Narrator, { foreignKey: 'relatedNarratorId' })
   declare relatedNarrator: BelongsTo<typeof Narrator>

@@ -19,6 +19,7 @@ const AuthController = () => import('#modules/iam/auth_controller')
 const AdminController = () => import('#modules/iam/admin_controller')
 const AuditController = () => import('#modules/audit/audit_controller')
 const ProposalsController = () => import('#modules/editorial/proposals_controller')
+const RelationsController = () => import('#modules/editorial/relations_controller')
 const SearchController = () => import('#modules/search/search_controller')
 
 router.get('/', async () => {
@@ -57,6 +58,14 @@ router
       .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
     router
       .post('/proposals/:id/reject', [ProposalsController, 'reject'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
+
+    // Fuzzy relation resolution review (plan §3.7)
+    router
+      .get('/relations/suggestions', [RelationsController, 'suggestions'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
+    router
+      .post('/relations/:id/resolve', [RelationsController, 'resolve'])
       .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
 
     // Auth (plan §7)
