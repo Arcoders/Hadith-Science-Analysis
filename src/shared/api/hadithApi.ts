@@ -58,6 +58,32 @@ async function fetchJson(url: string, retries = 2): Promise<RawHadithResponse> {
   throw lastErr instanceof Error ? lastErr : new Error('fetch failed')
 }
 
+/**
+ * Base URL of the platform's own API (apps/api). When configured (VITE_API_URL),
+ * the client serves hadiths from the OWN corpus and only falls back to the
+ * external API for not-yet-harvested ones — the strangler migration (plan §8.7).
+ */
+const OWN_API_BASE = import.meta.env.VITE_API_URL
+
+/**
+ * Best-effort fetch from our own API. Our endpoint already returns the processed
+ * `HadithResult` (isnād/متن split server-side via the shared engine), so no
+ * client-side parsing is needed. Returns `null` when the hadith isn't harvested
+ * yet (404) or the own API is unavailable, so the caller falls back to the
+ * external source.
+ */
+async function fetchFromOwnApi(collection: string, number: number): Promise<HadithResult | null> {
+  try {
+    const r = await fetch(`${OWN_API_BASE}/api/v1/collections/${collection}/hadiths/${number}`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!r.ok) return null
+    return (await r.json()) as HadithResult
+  } catch {
+    return null
+  }
+}
+
 export function cleanArabicText(t: string | undefined): string {
   return (t || '')
     .replace(/<[^>]+>/g, ' ')
@@ -78,6 +104,12 @@ export function listCollections(): CollectionMeta[] {
 
 /** Fetches a hadith by collection + number. Port of api.js:50. */
 export async function fetchHadith(collection: string, number: number): Promise<HadithResult> {
+  // Prefer the platform's own corpus when configured; fall back to the external
+  // API for hadiths not yet harvested (strangler migration, plan §8.7).
+  if (OWN_API_BASE) {
+    const owned = await fetchFromOwnApi(collection, number)
+    if (owned) return owned
+  }
   const url = `${HADITH_API_BASE}/books/${collection}/${number}`
   const data = await fetchJson(url)
   const arab = cleanArabicText(
