@@ -1,6 +1,10 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import { analyzeRequestSchema, zodIssuesToDetails } from '@sona/contracts'
-import { analyze, persistAnalysis } from '#modules/analysis/analysis_service'
+import {
+  analyzeRequestSchema,
+  analyzeMultiRequestSchema,
+  zodIssuesToDetails,
+} from '@sona/contracts'
+import { analyze, analyzeMulti, persistAnalysis } from '#modules/analysis/analysis_service'
 
 /**
  * POST /api/v1/analyze — runs the isnād/matn analysis server-side via the
@@ -38,5 +42,30 @@ export default class AnalyzeController {
     }
 
     return response.ok({ ...result, analysisId })
+  }
+
+  /**
+   * POST /api/v1/analyze/multi — متابعات/شواهد across several طرق (plan §6.1). The
+   * engine elevates a ضعيف to «حسن لغيره» when independent corroborators support
+   * it. Stateless (not persisted).
+   */
+  async multi({ request, response }: HttpContext) {
+    const parsed = analyzeMultiRequestSchema.safeParse(request.body())
+    if (!parsed.success) {
+      return response.status(422).send({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Solicitud inválida.',
+          details: zodIssuesToDetails(parsed.error),
+          requestId: request.id(),
+        },
+      })
+    }
+
+    const inputs = parsed.data.chains.map((c) => ({
+      isnad: c.isnad.trim(),
+      matn: (c.matn ?? '').trim(),
+    }))
+    return response.ok(await analyzeMulti(inputs))
   }
 }

@@ -15,6 +15,24 @@ export const analyzeRequestSchema = z.object({
 })
 export type AnalyzeRequest = z.infer<typeof analyzeRequestSchema>
 
+/**
+ * POST /api/v1/analyze/multi — متابعات/شواهد over several طرق (plan §6.1). Each
+ * chain is an isnād (+ optional متن); the engine picks the strongest as primary
+ * and weighs the others as corroborators. Bounded to protect the CPU (§10.3).
+ */
+export const analyzeMultiRequestSchema = z.object({
+  chains: z
+    .array(
+      z.object({
+        isnad: z.string().min(1, 'El campo «isnad» es obligatorio.'),
+        matn: z.string().optional(),
+      }),
+    )
+    .min(1, 'Se requiere al menos un إسناد.')
+    .max(20, 'Máximo 20 طرق por petición.'),
+})
+export type AnalyzeMultiRequest = z.infer<typeof analyzeMultiRequestSchema>
+
 /** POST /api/v1/auth/login — request body. */
 export const loginRequestSchema = z.object({
   email: z.email('Email inválido.'),

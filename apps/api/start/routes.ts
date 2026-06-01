@@ -34,6 +34,7 @@ router
   .group(() => {
     router.get('/openapi.json', async () => buildOpenApiDocument())
     router.post('/analyze', [AnalyzeController, 'handle'])
+    router.post('/analyze/multi', [AnalyzeController, 'multi'])
 
     // Reproducibility contract (plan §6.1): persisted analyses + dataset version.
     router.get('/datasets/current', [DatasetsController, 'current'])

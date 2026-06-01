@@ -11,8 +11,10 @@
 import {
   Engine,
   analyzeHadith,
+  analyzeMultiChain,
   type AnalysisInput,
   type AnalysisResult,
+  type MultiChainResult,
   type CalibrationProfile as EngineProfile,
   type HadithGrade,
   type NarratorRecord,
@@ -37,6 +39,11 @@ async function getEngine(): Promise<Engine> {
 
 export async function analyze(input: AnalysisInput): Promise<AnalysisResult> {
   return analyzeHadith(await getEngine(), input)
+}
+
+/** متابعات/شواهد across several طرق (plan §6.1) — corroboration, not persisted. */
+export async function analyzeMulti(inputs: readonly AnalysisInput[]): Promise<MultiChainResult> {
+  return analyzeMultiChain(await getEngine(), inputs)
 }
 
 /**
