@@ -5,7 +5,12 @@ console.log('Total emitted:', db.length)
 
 // Name length distribution
 const buckets: Record<string, number> = {
-  '0-10': 0, '11-20': 0, '21-30': 0, '31-50': 0, '51-80': 0, '81+': 0,
+  '0-10': 0,
+  '11-20': 0,
+  '21-30': 0,
+  '31-50': 0,
+  '51-80': 0,
+  '81+': 0,
 }
 for (const n of db) {
   const len = n.name.length
@@ -22,9 +27,13 @@ console.log('\nName length distribution:', buckets)
 const noFamilyMarker = db.filter(
   (n) => !n.name.includes('بن') && !n.name.includes('أبو') && !n.name.includes('أم '),
 )
-console.log(`\nNames WITHOUT بن / أبو / أم: ${noFamilyMarker.length} (${((noFamilyMarker.length / db.length) * 100).toFixed(1)}%)`)
+console.log(
+  `\nNames WITHOUT بن / أبو / أم: ${noFamilyMarker.length} (${((noFamilyMarker.length / db.length) * 100).toFixed(1)}%)`,
+)
 console.log('Sample (first 8):')
-noFamilyMarker.slice(0, 8).forEach((n, i) => console.log(`  ${i + 1}. [${n.layer}] ${n.name.slice(0, 100)}`))
+noFamilyMarker
+  .slice(0, 8)
+  .forEach((n, i) => console.log(`  ${i + 1}. [${n.layer}] ${n.name.slice(0, 100)}`))
 
 // Very short names (< 8 chars)
 const tooShort = db.filter((n) => n.name.length < 8)

@@ -9,7 +9,10 @@ for (const n of db) counts.set(n.name, (counts.get(n.name) ?? 0) + 1)
 const collisions = [...counts.entries()].filter(([, c]) => c > 1)
 console.log('Unique names:', counts.size)
 console.log('Duplicated names:', collisions.length)
-console.log('Total duplicate rows:', collisions.reduce((s, [, c]) => s + (c - 1), 0))
+console.log(
+  'Total duplicate rows:',
+  collisions.reduce((s, [, c]) => s + (c - 1), 0),
+)
 
 console.log('\nTop 10 by collision count:')
 collisions

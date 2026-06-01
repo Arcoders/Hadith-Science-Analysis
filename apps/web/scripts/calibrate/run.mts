@@ -20,17 +20,16 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type {
-  CalibrationProfile,
-  HadithGrade,
-} from '../../src/engine/index.ts'
+import type { CalibrationProfile, HadithGrade } from '../../src/engine/index.ts'
 import { DEFAULT_PROFILE, NARRATORS_DB } from '../../src/engine/index.ts'
 import { GOLDEN_DATASET, type GoldenCase } from '../../src/data/golden/index.ts'
 import { evaluateProfile, precomputeCases } from './objective.mts'
 import { anneal, DEFAULT_CONFIG } from './anneal.mts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const ROOT = resolve(__dirname, '../..')
+// Repo root, four levels up from apps/web/scripts/calibrate/ — calibration
+// writes to the shared engine package + the repo-level data workspace.
+const ROOT = resolve(__dirname, '../../../..')
 const OUT_TS = resolve(ROOT, 'packages/engine/src/constants.calibrated.ts')
 const OUT_REPORT = resolve(ROOT, 'data/intermediate/calibrate-report.json')
 
@@ -84,29 +83,36 @@ console.log('')
 const initialTrain = evaluateProfile(trainPC, DEFAULT_PROFILE)
 const initialHoldout = evaluateProfile(holdoutPC, DEFAULT_PROFILE)
 console.log('Default profile:')
-console.log(`  train  → weightedF1=${initialTrain.metrics.weightedF1.toFixed(3)}  acc=${initialTrain.metrics.accuracy.toFixed(3)}  violations=${initialTrain.metrics.violations}  score=${initialTrain.score.toFixed(1)}`)
-console.log(`  holdout→ weightedF1=${initialHoldout.metrics.weightedF1.toFixed(3)}  acc=${initialHoldout.metrics.accuracy.toFixed(3)}  violations=${initialHoldout.metrics.violations}  score=${initialHoldout.score.toFixed(1)}`)
+console.log(
+  `  train  → weightedF1=${initialTrain.metrics.weightedF1.toFixed(3)}  acc=${initialTrain.metrics.accuracy.toFixed(3)}  violations=${initialTrain.metrics.violations}  score=${initialTrain.score.toFixed(1)}`,
+)
+console.log(
+  `  holdout→ weightedF1=${initialHoldout.metrics.weightedF1.toFixed(3)}  acc=${initialHoldout.metrics.accuracy.toFixed(3)}  violations=${initialHoldout.metrics.violations}  score=${initialHoldout.score.toFixed(1)}`,
+)
 console.log('')
 
 // Anneal over the precomputed training set
 console.log(`Annealing (${DEFAULT_CONFIG.iterations} iters, seed=${DEFAULT_CONFIG.seed})...`)
 const t0 = Date.now()
-const result = anneal(
-  DEFAULT_PROFILE,
-  (p) => evaluateProfile(trainPC, p),
-)
+const result = anneal(DEFAULT_PROFILE, (p) => evaluateProfile(trainPC, p))
 const elapsed = ((Date.now() - t0) / 1000).toFixed(1)
 console.log(`Done in ${elapsed}s · ${result.acceptances} acceptances / ${result.iterations} iters`)
 console.log(`  initial score: ${result.initialScore.toFixed(1)}`)
-console.log(`  best score:    ${result.bestScore.toFixed(1)}  (Δ ${(result.bestScore - result.initialScore).toFixed(1)})`)
+console.log(
+  `  best score:    ${result.bestScore.toFixed(1)}  (Δ ${(result.bestScore - result.initialScore).toFixed(1)})`,
+)
 console.log('')
 
 // Evaluate best profile on hold-out
 const bestTrain = evaluateProfile(trainPC, result.best)
 const bestHoldout = evaluateProfile(holdoutPC, result.best)
 console.log('Best profile (post-anneal):')
-console.log(`  train  → weightedF1=${bestTrain.metrics.weightedF1.toFixed(3)}  acc=${bestTrain.metrics.accuracy.toFixed(3)}  violations=${bestTrain.metrics.violations}  score=${bestTrain.score.toFixed(1)}`)
-console.log(`  holdout→ weightedF1=${bestHoldout.metrics.weightedF1.toFixed(3)}  acc=${bestHoldout.metrics.accuracy.toFixed(3)}  violations=${bestHoldout.metrics.violations}  score=${bestHoldout.score.toFixed(1)}`)
+console.log(
+  `  train  → weightedF1=${bestTrain.metrics.weightedF1.toFixed(3)}  acc=${bestTrain.metrics.accuracy.toFixed(3)}  violations=${bestTrain.metrics.violations}  score=${bestTrain.score.toFixed(1)}`,
+)
+console.log(
+  `  holdout→ weightedF1=${bestHoldout.metrics.weightedF1.toFixed(3)}  acc=${bestHoldout.metrics.accuracy.toFixed(3)}  violations=${bestHoldout.metrics.violations}  score=${bestHoldout.score.toFixed(1)}`,
+)
 console.log('')
 
 // Delta vs default
@@ -115,8 +121,14 @@ function fmtDelta(before: number, after: number): string {
   const sign = d > 0 ? '+' : ''
   return `${sign}${d.toFixed(3)}`
 }
-console.log('Delta train  weightedF1:', fmtDelta(initialTrain.metrics.weightedF1, bestTrain.metrics.weightedF1))
-console.log('Delta holdout weightedF1:', fmtDelta(initialHoldout.metrics.weightedF1, bestHoldout.metrics.weightedF1))
+console.log(
+  'Delta train  weightedF1:',
+  fmtDelta(initialTrain.metrics.weightedF1, bestTrain.metrics.weightedF1),
+)
+console.log(
+  'Delta holdout weightedF1:',
+  fmtDelta(initialHoldout.metrics.weightedF1, bestHoldout.metrics.weightedF1),
+)
 const overfitGap = bestTrain.metrics.weightedF1 - bestHoldout.metrics.weightedF1
 console.log(`Overfit gap (train - holdout): ${overfitGap.toFixed(3)}`)
 console.log('')
@@ -182,8 +194,14 @@ const report = {
     profile: result.best,
     score: result.bestScore,
     acceptances: result.acceptances,
-    train: { metrics: stripEvals(bestTrain.metrics), perCaseEvaluations: bestTrain.metrics.evaluations },
-    holdout: { metrics: stripEvals(bestHoldout.metrics), perCaseEvaluations: bestHoldout.metrics.evaluations },
+    train: {
+      metrics: stripEvals(bestTrain.metrics),
+      perCaseEvaluations: bestTrain.metrics.evaluations,
+    },
+    holdout: {
+      metrics: stripEvals(bestHoldout.metrics),
+      perCaseEvaluations: bestHoldout.metrics.evaluations,
+    },
   },
   delta: {
     train_weightedF1: bestTrain.metrics.weightedF1 - initialTrain.metrics.weightedF1,
@@ -199,7 +217,9 @@ console.log(`✓ Report: ${OUT_REPORT}`)
 // Per-class summary (best on combined)
 const combined = evaluateProfile(combinedPC, result.best)
 console.log('\nBest profile on ALL 22 cases (train+holdout):')
-console.log(`  weightedF1=${combined.metrics.weightedF1.toFixed(3)}  acc=${combined.metrics.accuracy.toFixed(3)}  violations=${combined.metrics.violations}`)
+console.log(
+  `  weightedF1=${combined.metrics.weightedF1.toFixed(3)}  acc=${combined.metrics.accuracy.toFixed(3)}  violations=${combined.metrics.violations}`,
+)
 const grades: HadithGrade[] = ['صحيح', 'حسن', 'حسن لغيره', 'ضعيف', 'ضعيف جداً', 'موضوع']
 console.log('  per-class F1:')
 for (const g of grades) {

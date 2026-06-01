@@ -7,9 +7,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@sona/engine': path.resolve(__dirname, './packages/engine/src/index.ts'),
-      '@sona/narrator-data': path.resolve(__dirname, './packages/narrator-data/src/index.ts'),
-      '@sona/domain-types': path.resolve(__dirname, './packages/domain-types/src/index.ts'),
+      '@sona/engine': path.resolve(__dirname, '../../packages/engine/src/index.ts'),
+      '@sona/narrator-data': path.resolve(__dirname, '../../packages/narrator-data/src/index.ts'),
+      '@sona/domain-types': path.resolve(__dirname, '../../packages/domain-types/src/index.ts'),
     },
   },
   test: {
@@ -19,8 +19,7 @@ export default defineConfig({
     css: false,
     // Los specs de Playwright (tests/e2e/**) usan su propio runner; vitest no
     // debe colectarlos — su `test.describe` lanza fuera del contexto de PW.
-    // apps/** tiene su propio runner (Japa, Postgres real) — fuera del vitest del web.
-    exclude: [...configDefaults.exclude, 'tests/e2e/**', 'apps/**', 'packages/**'],
+    exclude: [...configDefaults.exclude, 'tests/e2e/**'],
     // Varios tests de integración corren el matcher completo (bestNarratorMatch
     // sobre ~3.3k narradores con jaro-winkler ≈ 2.5s por análisis). Las pruebas
     // del store hacen 2 análisis encadenados → headroom necesario. F-perf
@@ -29,9 +28,11 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'json'],
-      include: ['src/engine/**/*.ts', 'src/features/**/*.{ts,tsx}'],
+      // The engine now lives in @sona/engine (../../packages/engine); the web's
+      // suite exercises it through the alias, so coverage is attributed there.
+      include: ['../../packages/engine/src/**/*.ts', 'src/features/**/*.{ts,tsx}'],
       thresholds: {
-        'src/engine/**/*.ts': {
+        '../../packages/engine/src/**/*.ts': {
           lines: 85,
           functions: 85,
           branches: 80,

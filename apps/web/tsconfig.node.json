@@ -23,9 +23,9 @@
 
     "paths": {
       "@/*": ["./src/*"],
-      "@sona/engine": ["./packages/engine/src/index.ts"],
-      "@sona/narrator-data": ["./packages/narrator-data/src/index.ts"],
-      "@sona/domain-types": ["./packages/domain-types/src/index.ts"]
+      "@sona/engine": ["../../packages/engine/src/index.ts"],
+      "@sona/narrator-data": ["../../packages/narrator-data/src/index.ts"],
+      "@sona/domain-types": ["../../packages/domain-types/src/index.ts"]
     },
     "resolveJsonModule": true
   },
@@ -34,9 +34,6 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "scripts/**/*.ts",
-    "scripts/**/*.mts",
-    "packages/engine/src",
-    "packages/narrator-data/src",
-    "packages/domain-types/src"
+    "scripts/**/*.mts"
   ]
 }

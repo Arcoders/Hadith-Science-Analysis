@@ -25,10 +25,13 @@ import { classifyRecords } from './validate.mts'
 import { emitShards } from './emit.mts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const ROOT = resolve(__dirname, '../..')
-const INPUT = resolve(ROOT, 'data/raw/taqrib-tahdhib.txt')
-const OUT_TS = resolve(ROOT, 'src/data/narrators/taqrib')
-const OUT_REPORT_DIR = resolve(ROOT, 'data/intermediate')
+// The raw input + intermediate report live in the repo-level data/ workspace;
+// the generated narrator corpus is committed under the web app's src/.
+const REPO_ROOT = resolve(__dirname, '../../../..')
+const WEB_ROOT = resolve(__dirname, '../..')
+const INPUT = resolve(REPO_ROOT, 'data/raw/taqrib-tahdhib.txt')
+const OUT_TS = resolve(WEB_ROOT, 'src/data/narrators/taqrib')
+const OUT_REPORT_DIR = resolve(REPO_ROOT, 'data/intermediate')
 const OUT_REPORT = resolve(OUT_REPORT_DIR, 'taqrib-report.json')
 
 function fail(msg: string): never {

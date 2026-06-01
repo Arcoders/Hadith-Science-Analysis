@@ -50,15 +50,21 @@ function gaussian(rng: () => number): number {
 }
 
 // ─── Valid ranges for each parameter ─────────────────────────────────────
-interface ParamRange { lo: number; hi: number }
-const THRESHOLD_RANGES: Record<keyof Pick<ClassifyThresholds, 'sahih' | 'hasan' | 'hasanLighairih' | 'daif' | 'daifJiddan'>, ParamRange> = {
+interface ParamRange {
+  lo: number
+  hi: number
+}
+const THRESHOLD_RANGES: Record<
+  keyof Pick<ClassifyThresholds, 'sahih' | 'hasan' | 'hasanLighairih' | 'daif' | 'daifJiddan'>,
+  ParamRange
+> = {
   sahih: { lo: 70, hi: 95 },
   hasan: { lo: 55, hi: 80 },
   hasanLighairih: { lo: 40, hi: 70 },
   daif: { lo: 25, hi: 55 },
   daifJiddan: { lo: 10, hi: 35 },
 }
-const WEIGHT_RANGE: ParamRange = { lo: 0.05, hi: 0.50 }
+const WEIGHT_RANGE: ParamRange = { lo: 0.05, hi: 0.5 }
 
 function clamp(v: number, range: ParamRange): number {
   return Math.max(range.lo, Math.min(range.hi, v))
@@ -76,8 +82,11 @@ function normalizeWeights(w: Weights): Weights {
   const s = clamped.w1 + clamped.w2 + clamped.w3 + clamped.w4 + clamped.w5
   if (s === 0) return DEFAULT_PROFILE.weights
   return {
-    w1: clamped.w1 / s, w2: clamped.w2 / s, w3: clamped.w3 / s,
-    w4: clamped.w4 / s, w5: clamped.w5 / s,
+    w1: clamped.w1 / s,
+    w2: clamped.w2 / s,
+    w3: clamped.w3 / s,
+    w4: clamped.w4 / s,
+    w5: clamped.w5 / s,
   }
 }
 
@@ -85,11 +94,18 @@ function normalizeWeights(w: Weights): Weights {
 function enforceThresholdsOrder(t: ClassifyThresholds): ClassifyThresholds {
   const sahih = clamp(t.sahih, THRESHOLD_RANGES.sahih)
   const hasan = Math.min(clamp(t.hasan, THRESHOLD_RANGES.hasan), sahih - 1)
-  const hasanLighairih = Math.min(clamp(t.hasanLighairih, THRESHOLD_RANGES.hasanLighairih), hasan - 1)
+  const hasanLighairih = Math.min(
+    clamp(t.hasanLighairih, THRESHOLD_RANGES.hasanLighairih),
+    hasan - 1,
+  )
   const daif = Math.min(clamp(t.daif, THRESHOLD_RANGES.daif), hasanLighairih - 1)
   const daifJiddan = Math.min(clamp(t.daifJiddan, THRESHOLD_RANGES.daifJiddan), daif - 1)
   return {
-    sahih, hasan, hasanLighairih, daif, daifJiddan,
+    sahih,
+    hasan,
+    hasanLighairih,
+    daif,
+    daifJiddan,
     rijalFloor: t.rijalFloor,
     meetFloor: t.meetFloor,
     rijalHasanFloor: t.rijalHasanFloor,
@@ -99,7 +115,11 @@ function enforceThresholdsOrder(t: ClassifyThresholds): ClassifyThresholds {
 /**
  * Generates a neighbor: perturbs ONE parameter with gaussian(0, stepSize × range).
  */
-function neighbor(profile: CalibrationProfile, rng: () => number, stepSize: number): CalibrationProfile {
+function neighbor(
+  profile: CalibrationProfile,
+  rng: () => number,
+  stepSize: number,
+): CalibrationProfile {
   // 10 dims: 5 thresholds + 5 weights. Each with equal probability.
   const dim = Math.floor(rng() * 10)
 
@@ -150,7 +170,11 @@ export function anneal(
   const cfg: AnnealConfig = { ...DEFAULT_CONFIG, ...config }
   const rng = mulberry32(cfg.seed)
 
-  let current = { ...initial, thresholds: enforceThresholdsOrder(initial.thresholds), weights: normalizeWeights(initial.weights) }
+  let current = {
+    ...initial,
+    thresholds: enforceThresholdsOrder(initial.thresholds),
+    weights: normalizeWeights(initial.weights),
+  }
   let currentScore = evaluate(current).score
   let best = current
   let bestScore = currentScore

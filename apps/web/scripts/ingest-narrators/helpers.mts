@@ -8,10 +8,26 @@
 
 /** Map of Arabic-Indic and extended-Hindi digits to Western. */
 const DIGIT_MAP: Record<string, string> = {
-  '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
-  '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
-  '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
-  '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+  '٠': '0',
+  '١': '1',
+  '٢': '2',
+  '٣': '3',
+  '٤': '4',
+  '٥': '5',
+  '٦': '6',
+  '٧': '7',
+  '٨': '8',
+  '٩': '9',
+  '۰': '0',
+  '۱': '1',
+  '۲': '2',
+  '۳': '3',
+  '۴': '4',
+  '۵': '5',
+  '۶': '6',
+  '۷': '7',
+  '۸': '8',
+  '۹': '9',
 }
 
 export function normalizeDigits(s: string): string {
@@ -60,15 +76,15 @@ export function hasArabic(s: string): boolean {
  * so that the extractors and the matcher work.
  */
 const URDU_TO_ARABIC: Record<string, string> = {
-  'ی': 'ي',
-  'ک': 'ك',
-  'ھ': 'ه',
-  'ں': 'ن',
-  'ٱ': 'ا',
-  'پ': 'ب',
-  'چ': 'ج',
-  'ژ': 'ز',
-  'گ': 'ك',
+  ی: 'ي',
+  ک: 'ك',
+  ھ: 'ه',
+  ں: 'ن',
+  ٱ: 'ا',
+  پ: 'ب',
+  چ: 'ج',
+  ژ: 'ز',
+  گ: 'ك',
 }
 
 export function normalizeArabicScript(s: string): string {

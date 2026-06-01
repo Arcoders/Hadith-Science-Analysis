@@ -14,7 +14,8 @@ import { ENGINE, parseIsnad, type HadithGrade } from '../../src/engine/index.ts'
 import { GOLDEN_DATASET, type GoldenCase } from '../../src/data/golden/index.ts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const OUT_PATH = resolve(__dirname, '../../CALIBRATION.md')
+// CALIBRATION.md lives at the repo root (four levels up from this script).
+const OUT_PATH = resolve(__dirname, '../../../../CALIBRATION.md')
 
 interface CaseResult {
   case: GoldenCase
@@ -43,8 +44,7 @@ function runOne(c: GoldenCase): CaseResult {
     actualGrade: grade,
     actualIllalTypes: illalTypes,
     gradeMatches: grade === c.expectedGrade,
-    scoreInRange:
-      score >= c.expectedScoreRange[0] && score <= c.expectedScoreRange[1],
+    scoreInRange: score >= c.expectedScoreRange[0] && score <= c.expectedScoreRange[1],
     expectedIllalFound: expectedFound,
     expectedIllalTotal: c.expectedIllal.length,
   }
@@ -54,7 +54,11 @@ const results = GOLDEN_DATASET.map(runOne)
 
 // ─── Per-category aggregates ─────────────────────────────────────────────
 const grades: HadithGrade[] = ['صحيح', 'حسن', 'حسن لغيره', 'ضعيف', 'ضعيف جداً', 'موضوع']
-interface GradeStats { total: number; correct: number; scoreInRange: number }
+interface GradeStats {
+  total: number
+  correct: number
+  scoreInRange: number
+}
 const perGrade = new Map<HadithGrade, GradeStats>()
 for (const g of grades) perGrade.set(g, { total: 0, correct: 0, scoreInRange: 0 })
 
@@ -110,8 +114,12 @@ lines.push('')
 lines.push('| Metric | Value |')
 lines.push('|---|---|')
 lines.push(`| Cases evaluated | ${results.length} |`)
-lines.push(`| Grade exact-match | ${fmtPct(totalCorrect, results.length)} (${totalCorrect}/${results.length}) |`)
-lines.push(`| Score in expected range | ${fmtPct(totalInRange, results.length)} (${totalInRange}/${results.length}) |`)
+lines.push(
+  `| Grade exact-match | ${fmtPct(totalCorrect, results.length)} (${totalCorrect}/${results.length}) |`,
+)
+lines.push(
+  `| Score in expected range | ${fmtPct(totalInRange, results.length)} (${totalInRange}/${results.length}) |`,
+)
 lines.push(
   `| Illal recall (expected illal found) | ${illalRecall == null ? '—' : (illalRecall * 100).toFixed(1) + '%'} (${totalFoundIllal}/${totalExpectedIllal}) |`,
 )
@@ -132,8 +140,7 @@ lines.push('### Confusion matrix (rows = expected, cols = actual)')
 lines.push('')
 const presentGrades = grades.filter(
   (g) =>
-    grades.some((x) => (confusion.get(g)?.get(x) ?? 0) > 0) ||
-    (perGrade.get(g)?.total ?? 0) > 0,
+    grades.some((x) => (confusion.get(g)?.get(x) ?? 0) > 0) || (perGrade.get(g)?.total ?? 0) > 0,
 )
 lines.push('| | ' + presentGrades.join(' | ') + ' |')
 lines.push('|---|' + presentGrades.map(() => '---:').join('|') + '|')
@@ -192,17 +199,17 @@ if (existing.includes(beforeMarker) && existing.includes(afterMarker)) {
   const tail = existing.slice(existing.indexOf(afterMarker))
   writeFileSync(OUT_PATH, `${head}\n${lines.join('\n')}\n${tail}`, 'utf-8')
 } else {
-  writeFileSync(
-    OUT_PATH,
-    `${beforeMarker}\n${lines.join('\n')}\n${afterMarker}\n`,
-    'utf-8',
-  )
+  writeFileSync(OUT_PATH, `${beforeMarker}\n${lines.join('\n')}\n${afterMarker}\n`, 'utf-8')
 }
 
 console.log(`✓ wrote baseline to ${OUT_PATH}`)
 console.log(`  cases:               ${results.length}`)
-console.log(`  grade match:         ${totalCorrect}/${results.length} (${((totalCorrect / results.length) * 100).toFixed(1)}%)`)
-console.log(`  score in range:      ${totalInRange}/${results.length} (${((totalInRange / results.length) * 100).toFixed(1)}%)`)
+console.log(
+  `  grade match:         ${totalCorrect}/${results.length} (${((totalCorrect / results.length) * 100).toFixed(1)}%)`,
+)
+console.log(
+  `  score in range:      ${totalInRange}/${results.length} (${((totalInRange / results.length) * 100).toFixed(1)}%)`,
+)
 console.log(
   `  illal recall:        ${totalFoundIllal}/${totalExpectedIllal}` +
     (illalRecall == null ? '' : ` (${(illalRecall * 100).toFixed(1)}%)`),

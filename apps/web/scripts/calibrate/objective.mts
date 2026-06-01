@@ -28,12 +28,15 @@ import { Engine, parseIsnad } from '../../src/engine/index.ts'
 import type { GoldenCase } from '../../src/data/golden/index.ts'
 
 const GRADES_ORDER: readonly HadithGrade[] = [
-  'صحيح', 'حسن', 'حسن لغيره', 'ضعيف', 'ضعيف جداً', 'موضوع',
+  'صحيح',
+  'حسن',
+  'حسن لغيره',
+  'ضعيف',
+  'ضعيف جداً',
+  'موضوع',
 ]
 
-const FORBIDDEN_FOR_MAWDU = new Set<HadithGrade>([
-  'صحيح', 'حسن', 'حسن لغيره',
-])
+const FORBIDDEN_FOR_MAWDU = new Set<HadithGrade>(['صحيح', 'حسن', 'حسن لغيره'])
 
 export interface CaseEvaluation {
   expected: HadithGrade
@@ -96,7 +99,8 @@ function evaluatePrecomputed(
   const evals: CaseEvaluation[] = []
   for (const c of cases) {
     const b = c.breakdown
-    const raw = w1 * b.meet + w2 * b.rijalScore + w3 * b.isnadIntegrity + w4 * b.mScore + w5 * b.extras
+    const raw =
+      w1 * b.meet + w2 * b.rijalScore + w3 * b.isnadIntegrity + w4 * b.mScore + w5 * b.extras
     const score = Math.round(100 * Math.min(1, Math.max(0, raw)))
     let actual: HadithGrade
     if (score >= t.sahih && b.rijalScore >= t.rijalFloor && b.meet >= t.meetFloor) actual = 'صحيح'
@@ -123,7 +127,10 @@ function computeF1Metrics(evaluations: readonly CaseEvaluation[]): {
   const fn = new Map<HadithGrade, number>()
   const support = new Map<HadithGrade, number>()
   for (const g of GRADES_ORDER) {
-    tp.set(g, 0); fp.set(g, 0); fn.set(g, 0); support.set(g, 0)
+    tp.set(g, 0)
+    fp.set(g, 0)
+    fn.set(g, 0)
+    support.set(g, 0)
   }
 
   let correct = 0
@@ -143,7 +150,9 @@ function computeF1Metrics(evaluations: readonly CaseEvaluation[]): {
   let totalSupport = 0
   let weightedF1 = 0
   for (const g of GRADES_ORDER) {
-    const t = tp.get(g)!, f = fp.get(g)!, n = fn.get(g)!
+    const t = tp.get(g)!,
+      f = fp.get(g)!,
+      n = fn.get(g)!
     const precision = t + f > 0 ? t / (t + f) : 0
     const recall = t + n > 0 ? t / (t + n) : 0
     const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0

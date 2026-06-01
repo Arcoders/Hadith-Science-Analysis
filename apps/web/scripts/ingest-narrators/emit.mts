@@ -117,7 +117,10 @@ function cleanOutDir(outDir: string): void {
   }
 }
 
-export function emitShards(records: IntermediateRecord[], options: EmitOptions): { layers: number[]; total: number } {
+export function emitShards(
+  records: IntermediateRecord[],
+  options: EmitOptions,
+): { layers: number[]; total: number } {
   mkdirSync(options.outDir, { recursive: true })
   cleanOutDir(options.outDir)
 

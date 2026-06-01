@@ -102,7 +102,8 @@ function segmentNarrative(cleaned: string): { entry: number; text: string }[] {
   const segments: { entry: number; text: string }[] = []
   let counter = 0
 
-  const layerHint = /من (?:الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الاولى|الاولي)|صحابي|كبار التابعين|أوساط التابعين|صغار التابعين|كبار أتباع التابعين|أتباع التابعين/
+  const layerHint =
+    /من (?:الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الاولى|الاولي)|صحابي|كبار التابعين|أوساط التابعين|صغار التابعين|كبار أتباع التابعين|أتباع التابعين/
   const gradeHint = /ثقة|صدوق|ضعيف|متروك|مجهول|مقبول|لين|كذاب|وضاع|منكر/
   const deathHint = /مات سنة|توفي سنة|توفي |\bت\s*\d+/
   const sectionHeader = /^(?:ذكر من اسمه|باب |حرف )/
@@ -113,8 +114,7 @@ function segmentNarrative(cleaned: string): { entry: number; text: string }[] {
     if (block.length > 800) continue // paragraphs too long = multi-entry or intro
     if (sectionHeader.test(block)) continue
     if (continuationStart.test(block)) continue
-    const hasIndicator =
-      layerHint.test(block) || gradeHint.test(block) || deathHint.test(block)
+    const hasIndicator = layerHint.test(block) || gradeHint.test(block) || deathHint.test(block)
     if (!hasIndicator) continue
     counter++
     segments.push({ entry: counter, text: block })
