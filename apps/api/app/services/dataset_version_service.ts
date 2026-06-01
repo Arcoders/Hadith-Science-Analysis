@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon'
 import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
+import { invalidateEngineCache } from '#modules/analysis/analysis_service'
 
 export interface BumpParams {
   entityType: string
@@ -34,6 +35,12 @@ class DatasetVersionService {
       }),
       created_at: DateTime.now().toSQL(),
     })
+
+    // The corpus changed → drop the cached engine once the change is durable, so
+    // the next analysis reflects it (avoids serving a stale verdict). After-commit
+    // (not in-tx) so a concurrent read can't re-cache pre-commit data.
+    trx.after('commit', () => invalidateEngineCache())
+
     return versionLabel
   }
 }

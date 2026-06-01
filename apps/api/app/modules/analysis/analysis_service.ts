@@ -7,6 +7,10 @@
  * and cached; the default-profile engine has immutable weights, so one shared
  * instance is safe across requests. Reproduction builds a throwaway engine with
  * the stored profile (plan §1.2.1 / §6.1) — never mutating the shared one.
+ *
+ * Cache coherence: editorial mutations call `invalidateEngineCache()` (after the
+ * transaction commits, via DatasetVersionService), so the next analysis reloads
+ * the updated corpus instead of serving a stale verdict.
  */
 import {
   Engine,
@@ -38,6 +42,16 @@ let defaultEngine: Engine | null = null
 async function getEngine(): Promise<Engine> {
   if (!defaultEngine) defaultEngine = new Engine(await getRecords())
   return defaultEngine
+}
+
+/**
+ * Drops the cached corpus + default engine so the next analysis reloads from the
+ * (mutated) database. Called after an editorial corpus change commits. Cheap:
+ * the reload happens lazily on the next `getEngine()`/`getRecords()`.
+ */
+export function invalidateEngineCache(): void {
+  recordsPromise = null
+  defaultEngine = null
 }
 
 export async function analyze(input: AnalysisInput): Promise<AnalysisResult> {

@@ -12,8 +12,26 @@ import {
 /**
  * Editorial corpus versioning (plan §6.1 / DoD Fase 2): an approved/audited
  * corpus mutation inserts a new dataset_versions row, so fresh analyses pin the
- * updated corpus while older analyses keep their original version.
+ * updated corpus while older analyses keep their original version — and the
+ * cached engine is invalidated so the next analysis reflects the change.
  */
+const ISNAD_WITH = (name: string) => `حدثنا ${name} عن نافع عن ابن عمر`
+
+/** gradeText of the matched (known) narrator whose name contains `part`, in the result. */
+function matchedGrade(
+  body: { links: { student: any; teacher: any }[] },
+  part: string
+): string | null {
+  for (const link of body.links) {
+    for (const n of [link.student, link.teacher]) {
+      if (n && typeof n.name === 'string' && n.name.includes(part) && !n.__unknown) {
+        return n.gradeText as string
+      }
+    }
+  }
+  return null
+}
+
 test.group('Editorial corpus versioning', (group) => {
   group.setup(async () => {
     await resetDomain()
@@ -78,5 +96,35 @@ test.group('Editorial corpus versioning', (group) => {
 
     const current = await client.get('/api/v1/datasets/current')
     assert.equal(current.body().versionLabel, 'v1.1')
+  })
+
+  test('editing a narrator invalidates the engine cache (analysis reflects it)', async ({
+    client,
+    assert,
+  }) => {
+    const token = await loginAs(client, USERS.editor)
+    const narrator = await createNarrator({
+      name: 'محمد بن الاختبار',
+      gradeText: 'ثقة',
+      gradeValue: 0.9,
+    })
+    const isnad = ISNAD_WITH('محمد بن الاختبار')
+
+    // Prime: this PATCH's after-commit invalidation forces the next analysis to
+    // load the corpus with our narrator, regardless of any earlier cached state.
+    await client
+      .patch(`/api/v1/narrators/${narrator.id}`)
+      .json({ city: 'المدينة', reason: 'prime' })
+      .bearerToken(token)
+    const before = await client.post('/api/v1/analyze').json({ isnad }).bearerToken(token)
+    assert.equal(matchedGrade(before.body(), 'محمد بن الاختبار'), 'ثقة')
+
+    // Edit a field the analysis echoes; the next analysis must reflect it.
+    await client
+      .patch(`/api/v1/narrators/${narrator.id}`)
+      .json({ gradeText: 'ضعيف جداً', reason: 'tahqiq' })
+      .bearerToken(token)
+    const after = await client.post('/api/v1/analyze').json({ isnad }).bearerToken(token)
+    assert.equal(matchedGrade(after.body(), 'محمد بن الاختبار'), 'ضعيف جداً')
   })
 })
