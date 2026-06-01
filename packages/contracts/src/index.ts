@@ -31,27 +31,48 @@ export const narratorsQuerySchema = z.object({
 export type NarratorsQuery = z.infer<typeof narratorsQuerySchema>
 
 /**
- * PATCH /api/v1/narrators/:id — editorial edit of the academic/biographical
- * scalars (plan §3.1). `reason` is the editorial justification recorded in the
- * audit log. `.strict()`: unknown fields are rejected (edits must be explicit).
+ * Editable narrator fields — the academic/biographical scalars (plan §3.1).
+ * Shared by the direct edit (PATCH) and the editorial proposal payload, so both
+ * paths validate identical rules. `.strict()`: unknown fields are rejected.
  * Cross-field invariants (e.g. death ≥ birth) are enforced on the merged entity
  * in the domain layer, not here.
  */
+const narratorEditFields = {
+  gradeText: z.string().min(1).optional(),
+  gradeValue: z.number().min(0).max(1).optional(),
+  birth: z.number().int().nullable().optional(),
+  death: z.number().int().nullable().optional(),
+  city: z.string().min(1).nullable().optional(),
+  narratorType: z.string().min(1).nullable().optional(),
+  mudallis: z.boolean().optional(),
+  tadlisLevel: z.number().int().min(0).optional(),
+  ikhtilat: z.number().int().nullable().optional(),
+}
+
+export const narratorEditFieldsSchema = z.object(narratorEditFields).strict()
+export type NarratorEditFields = z.infer<typeof narratorEditFieldsSchema>
+
+/** PATCH /api/v1/narrators/:id — direct edit; `reason` is recorded in the audit log. */
 export const narratorUpdateSchema = z
-  .object({
-    gradeText: z.string().min(1).optional(),
-    gradeValue: z.number().min(0).max(1).optional(),
-    birth: z.number().int().nullable().optional(),
-    death: z.number().int().nullable().optional(),
-    city: z.string().min(1).nullable().optional(),
-    narratorType: z.string().min(1).nullable().optional(),
-    mudallis: z.boolean().optional(),
-    tadlisLevel: z.number().int().min(0).optional(),
-    ikhtilat: z.number().int().nullable().optional(),
-    reason: z.string().min(1).max(500).optional(),
-  })
+  .object({ ...narratorEditFields, reason: z.string().min(1).max(500).optional() })
   .strict()
 export type NarratorUpdate = z.infer<typeof narratorUpdateSchema>
+
+/**
+ * POST /api/v1/narrators/:id/proposals — propose an edit for review (editorial
+ * workflow, plan §3.6). The payload carries the same editable fields; `reason`
+ * is the author's justification.
+ */
+export const proposalCreateSchema = z
+  .object({ payload: narratorEditFieldsSchema, reason: z.string().min(1).max(500).optional() })
+  .strict()
+export type ProposalCreate = z.infer<typeof proposalCreateSchema>
+
+/** POST /api/v1/proposals/:id/{approve,reject} — reviewer's optional note. */
+export const proposalReviewSchema = z
+  .object({ note: z.string().min(1).max(500).optional() })
+  .strict()
+export type ProposalReview = z.infer<typeof proposalReviewSchema>
 
 /** Stable error-code enum used across the API. */
 export const errorCodeSchema = z.enum([

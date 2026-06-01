@@ -18,6 +18,7 @@ const NarratorsController = () => import('#modules/narrators/narrators_controlle
 const AuthController = () => import('#modules/iam/auth_controller')
 const AdminController = () => import('#modules/iam/admin_controller')
 const AuditController = () => import('#modules/audit/audit_controller')
+const ProposalsController = () => import('#modules/editorial/proposals_controller')
 
 router.get('/', async () => {
   return { service: 'sona-api', status: 'ok' }
@@ -34,6 +35,23 @@ router
     router
       .patch('/narrators/:id', [NarratorsController, 'update'])
       .use([middleware.auth(), middleware.permission({ permissions: ['narrator.update'] })])
+
+    // Editorial workflow (plan §3.6): propose (contributor) → review/approve (editor)
+    router
+      .post('/narrators/:id/proposals', [ProposalsController, 'create'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.create'] })])
+    router
+      .get('/proposals', [ProposalsController, 'index'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
+    router
+      .get('/proposals/:id', [ProposalsController, 'show'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
+    router
+      .post('/proposals/:id/approve', [ProposalsController, 'approve'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
+    router
+      .post('/proposals/:id/reject', [ProposalsController, 'reject'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['proposal.approve'] })])
 
     // Auth (plan §7)
     router.post('/auth/login', [AuthController, 'login'])

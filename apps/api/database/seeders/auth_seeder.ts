@@ -8,9 +8,11 @@ import User from '#models/user'
  * maps, and two demo users (admin + viewer) so the gate can be verified both
  * ways. Idempotent — upserts by slug/email and re-syncs the pivots.
  *
- * Dev credentials (local only; change in any real deployment):
- *   admin@sona.local  / secret123   (role: admin → can hit /admin/*)
- *   viewer@sona.local / secret123   (role: viewer → denied on /admin/*)
+ * Dev credentials (local only; change in any real deployment) — all / secret123:
+ *   admin@sona.local        (admin   → everything, incl. /admin/*)
+ *   editor@sona.local        (editor  → review/approve proposals, audit.read)
+ *   contributor@sona.local   (contrib → propose edits; cannot approve)
+ *   viewer@sona.local        (viewer  → read-only)
  */
 const PERMISSIONS: Record<string, string> = {
   'narrator.create': 'Crear narradores',
@@ -71,5 +73,18 @@ export default class extends BaseSeeder {
       { fullName: 'Viewer SONA', password: 'secret123', isActive: true }
     )
     await viewer.related('roles').sync([roleBySlug.get('viewer')!.id])
+
+    // Editorial demo users — separation of duties (proposes vs approves).
+    const contributor = await User.updateOrCreate(
+      { email: 'contributor@sona.local' },
+      { fullName: 'Contributor SONA', password: 'secret123', isActive: true }
+    )
+    await contributor.related('roles').sync([roleBySlug.get('contributor')!.id])
+
+    const editor = await User.updateOrCreate(
+      { email: 'editor@sona.local' },
+      { fullName: 'Editor SONA', password: 'secret123', isActive: true }
+    )
+    await editor.related('roles').sync([roleBySlug.get('editor')!.id])
   }
 }

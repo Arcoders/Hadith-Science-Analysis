@@ -2,7 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import { narratorsQuerySchema, narratorUpdateSchema, zodIssuesToDetails } from '@sona/contracts'
 import db from '@adonisjs/lucid/services/db'
 import Narrator from '#models/narrator'
-import auditService from '#services/audit_service'
+import { applyNarratorEdit, validateMergedNarrator } from '#modules/narrators/narrator_editor'
 import { normName } from '@sona/engine'
 
 /**
@@ -83,38 +83,32 @@ export default class NarratorsController {
       })
     }
 
-    const before = narrator.serialize()
-    narrator.merge(fields)
-
-    // Domain invariant (plan §3.1): a death year cannot precede a birth year.
-    if (narrator.birth !== null && narrator.death !== null && narrator.death < narrator.birth) {
+    // Domain invariant (plan §3.1), checked on the merged entity before applying.
+    const invalid = validateMergedNarrator(narrator, fields)
+    if (invalid) {
       return response.status(422).send({
         error: {
           code: 'VALIDATION_ERROR',
           message: 'La fecha de fallecimiento no puede ser anterior al nacimiento.',
-          details: [{ path: 'death', issue: 'death must be ≥ birth' }],
+          details: [invalid],
           requestId: request.id(),
         },
       })
     }
 
-    const actorId = auth.getUserOrFail().id
-    await db.transaction(async (trx) => {
-      narrator.useTransaction(trx)
-      await narrator.save()
-      await auditService.record({
-        actorId,
-        action: 'narrator.update',
-        entityType: 'narrator',
-        entityId: String(narrator.id),
-        before,
-        after: narrator.serialize(),
-        reason: reason ?? null,
-        ip: request.ip(),
-        userAgent: request.header('user-agent') ?? null,
-        trx,
-      })
-    })
+    await db.transaction((trx) =>
+      applyNarratorEdit(
+        narrator,
+        fields,
+        {
+          actorId: auth.getUserOrFail().id,
+          reason,
+          ip: request.ip(),
+          userAgent: request.header('user-agent') ?? null,
+        },
+        trx
+      )
+    )
 
     return response.ok(narrator.serialize())
   }
