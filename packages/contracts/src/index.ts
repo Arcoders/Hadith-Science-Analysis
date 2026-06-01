@@ -30,6 +30,29 @@ export const narratorsQuerySchema = z.object({
 })
 export type NarratorsQuery = z.infer<typeof narratorsQuerySchema>
 
+/**
+ * PATCH /api/v1/narrators/:id — editorial edit of the academic/biographical
+ * scalars (plan §3.1). `reason` is the editorial justification recorded in the
+ * audit log. `.strict()`: unknown fields are rejected (edits must be explicit).
+ * Cross-field invariants (e.g. death ≥ birth) are enforced on the merged entity
+ * in the domain layer, not here.
+ */
+export const narratorUpdateSchema = z
+  .object({
+    gradeText: z.string().min(1).optional(),
+    gradeValue: z.number().min(0).max(1).optional(),
+    birth: z.number().int().nullable().optional(),
+    death: z.number().int().nullable().optional(),
+    city: z.string().min(1).nullable().optional(),
+    narratorType: z.string().min(1).nullable().optional(),
+    mudallis: z.boolean().optional(),
+    tadlisLevel: z.number().int().min(0).optional(),
+    ikhtilat: z.number().int().nullable().optional(),
+    reason: z.string().min(1).max(500).optional(),
+  })
+  .strict()
+export type NarratorUpdate = z.infer<typeof narratorUpdateSchema>
+
 /** Stable error-code enum used across the API. */
 export const errorCodeSchema = z.enum([
   'VALIDATION_ERROR',

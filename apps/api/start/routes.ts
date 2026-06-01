@@ -17,6 +17,7 @@ const HadithsController = () => import('#modules/catalog/hadiths_controller')
 const NarratorsController = () => import('#modules/narrators/narrators_controller')
 const AuthController = () => import('#modules/iam/auth_controller')
 const AdminController = () => import('#modules/iam/admin_controller')
+const AuditController = () => import('#modules/audit/audit_controller')
 
 router.get('/', async () => {
   return { service: 'sona-api', status: 'ok' }
@@ -30,6 +31,9 @@ router
     router.get('/collections/:slug/hadiths/:number', [HadithsController, 'show'])
     router.get('/narrators', [NarratorsController, 'index'])
     router.get('/narrators/:id', [NarratorsController, 'show'])
+    router
+      .patch('/narrators/:id', [NarratorsController, 'update'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['narrator.update'] })])
 
     // Auth (plan §7)
     router.post('/auth/login', [AuthController, 'login'])
@@ -40,5 +44,8 @@ router
     router
       .get('/admin/ping', [AdminController, 'ping'])
       .use([middleware.auth(), middleware.permission({ permissions: ['user.manage'] })])
+    router
+      .get('/admin/audit', [AuditController, 'index'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['audit.read'] })])
   })
   .prefix('/api/v1')
