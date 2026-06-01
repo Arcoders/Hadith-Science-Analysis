@@ -1,0 +1,26 @@
+{
+  "name": "@sona/narrator-data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@sona/domain-types": "file:../domain-types"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0"
+  }
+}

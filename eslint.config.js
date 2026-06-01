@@ -7,7 +7,19 @@ import prettier from 'eslint-config-prettier'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results', 'node_modules']),
+  globalIgnores([
+    'dist',
+    'build',
+    'coverage',
+    'playwright-report',
+    'test-results',
+    'node_modules',
+    // apps/* and packages/* are separate units linted by their own tooling;
+    // the root config lints the web app. (Engine/types are covered by their
+    // own typecheck + the full vitest suite.)
+    'apps',
+    'packages',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

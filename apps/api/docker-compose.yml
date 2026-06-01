@@ -1,0 +1,19 @@
+# Local Postgres for apps/api. Brings up the DB that matches apps/api/.env
+# (host :5433, sona/sona/sona). Usage:
+#   docker compose up -d postgres
+#   node ace migration:run && node ace db:seed
+services:
+  postgres:
+    image: postgres:16
+    container_name: sona-pg
+    environment:
+      POSTGRES_USER: sona
+      POSTGRES_PASSWORD: sona
+      POSTGRES_DB: sona
+    ports:
+      - '5433:5432'
+    volumes:
+      - sona-pg-data:/var/lib/postgresql/data
+
+volumes:
+  sona-pg-data:

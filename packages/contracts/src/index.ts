@@ -1,0 +1,80 @@
+import { z, type ZodError } from 'zod'
+
+/**
+ * @sona/contracts — the SINGLE SOURCE OF TRUTH for the API's request/response
+ * shapes (ADR-012). The server validates with these Zod schemas, the OpenAPI
+ * doc is generated from them (zod 4 native JSON Schema), and the typed client
+ * will be generated from the same place. No duplicated validation rules.
+ */
+
+/** POST /api/v1/analyze — request body. */
+export const analyzeRequestSchema = z.object({
+  isnad: z.string().min(1, 'El campo «isnad» es obligatorio.'),
+  matn: z.string().optional(),
+  profileId: z.string().min(1).optional(),
+})
+export type AnalyzeRequest = z.infer<typeof analyzeRequestSchema>
+
+/** GET /api/v1/narrators — query params. */
+export const narratorsQuerySchema = z.object({
+  q: z.string().optional(),
+  page: z.coerce.number().int().min(1).optional(),
+  limit: z.coerce.number().int().min(1).max(100).optional(),
+})
+export type NarratorsQuery = z.infer<typeof narratorsQuerySchema>
+
+/** Stable error-code enum used across the API. */
+export const errorCodeSchema = z.enum([
+  'VALIDATION_ERROR',
+  'NOT_FOUND',
+  'FORBIDDEN',
+  'CONFLICT',
+  'RATE_LIMITED',
+  'INTERNAL',
+])
+export type ErrorCode = z.infer<typeof errorCodeSchema>
+
+/** Standard error envelope returned by every endpoint on failure. */
+export const errorEnvelopeSchema = z.object({
+  error: z.object({
+    code: errorCodeSchema,
+    message: z.string(),
+    details: z.array(z.object({ path: z.string(), issue: z.string() })).optional(),
+    requestId: z.string().optional(),
+  }),
+})
+export type ErrorEnvelope = z.infer<typeof errorEnvelopeSchema>
+
+/** Maps a Zod validation error into the standard `details` array. */
+export function zodIssuesToDetails(error: ZodError): { path: string; issue: string }[] {
+  return error.issues.map((i) => ({ path: i.path.join('.') || '(root)', issue: i.message }))
+}
+
+/**
+ * Minimal OpenAPI 3.1 document generated from the Zod contracts via zod 4's
+ * native `z.toJSONSchema`. Expanded endpoint-by-endpoint as the API grows.
+ */
+export function buildOpenApiDocument() {
+  return {
+    openapi: '3.1.0',
+    info: { title: 'SONA API', version: '1.0.0', description: 'مختبر تحليل الأسانيد — API' },
+    paths: {
+      '/api/v1/analyze': {
+        post: {
+          summary: 'Analiza un isnād + متن y devuelve درجة/رتبة/علل',
+          requestBody: {
+            required: true,
+            content: { 'application/json': { schema: z.toJSONSchema(analyzeRequestSchema) } },
+          },
+          responses: {
+            '200': { description: 'AnalysisResult' },
+            '422': {
+              description: 'Validation error',
+              content: { 'application/json': { schema: z.toJSONSchema(errorEnvelopeSchema) } },
+            },
+          },
+        },
+      },
+    },
+  }
+}

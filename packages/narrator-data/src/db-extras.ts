@@ -1,0 +1,245 @@
+/**
+ * Narrators added in F4+ — hand-curated with mandatory `sources`.
+ *
+ * Criteria for adding an entry here:
+ *   1. Explicit citation in `sources` of at least ONE classical work (تقريب التهذيب
+ *      / الكاشف / تهذيب التهذيب / الجرح والتعديل / ميزان الاعتدال / سير أعلام النبلاء).
+ *   2. Consistent mandatory fields (birth < death, layer fits the period).
+ *   3. `gradeText` must be in GRADE_MAP OR include a justified `gradeValue`.
+ *   4. Explicit teachers/students when known — improves meetingProbability.
+ *
+ * The initial-priority entries (F4 minimal viable) were chosen to cover direct
+ * gaps in the F3 baseline (in particular real-bukhari-1).
+ *
+ * Main sources by convention:
+ *   - تقريب التهذيب لابن حجر العسقلاني (~8,827 ترجمة)
+ *   - الكاشف للذهبي (~7,000 ترجمة)
+ *   - تهذيب التهذيب لابن حجر (critiques and رواية detail)
+ *   - سير أعلام النبلاء للذهبي (extended biography)
+ */
+import type { NarratorRecord } from '@sona/domain-types'
+
+export const NARRATORS_DB_EXTRAS: NarratorRecord[] = [
+  {
+    name: 'عبد الله بن الزبير الحميدي',
+    aliases: ['الحميدي', 'الحميدي عبد الله بن الزبير'],
+    layer: 10,
+    birth: 170,
+    death: 219,
+    city: 'مكة',
+    rihla: ['اليمن', 'البصرة', 'الكوفة'],
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: null,
+    gradeText: 'ثقة حافظ',
+    gradeValue: 0.97,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة حافظ فقيه أجل أصحاب ابن عيينة', grade: 0.97 },
+      { scholar: 'البخاري', opinion: 'هو إمام في الحديث', grade: 0.96 },
+      { scholar: 'الإجماع', opinion: 'ثقة حافظ شيخ البخاري', grade: 0.97 },
+    ],
+    teachers: ['سفيان بن عيينة', 'الشافعي', 'وكيع بن الجراح'],
+    students: ['محمد بن إسماعيل البخاري', 'أبو زرعة الرازي', 'يعقوب الفسوي'],
+    sources: [
+      {
+        work: 'taqrib',
+        entry: 3328,
+        note: 'الترجمة: عبد الله بن الزبير بن عيسى القرشي الأسدي الحميدي',
+      },
+      { work: 'kashif', volume: 1, page: 562 },
+      { work: 'tahdhib', volume: 5, page: 215 },
+    ],
+    narratorType: 'later',
+  },
+  {
+    name: 'سفيان بن عيينة',
+    aliases: ['ابن عيينة', 'سفيان بن عيينة الهلالي'],
+    layer: 6,
+    birth: 107,
+    death: 198,
+    city: 'مكة',
+    rihla: ['الكوفة', 'البصرة'],
+    mudallis: true,
+    tadlisLevel: 1,
+    ikhtilat: null,
+    gradeText: 'ثقة حافظ',
+    gradeValue: 0.97,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة حافظ فقيه إمام حجة', grade: 0.97 },
+      { scholar: 'الشافعي', opinion: 'لولا مالك وسفيان لذهب علم الحجاز', grade: 0.97 },
+      { scholar: 'أحمد', opinion: 'ابن عيينة من أعلم الناس بحديث الحجاز', grade: 0.96 },
+      { scholar: 'ابن معين', opinion: 'ثقة ثقة ثقة', grade: 0.97 },
+      { scholar: 'الإجماع', opinion: 'ثقة إمام جمع علم الحجاز', grade: 0.97 },
+    ],
+    teachers: ['عمرو بن دينار', 'الزهري', 'يحيى بن سعيد الأنصاري', 'منصور بن المعتمر'],
+    students: ['الحميدي', 'الشافعي', 'أحمد بن حنبل', 'ابن المديني', 'ابن راهويه'],
+    sources: [
+      { work: 'taqrib', entry: 2451 },
+      { work: 'kashif', volume: 1, page: 449 },
+      { work: 'siyar', volume: 8, page: 454, note: 'سير أعلام النبلاء — ترجمة مفصلة' },
+    ],
+    narratorType: 'atba',
+  },
+  {
+    name: 'يحيى بن سعيد الأنصاري',
+    aliases: ['يحيى الأنصاري', 'يحيى بن سعيد بن قيس'],
+    layer: 5,
+    birth: 70,
+    death: 143,
+    city: 'المدينة',
+    rihla: ['الكوفة'],
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: null,
+    gradeText: 'ثقة ثبت',
+    gradeValue: 0.94,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة ثبت', grade: 0.94 },
+      { scholar: 'أحمد', opinion: 'ثقة ثقة من الحفاظ المثبتين', grade: 0.95 },
+      { scholar: 'ابن معين', opinion: 'ثقة', grade: 0.94 },
+      { scholar: 'الإجماع', opinion: 'ثقة ثبت من أئمة المدينة', grade: 0.94 },
+    ],
+    teachers: ['أنس بن مالك', 'سعيد بن المسيب', 'أبو سلمة بن عبد الرحمن', 'محمد بن إبراهيم التيمي'],
+    students: ['مالك بن أنس', 'الثوري', 'سفيان بن عيينة', 'شعبة', 'ابن جريج'],
+    sources: [
+      { work: 'taqrib', entry: 7559 },
+      { work: 'kashif', volume: 2, page: 365 },
+      { work: 'tahdhib', volume: 11, page: 221 },
+    ],
+    narratorType: 'tabii',
+  },
+  {
+    name: 'محمد بن إبراهيم التيمي',
+    aliases: ['محمد بن إبراهيم بن الحارث التيمي'],
+    layer: 4,
+    birth: null,
+    death: 120,
+    city: 'المدينة',
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: null,
+    gradeText: 'ثقة',
+    gradeValue: 0.9,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة له أفراد', grade: 0.9 },
+      { scholar: 'ابن معين', opinion: 'ثقة', grade: 0.9 },
+      { scholar: 'أبو حاتم', opinion: 'صالح الحديث', grade: 0.75 },
+      { scholar: 'الإجماع', opinion: 'ثقة', grade: 0.9 },
+    ],
+    teachers: ['علقمة بن وقاص', 'أبو سلمة بن عبد الرحمن', 'عبيد بن حنين'],
+    students: ['يحيى بن سعيد الأنصاري', 'الزهري', 'سعد بن إبراهيم'],
+    sources: [
+      { work: 'taqrib', entry: 5703 },
+      { work: 'kashif', volume: 2, page: 152 },
+    ],
+    narratorType: 'tabii',
+  },
+  {
+    name: 'علقمة بن وقاص الليثي',
+    aliases: ['علقمة بن وقاص', 'علقمة الليثي'],
+    layer: 2,
+    birth: null,
+    death: 80,
+    city: 'المدينة',
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: null,
+    gradeText: 'ثقة',
+    gradeValue: 0.9,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة ثبت', grade: 0.92 },
+      { scholar: 'ابن سعد', opinion: 'كان ثقة قليل الحديث', grade: 0.9 },
+      { scholar: 'الإجماع', opinion: 'ثقة من كبار التابعين', grade: 0.9 },
+    ],
+    teachers: ['عمر بن الخطاب', 'عثمان بن عفان', 'عائشة', 'ابن عباس'],
+    students: ['محمد بن إبراهيم التيمي', 'الزهري'],
+    sources: [
+      { work: 'taqrib', entry: 4685 },
+      { work: 'kashif', volume: 2, page: 47 },
+      { work: 'tahdhib', volume: 7, page: 277 },
+    ],
+    narratorType: 'tabii',
+  },
+  {
+    name: 'عبد الرزاق بن همام الصنعاني',
+    aliases: ['عبد الرزاق', 'الصنعاني'],
+    layer: 7,
+    birth: 126,
+    death: 211,
+    city: 'اليمن',
+    rihla: ['المدينة', 'مكة', 'البصرة', 'الكوفة', 'الشام'],
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: 200,
+    gradeText: 'ثقة حافظ',
+    gradeValue: 0.93,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة حافظ مصنف شهير عمي في آخر عمره فتغير', grade: 0.93 },
+      { scholar: 'أحمد', opinion: 'ما رأيت أحسن حديثاً منه', grade: 0.95 },
+      { scholar: 'ابن معين', opinion: 'ثقة', grade: 0.94 },
+      { scholar: 'الإجماع', opinion: 'ثقة حافظ صاحب المصنف', grade: 0.93 },
+    ],
+    teachers: ['معمر بن راشد', 'ابن جريج', 'الثوري', 'مالك بن أنس'],
+    students: ['أحمد بن حنبل', 'إسحاق بن راهويه', 'الذهلي', 'الحميدي'],
+    sources: [
+      { work: 'taqrib', entry: 4078 },
+      { work: 'kashif', volume: 1, page: 651 },
+      { work: 'siyar', volume: 9, page: 563 },
+      { work: 'tahdhib', volume: 6, page: 310, note: 'مفصل أمر الاختلاط أواخر عمره' },
+    ],
+    narratorType: 'atba',
+  },
+  {
+    name: 'الفضل بن دكين أبو نعيم',
+    aliases: ['أبو نعيم الفضل بن دكين', 'أبو نعيم الملائي'],
+    layer: 8,
+    birth: 130,
+    death: 219,
+    city: 'الكوفة',
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: null,
+    gradeText: 'ثقة ثبت',
+    gradeValue: 0.95,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة ثبت', grade: 0.95 },
+      { scholar: 'أحمد', opinion: 'كان أبو نعيم ثبتاً في الحديث', grade: 0.95 },
+      { scholar: 'ابن معين', opinion: 'ثقة مأمون', grade: 0.95 },
+      { scholar: 'الإجماع', opinion: 'ثقة ثبت من أعلام الكوفة', grade: 0.95 },
+    ],
+    teachers: ['الثوري', 'شعبة', 'الأعمش', 'مسعر بن كدام'],
+    students: ['البخاري', 'أحمد بن حنبل', 'ابن المديني', 'الذهلي'],
+    sources: [
+      { work: 'taqrib', entry: 5418 },
+      { work: 'kashif', volume: 2, page: 122 },
+      { work: 'siyar', volume: 10, page: 142 },
+    ],
+    narratorType: 'atba-atba',
+  },
+  {
+    name: 'يعقوب بن إبراهيم بن سعد',
+    aliases: ['يعقوب بن إبراهيم'],
+    layer: 9,
+    birth: 138,
+    death: 208,
+    city: 'بغداد',
+    rihla: ['المدينة'],
+    mudallis: false,
+    tadlisLevel: 0,
+    ikhtilat: null,
+    gradeText: 'ثقة',
+    gradeValue: 0.9,
+    critiques: [
+      { scholar: 'ابن حجر', opinion: 'ثقة فاضل', grade: 0.9 },
+      { scholar: 'ابن معين', opinion: 'ثقة', grade: 0.9 },
+      { scholar: 'الإجماع', opinion: 'ثقة من شيوخ بغداد', grade: 0.9 },
+    ],
+    teachers: ['أبيه إبراهيم بن سعد', 'الليث بن سعد'],
+    students: ['أحمد بن حنبل', 'ابن المديني', 'الذهلي'],
+    sources: [
+      { work: 'taqrib', entry: 7813 },
+      { work: 'kashif', volume: 2, page: 392 },
+    ],
+    narratorType: 'atba-atba',
+  },
+]

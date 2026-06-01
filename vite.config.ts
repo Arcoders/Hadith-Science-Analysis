@@ -7,6 +7,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@sona/engine': path.resolve(__dirname, './packages/engine/src/index.ts'),
+      '@sona/narrator-data': path.resolve(__dirname, './packages/narrator-data/src/index.ts'),
+      '@sona/domain-types': path.resolve(__dirname, './packages/domain-types/src/index.ts'),
     },
   },
 })
