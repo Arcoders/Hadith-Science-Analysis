@@ -77,6 +77,16 @@ export const narratorUpdateSchema = z
 export type NarratorUpdate = z.infer<typeof narratorUpdateSchema>
 
 /**
+ * DELETE /api/v1/narrators/:id and POST /api/v1/narrators/:id/restore — body.
+ * A narrator is never physically removed (plan §2.4): delete sets `deleted_at`,
+ * restore clears it. Both are audited; `reason` is the optional justification.
+ */
+export const narratorDeleteSchema = z
+  .object({ reason: z.string().min(1).max(500).optional() })
+  .strict()
+export type NarratorDelete = z.infer<typeof narratorDeleteSchema>
+
+/**
  * POST /api/v1/narrators/:id/proposals — propose an edit for review (editorial
  * workflow, plan §3.6). The payload carries the same editable fields; `reason`
  * is the author's justification.

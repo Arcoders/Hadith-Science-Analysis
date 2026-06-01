@@ -64,7 +64,11 @@ export function recordToRow(rec: NarratorRecord) {
 }
 
 /**
- * Loads the whole corpus as engine records (the server engine's source).
+ * Loads the LIVE corpus as engine records (the server engine's source).
+ *
+ * Soft-deleted narrators (plan §2.4) are excluded so a trashed rawi stops
+ * affecting analyses — the editorial bump invalidates the engine cache, so the
+ * next analysis reloads without it.
  *
  * Order matters: `bestNarratorMatch` breaks ties by first match, so the records
  * must keep the bundle order (ORIGINAL → EXTRAS → TAQRIB = insertion id order)
@@ -72,6 +76,6 @@ export function recordToRow(rec: NarratorRecord) {
  * order id-ASC explicitly.
  */
 export async function loadNarratorRecords(): Promise<NarratorRecord[]> {
-  const rows = await Narrator.query().orderBy('id', 'asc')
+  const rows = await Narrator.query().whereNull('deletedAt').orderBy('id', 'asc')
   return rows.map(rowToRecord)
 }

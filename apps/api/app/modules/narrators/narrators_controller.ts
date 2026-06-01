@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import {
   narratorsQuerySchema,
   narratorUpdateSchema,
+  narratorDeleteSchema,
   narratorGraphQuerySchema,
   zodIssuesToDetails,
 } from '@sona/contracts'
@@ -11,6 +12,7 @@ import NarratorCritique from '#models/narrator_critique'
 import NarratorSourceModel from '#models/narrator_source'
 import NarratorRelation from '#models/narrator_relation'
 import { applyNarratorEdit, validateMergedNarrator } from '#modules/narrators/narrator_editor'
+import { softDeleteNarrator, restoreNarrator } from '#modules/narrators/narrator_lifecycle'
 import { normName } from '@sona/engine'
 
 /**
@@ -35,7 +37,7 @@ export default class NarratorsController {
     }
 
     const { q, page = 1, limit = 20 } = parsed.data
-    const query = Narrator.query()
+    const query = Narrator.query().whereNull('deletedAt') // hide trashed rawis (§2.4)
     const qNorm = q?.trim() ? normName(q) : ''
 
     if (qNorm) {
@@ -58,7 +60,7 @@ export default class NarratorsController {
   }
 
   async show({ params, response }: HttpContext) {
-    const narrator = await Narrator.find(params.id)
+    const narrator = await Narrator.query().where('id', params.id).whereNull('deletedAt').first()
     if (!narrator) {
       return response.status(404).send({
         error: { code: 'NOT_FOUND', message: 'Narrator not found.' },
@@ -120,7 +122,7 @@ export default class NarratorsController {
       })
     }
 
-    const root = await Narrator.find(params.id)
+    const root = await Narrator.query().where('id', params.id).whereNull('deletedAt').first()
     if (!root) {
       return response.status(404).send({
         error: { code: 'NOT_FOUND', message: 'Narrator not found.', requestId: request.id() },
@@ -233,6 +235,93 @@ export default class NarratorsController {
         {
           actorId: auth.getUserOrFail().id,
           reason,
+          ip: request.ip(),
+          userAgent: request.header('user-agent') ?? null,
+        },
+        trx
+      )
+    )
+
+    return response.ok(narrator.serialize())
+  }
+
+  /**
+   * DELETE /api/v1/narrators/:id — soft delete (plan §2.4: never a physical
+   * DELETE). Gated by `narrator.delete`. Sets `deleted_at`, writes the audit +
+   * entity_version, and bumps the corpus version (so the engine cache drops it
+   * and fresh analyses no longer see this rawi) — all in one transaction.
+   */
+  async destroy({ params, request, response, auth }: HttpContext) {
+    const parsed = narratorDeleteSchema.safeParse(request.body())
+    if (!parsed.success) {
+      return response.status(422).send({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Datos inválidos.',
+          details: zodIssuesToDetails(parsed.error),
+          requestId: request.id(),
+        },
+      })
+    }
+
+    const narrator = await Narrator.query().where('id', params.id).whereNull('deletedAt').first()
+    if (!narrator) {
+      return response.status(404).send({
+        error: { code: 'NOT_FOUND', message: 'Narrator not found.', requestId: request.id() },
+      })
+    }
+
+    await db.transaction((trx) =>
+      softDeleteNarrator(
+        narrator,
+        {
+          actorId: auth.getUserOrFail().id,
+          reason: parsed.data.reason ?? null,
+          ip: request.ip(),
+          userAgent: request.header('user-agent') ?? null,
+        },
+        trx
+      )
+    )
+
+    return response.ok({ id: narrator.id, deletedAt: narrator.deletedAt })
+  }
+
+  /**
+   * POST /api/v1/narrators/:id/restore — undo a soft delete (plan §2.4). Gated by
+   * `narrator.delete`. Only a trashed narrator can be restored (else 404). Clears
+   * `deleted_at`, audits, and bumps the corpus version (re-adds it to the engine).
+   */
+  async restore({ params, request, response, auth }: HttpContext) {
+    const parsed = narratorDeleteSchema.safeParse(request.body())
+    if (!parsed.success) {
+      return response.status(422).send({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Datos inválidos.',
+          details: zodIssuesToDetails(parsed.error),
+          requestId: request.id(),
+        },
+      })
+    }
+
+    const narrator = await Narrator.query().where('id', params.id).whereNotNull('deletedAt').first()
+    if (!narrator) {
+      return response.status(404).send({
+        error: {
+          code: 'NOT_FOUND',
+          message: 'Narrator not found or not deleted.',
+          requestId: request.id(),
+        },
+      })
+    }
+
+    await db.transaction((trx) =>
+      restoreNarrator(
+        narrator,
+        {
+          actorId: auth.getUserOrFail().id,
+          reason: parsed.data.reason ?? null,
           ip: request.ip(),
           userAgent: request.header('user-agent') ?? null,
         },

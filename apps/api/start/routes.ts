@@ -58,6 +58,14 @@ router
       .patch('/narrators/:id', [NarratorsController, 'update'])
       .use([middleware.auth(), middleware.permission({ permissions: ['narrator.update'] })])
 
+    // Soft delete + restore (plan §2.4): never a physical DELETE of a rawi.
+    router
+      .delete('/narrators/:id', [NarratorsController, 'destroy'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['narrator.delete'] })])
+    router
+      .post('/narrators/:id/restore', [NarratorsController, 'restore'])
+      .use([middleware.auth(), middleware.permission({ permissions: ['narrator.delete'] })])
+
     // Editorial workflow (plan §3.6): propose (contributor) → review/approve (editor)
     router
       .post('/narrators/:id/proposals', [ProposalsController, 'create'])

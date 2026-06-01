@@ -75,6 +75,19 @@ export default class Narrator extends BaseModel {
   @column(json)
   declare sources: NarratorSource[] | null
 
+  /**
+   * Soft delete (plan §2.4: never a physical DELETE of a rawi). `null` = live;
+   * a timestamp = trashed. Read queries filter `whereNull('deletedAt')` and the
+   * engine corpus excludes trashed rows, so a deleted narrator stops affecting
+   * analyses — but the row (and its academic history) survives and is restorable.
+   */
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+
+  get isDeleted(): boolean {
+    return this.deletedAt !== null
+  }
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
